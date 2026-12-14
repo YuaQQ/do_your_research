@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>IRB consent template - social-behavioral</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="25f20bc7-6618-811f-8a23-ee522a9bbb25" class="page sans"><header><h1 class="page-title" dir="auto">IRB consent template - social-behavioral</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="25f20bc7-6618-81f0-9bd9-e37a851cd929" class="" dir="auto"><em><strong>INSTRUCTIONS: </strong></em><em><strong><span style="border-bottom:0.05em solid">Delete this section</span></strong></em><em><strong> before finalizing your consent form to submit with your IRB protocol application. The language should be modified as appropriate for your study. Provide relevant information in the sections below, </strong></em><em><strong><span style="border-bottom:0.05em solid">replacing italicized directions/guidance (anything in this font color) with information specific to your study, and deleting sections that do not apply to your research</span></strong></em><em><strong>.</strong></em></p><p id="25f20bc7-6618-817e-8fe1-cda5a57074f9" class="" dir="auto"><em>I am/we are</em> asking you to participate in a research study titled <em>“TITLE”.</em> <em>I/We</em> will describe this study to you and answer any of your questions. This study is being led by <em>Name of PI, Department at Cornell University. (If the PI is a student)</em> The Faculty Advisor for this study is <em>Name, Department at Cornell University. (If externally funded)</em> This study is being funded by a <em>grant/contract/gift</em> from <em>Name of Sponsor/Funder.</em></p><p id="25f20bc7-6618-8172-b4b7-f4094e391bb1" class="" dir="auto"><strong>What the study is about</strong></p><p id="25f20bc7-6618-8104-aad8-e2a8d792072b" class="" dir="auto">The purpose of this research is to….</p><p id="25f20bc7-6618-810c-92c7-de1dd0ad0e28" class="" dir="auto"><em>Provide a clear, concise explanation in lay language of the purposes of the research, including prominent use of the term &quot;research.&quot; (Note: the IRB can waive this element if the study requires deception. In such cases, a debriefing statement should also be used to inform participants at an appropriate time after their involvement in the study.)</em></p><p id="25f20bc7-6618-817d-b934-fd0937cdc657" class="" dir="auto"><strong>What we will ask you to do</strong></p><p id="25f20bc7-6618-810e-a9b5-c7609c9b82cd" class="" dir="auto"><em>I/We</em> will ask you to…</p><p id="25f20bc7-6618-812c-8f07-c7eca018b31f" class="" dir="auto"><em>Explain in simple, non-scientific language what will happen to the participant or what they will be asked to do in the study. Describe the participant time commitment for each component, as well as the total time for participation. All procedures listed in the IRB application and funding proposal should be described, and any experimental procedures (interventions, manipulations, treatments) specifically noted.</em></p><p id="25f20bc7-6618-81c7-9367-d7bf1f90f168" class="" dir="auto"><strong>Risks and discomforts</strong></p><p id="25f20bc7-6618-814e-939c-eea38e023d77" class="" dir="auto"><em>In simple, non-scientific language, describe any reasonably foreseeable risks or discomforts:</em></p><ul id="25f20bc7-6618-8120-ac6c-c663f7564c6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Legal risks (e.g., possibility of discovering activities that may require reporting to authorities, possibility of being arrested)</em></li></ul><ul id="25f20bc7-6618-8157-b65d-f38b38c44b3f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Physical risks (e.g., nausea, muscle aches, rashes, infection, discomfort)</em></li></ul><ul id="25f20bc7-6618-81af-9ebb-e29d120d3ad3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Social or economic risks (e.g., loss of confidentiality; effect on financial standing, employability, or insurability)</em></li></ul><ul id="25f20bc7-6618-81ce-b003-ff7eb224b090" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Emotional risks (e.g., feelings of sadness or anxiety)</em></li></ul><p id="25f20bc7-6618-8109-ad85-e2e4e4f438ef" class="" dir="auto"><em><strong>If there are no known risks</strong></em><em>, state: I/We do not anticipate any risks from participating in this research.</em></p><p id="25f20bc7-6618-8170-8391-cd0e9bf41261" class="" dir="auto"><strong>Benefits</strong></p><p id="25f20bc7-6618-8105-a51b-ec664fd09ee6" class="" dir="auto"><em>Describe any probable benefits of participation. Be sure to distinguish between a likely direct benefit (e.g., from therapeutic or intervention research) and a possible indirect benefit (e.g., reflecting on an experience may lead to a better understanding of oneself). </em><em><strong>If there are no direct benefits, indicate that there are none.</strong></em></p><p id="25f20bc7-6618-810d-abe1-c28fecb17490" class="" dir="auto"><em><strong>Describe the expected benefits to society or scientific knowledge: e.g., “…information from this study may benefit other people now or in the future…” or “…we hope to learn more about _______ …”</strong></em></p><p id="25f20bc7-6618-817e-8f69-d83da5cdb7fc" class="" dir="auto"><em>Note: Compensation, financial incentives, learning about how experiments are conducted, receiving a gift, or earning extra credit for being a research participant are not “benefits” and should not be listed here.</em></p><p id="25f20bc7-6618-8106-a3ad-d9c2bd7992a2" class="" dir="auto"><strong>Incentives for participation</strong></p><p id="25f20bc7-6618-81ce-b34f-dfdb76b2480a" class="" dir="auto"><em>(</em><em><strong>Note</strong></em><em>: when deciding if and how to compensate research participants, please review the </em><em><a href="https://www.dfa.cornell.edu/sites/default/files/bm-section-630.pdf">Cornell Buying Manual Section 630: Human Research Participant Payments</a></em><em>.)</em></p><p id="25f20bc7-6618-81a6-a659-c7d5cf69a644" class="" dir="auto"><em>Indicate whether the participant will receive incentives/compensation or extra credit for being in the study. If participants will not receive any incentives, state this. If students will receive course credit for participation, ways of earning equivalent credit without participating in the research should be described here.</em></p><p id="25f20bc7-6618-8143-b393-f9f9ed67c30e" class="" dir="auto"><em>If identifiable information will be shared with Cornell business service centers, Procurement, etc., to process payments, include the following:</em></p><p id="25f20bc7-6618-814f-ac67-f26ff03e3084" class="" dir="auto">Your name and contact information may need to be shared with Cornell University finance staff to process your payment, but they will not receive any research data or other details about the study.</p><p id="25f20bc7-6618-81fe-80bf-d1e9080d0af7" class="" dir="auto"><em>If participants will be paid $100-599:</em>Payment for participation in research may be considered taxable income. The University requires tracking for compensation that is paid to you; this may include your name and contact information. If you receive $600 or more in a calendar year, you may be contacted to provide additional information (e.g., Social Security Number) for tax reporting purposes. This information is stored confidentially and separate from research data.</p><p id="25f20bc7-6618-8199-8cb3-d75a9fa7cfcb" class="" dir="auto"><em>If participants will be paid $600 or more:</em></p><p id="25f20bc7-6618-81f9-a7b4-f83d0318bea3" class="" dir="auto">Payment for participation in research may be considered taxable income. The University requires tracking for compensation that is paid to you; this may include your name and contact information. Because you will receive $600 or more in a calendar year, you will be asked to provide additional information (e.g., Social Security Number) for tax reporting purposes. This information is stored confidentially and separate from research data.</p><p id="25f20bc7-6618-8139-9eae-f1cf009274e4" class="" dir="auto"><strong>Audio/Video Recording</strong></p><p id="25f20bc7-6618-81b3-8723-c92abfc5514b" class="" dir="auto"><em>If audio and/or video recording devices will be used, explain why these are needed and what will be done with them upon completion of the research (kept indefinitely, archived after transcription, destroyed after X years).</em></p><p id="25f20bc7-6618-81b8-8c4b-eb18ca7856dc" class="" dir="auto"><em>ONLY IF USING A SIGNED CONSENT, provide a separate signature line for the participant to be audio/video recorded, if the recording is optional for participation. For example:</em></p><p id="25f20bc7-6618-811c-be4f-e88b9ae29eb4" class="" dir="auto">Please sign below if you are willing to have this <em>[interview/focus group/activity]</em> recorded <em>(specify audio or video)</em>. You may still participate in this study if you are not willing to be recorded.</p><ul id="25f20bc7-6618-8120-a602-d061d9e2b814" class="bulleted-list" dir="auto"><li style="list-style-type:disc">I do not want to be recorded.</li></ul><ul id="25f20bc7-6618-8153-a11b-e198ddf0428b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">I am willing to be recorded:</li></ul><blockquote id="25f20bc7-6618-81d5-995e-d9fe01a5abdb" class="" dir="auto">Signed:<p id="25f20bc7-6618-8150-a013-e73929c3c6c1" class="" dir="auto">Date:</p></blockquote><p id="25f20bc7-6618-81aa-9b0a-dcce65a485e7" class="" dir="auto"><em>If you will take photographs or make audio, video, or other recordings that you want to use for activities beyond research analysis (publications, presentations, other promotional purposes), include a section that:</em></p><ul id="25f20bc7-6618-8114-9929-e2222b0357d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Informs the participant that you are making a [type(s) of media used] recording in which the person’s name, likeness, image, and/or voice will be included;</em></li></ul><ul id="25f20bc7-6618-8185-bf63-e3ddbfd09f6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Asks the participant to grant you the right to make, use and publish recordings in whole or in part in media forms now known (such as film, slides, and digital audio) or developed in the future. This includes the right to edit or duplicate any images/recordings;</em></li></ul><ul id="25f20bc7-6618-816e-8cb3-e35208eca5d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Explains the limitations on reproduction, distribution, performance, or display of images/recordings;</em></li></ul><ul id="25f20bc7-6618-8117-9bba-d01db05c431e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Explains that the participant does not have rights to inspect or approve the finished product or printed/published matter that uses the images/recordings or versions of the images/recordings; and</em></li></ul><ul id="25f20bc7-6618-81e5-b5b8-ed1fa192407a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Explains that the participant will not receive any financial compensation for commercial and/or non-commercial (as appropriate) uses of the images/recordings.</em></li></ul><p id="25f20bc7-6618-8145-8cfc-dd24470ffe81" class="" dir="auto"><em>The same signature line above may be used for this performance release information.</em></p><p id="25f20bc7-6618-8119-b9c1-cedafdd9b9c3" class="" dir="auto"><strong>Privacy/Confidentiality/Data Security</strong></p><p id="25f20bc7-6618-81a1-a57a-f4afcdb3db25" class="" dir="auto"><em>Explain </em><em><span style="border-bottom:0.05em solid">briefly, and in lay terms</span></em><em>, how you will protect the participant’s privacy and/or confidentiality.</em></p><ul id="25f20bc7-6618-8170-a7ed-d3dc31312419" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>De-identification of data</em></li></ul><ul id="25f20bc7-6618-81d1-b73a-ce4287f65768" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>If you will completely de-identify data, or keep identifying information separate from research data (e.g. signed consent forms kept separate from the survey data and the two will not be connected)</em></li></ul><ul id="25f20bc7-6618-817e-b32e-f69dcc0a0865" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>If you plan to keep identifying information with the data, state this here</em></li></ul><ul id="25f20bc7-6618-81aa-a283-d07dc1f2da86" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>If you are not planning to collect any identifying information at all (as in anonymous surveys).</em></li></ul><ul id="25f20bc7-6618-8113-abad-e3d118d85b2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Physical security of data/research files</em></li></ul><ul id="25f20bc7-6618-812b-af68-fade8cdb8a99" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Who will have access to identifying information</em></li></ul><ul id="25f20bc7-6618-8153-bfcb-e860d8835fe2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>How will sensitive data be kept secure in an electronic environment</em></li></ul><p id="25f20bc7-6618-81a0-9785-f84d52a15b3c" class="" dir="auto"><em>This next section is required for all federally funded research, and recommended for all other studies:</em></p><p id="25f20bc7-6618-8163-bf48-eabe7390517c" class="" dir="auto">We will do our best to keep your participation in this research study confidential to the extent permitted by law; however, it is possible that other people may need to review the research records and may find out about your participation in this study. For example, the following people/groups may check and copy records about this research:</p><ul id="25f20bc7-6618-81cb-908e-ec3f80a47eda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The Office for Human Research Protections in the U. S. Department of Health and Human Services</li></ul><ul id="25f20bc7-6618-81a1-af96-edab0c9a0f77" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>(For sponsored studies, add:)</em> The research study sponsor<em>, Name of Sponsor</em></li></ul><ul id="25f20bc7-6618-8127-b268-f5e7a426a2ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cornell University’s Institutional Review Board (a committee that reviews and approves research studies) and the Office for Research Integrity and Assurance</li></ul><p id="25f20bc7-6618-81dd-8a22-ec1c75501c05" class="" dir="auto"><em>If using Qualtrics for survey collection, include the following statement:</em></p><p id="25f20bc7-6618-8158-99da-f08948b9243a" class="" dir="auto">We anticipate that your participation in this survey presents no greater risk than everyday use of the Internet.</p><p id="25f20bc7-6618-81cf-83cd-fcc9e1e73990" class="" dir="auto"><em>If using another survey vendor to administer online surveys, include the following statement:</em></p><p id="25f20bc7-6618-815b-bc21-c775c325b08d" class="" dir="auto">Please note that the survey(s) [is/are] being conducted with the help of [company name], a company not affiliated with Cornell and with its own privacy and security policies that you can find at its website. We anticipate that your participation in this survey presents no greater risk than everyday use of the Internet.</p><p id="25f20bc7-6618-8145-a747-c50c303334e2" class="" dir="auto"><em>When the research involves e-mail communication, include the following statement:</em></p><p id="25f20bc7-6618-8116-931f-e07e2fee28eb" class="" dir="auto">Please note that email communication is neither private nor secure. Though [I am/we are] taking precautions to protect your privacy, you should be aware that information sent through e-mail could be read by a third party.</p><p id="25f20bc7-6618-8161-990b-fc12d771c35d" class="" dir="auto"><em>For sensitive research data with identifiers, stored in the cloud or on servers, or transmitted via the internet, consider including the following statement:</em></p><p id="25f20bc7-6618-81eb-b24e-dbcf7f555649" class="" dir="auto">Data may exist on backups and server logs beyond the timeframe of this research project.</p><p id="25f20bc7-6618-817c-aaae-c668f283a86f" class="" dir="auto"><em><strong>OR</strong></em></p><p id="25f20bc7-6618-8166-bf11-d35774783079" class="" dir="auto">Your confidentiality will be kept to the degree permitted by the technology being used. We cannot guarantee against interception of data sent via the internet by third parties.</p><p id="25f20bc7-6618-8171-ac09-f413fe87df2a" class="" dir="auto"><strong>Sharing De-identified Data Collected in this Research</strong></p><p id="25f20bc7-6618-81ae-8f59-d5092fe3e27a" class="" dir="auto"><em>(</em><em><strong>If you may share data without identifiers:</strong></em><em> We strongly recommend that you include this section in your consent, to inform participants that you may share de-identified data you collect from them. Certain sponsors now require researchers to make available their de-identified data to the research community, as do a growing number of journals. If you choose not to include the following language and later wish to share de-identified data, you may not be able to do so without re-contacting participants to obtain consent.)</em></p><p id="25f20bc7-6618-8177-a094-cfbe6c7dca7c" class="" dir="auto">De-identified data from this study may be shared with the research community at large to advance science and health. We will remove or code any personal information that could identify you before files are shared with other researchers to ensure that, by current scientific standards and known methods, no one will be able to identify you from the information we share. Despite these measures, we cannot guarantee anonymity of your personal data.</p><p id="25f20bc7-6618-8176-bc3d-dea87ed38b7d" class="" dir="auto"><strong>Future use of Identifiable Data or Specimens Collected in this Research</strong></p><p id="25f20bc7-6618-81bc-b1ff-dd76fb497e3a" class="" dir="auto"><em><strong>In addition to the recommended data sharing language, above, if you are collecting identifiable data or identifiable biospecimens, you must include one of the following:</strong></em></p><p id="25f20bc7-6618-812f-aca0-d5c747ccc14d" class="" dir="auto">Identifiers might be removed and the de-identified information or biospecimens used for future research without additional consent.</p><p id="25f20bc7-6618-81ff-856f-efb6921f21fa" class="" dir="auto"><em><strong>OR</strong></em></p><p id="25f20bc7-6618-81d8-b651-ce8a19683743" class="" dir="auto">Identifiable information might be used for future research with obtaining your consent.</p><p id="25f20bc7-6618-81e5-a3ed-c1ab150acbcc" class="" dir="auto"><em><strong>OR</strong></em></p><p id="25f20bc7-6618-8138-bd0b-ce0763f19882" class="" dir="auto">Your information or biospecimens will not be used or distributed for future research studies.</p><p id="25f20bc7-6618-810b-b508-c7bc5edb3a96" class="" dir="auto"><strong>Information about use of your biospecimens</strong></p><p id="25f20bc7-6618-81a0-8d3e-da1438e8d91d" class="" dir="auto"><em><strong>If you are collecting biospecimens, you must include the following:</strong></em></p><p id="25f20bc7-6618-8128-baa7-f811db9fd9f0" class="" dir="auto">Specimens collected from you for this study and/or information derived from your specimens <em>will/may/will not</em> be used to generate commercial profit. You will/will not share in any commercial value or other compensation from products developed using these specimens.</p><p id="25f20bc7-6618-8128-8e15-de79ea92a62c" class="" dir="auto"><em><strong>If clinically-relevant research results may be generated, you must include this statement:</strong></em> You <em>will/will not</em> receive any clinically relevant results discovered about you and/or the general subject population.</p><p id="25f20bc7-6618-811d-8558-e6179a3840d1" class="" dir="auto"><em><strong>If your study may involve whole genome sequencing, include this statement:</strong></em> This research <em>may/will</em> include whole genome sequencing.</p><p id="25f20bc7-6618-81e4-99f8-ef2082b953bf" class="" dir="auto"><strong>Certificate of Confidentiality</strong></p><p id="25f20bc7-6618-81bc-b30c-fdbc5b9d675c" class="" dir="auto"><em><strong>If this project is covered by an NIH Certificate of Confidentiality (CoC), you must inform participants.</strong></em><em> Review details </em><em><a href="https://researchservices.cornell.edu/policies/irb-policy-guidance-nih-certificates-confidentiality">here</a></em><em>. If applicable, use this text:</em></p><p id="25f20bc7-6618-81ce-8e60-e29b3cda8f55" class="" dir="auto">To help us protect your privacy, this study is covered by a Certificate of Confidentiality from the National Institutes of Health (NIH). With this Certificate, we cannot be forced (for example by court order or subpoena) to disclose information that may identify you in any federal, state, local, civil, criminal, legislative, administrative, or other proceedings. In general, we cannot disclose information that may identify you to any other person who is not connected with this research, unless you give consent for that information to be disclosed<em>. [</em><em><strong>If applicable</strong></em><em>:]</em> The researchers will use the Certificate to resist any demands for information that would identify you, except to prevent serious harm to you or others. [<em><strong>If applicable</strong></em>:] A Certificate of Confidentiality does not prevent the researcher from voluntarily disclosing information about you, without your consent in incidents such as child abuse, and intent to harm yourself or others. You should understand that a Certificate of Confidentiality does not prevent you, or a member of your family, from voluntarily releasing information about yourself or your involvement in this study.</p><p id="25f20bc7-6618-815f-8635-f7b6b1a63d95" class="" dir="auto"><strong>Clinical Trial</strong></p><p id="25f20bc7-6618-812e-b683-f68ee0ab32ca" class="" dir="auto"><em><strong>If the IRB informs you that the study is a “clinical trial,”</strong></em><em> you should include language such as the following, identifying the study as a clinical trial and stating that the study will be listed on ClinicalTrials.gov. </em><em><span style="border-bottom:0.05em solid">For NIH-funded trials this is required</span></em><em>; for all others this is strongly suggested:</em> This study is classified as a clinical trial and will be registered online at http://www.ClinicalTrials.gov. The website will not include any information that can identify you, but will include a summary of results once the research is completed. You can search this publicly available website at any time.</p><p id="25f20bc7-6618-8178-a44f-d41e14735ee1" class="" dir="auto"><strong>Taking part is voluntary</strong></p><p id="25f20bc7-6618-816c-b5a5-f25826bf82c1" class="" dir="auto"><em>Explain that the participant&#x27;s involvement is voluntary, the participant may refuse to participate before the study begins, discontinue at any time, or skip any questions/procedures that may make him/her feel uncomfortable, with no penalty to him/her, and no effect on the compensation earned before withdrawing, or their academic standing, record, or relationship with the university or other organization or service that may be involved with the research.</em></p><p id="25f20bc7-6618-8153-959f-f89c1dd1ac90" class="" dir="auto"><em>If completing all research materials (e.g., answering all survey or interview questions; meeting a minimal requirement of entries in a weekly/monthly log) is </em><em><span style="border-bottom:0.05em solid">required</span></em><em> for participation, you must make this condition clear to them here. State that people can choose not to participate if they are uncomfortable with these conditions.</em></p><p id="25f20bc7-6618-81a9-9334-d78ac5b5277d" class="" dir="auto"><strong>Follow up studies</strong> <em>(Include this section if you will or might approach participants for a follow up study)</em></p><p id="25f20bc7-6618-8190-8533-e229a5a1c3bf" class="" dir="auto">We may contact you again to request your participation in a follow up study. As always, your participation will be voluntary and we will ask for your explicit consent to participate in any of the follow up studies.</p><p id="25f20bc7-6618-812a-99dd-e08e65e5e387" class="" dir="auto"><em>Explicit consent may not be necessary. Here is suggested language if you choose to ask for specific consent:</em></p><p id="25f20bc7-6618-8135-b68e-f3a306b18108" class="" dir="auto">May we contact you again to request your participation in a follow up study? Yes/No</p><p id="25f20bc7-6618-81ec-8e8d-c4e355b4ab5d" class="" dir="auto"><strong>If you have questions</strong></p><p id="25f20bc7-6618-816a-898a-d0745984a85c" class="" dir="auto"><em>Explain how the participant can contact you with questions or concerns. A standard statement follows:</em></p><p id="25f20bc7-6618-8151-9a8d-c0e771aa0bf7" class="" dir="auto">The main researcher conducting this study is <em>[principal investigator’s name]</em>, a <em>[professor, graduate/undergraduate student, etc.]</em> at Cornell University. Please ask any questions you have now. If you have questions later, you may contact <em>[principal investigator’s name]</em> at <em>[email address]</em> or at <em>[phone number]</em>. If you have any questions or concerns regarding your rights as a subject in this study, you may contact the Institutional Review Board (IRB) for Human Participants at 607-255-6182 or access their website at <a href="https://researchservices.cornell.edu/offices/IRB">https://researchservices.cornell.edu/offices/IRB</a>. You may also report your concerns or complaints anonymously online via NAVEX at <a href="http://www.hotline.cornell.edu/">www.hotline.cornell.edu</a> or by calling toll free at 1-866-293-3077. NAVEX is an independent organization that serves as a liaison between the University and the person bringing the complaint so that anonymity can be ensured.</p><p id="25f20bc7-6618-81ee-b693-fd422ea23204" class="" dir="auto"><em>If participants will be given a copy of this form, or some other information sheet, indicate that here.</em></p><p id="25f20bc7-6618-8111-b2cc-e5c1a30e13db" class="" dir="auto"><strong>Statement of Consent</strong> <em>(Include next segment only if you are using signed, written consent. </em><em><strong>Signed consent may not be necessary for certain minimal risk social and behavioral research</strong></em><em>, and you can instead request a waiver of documentation of consent. Furthermore, signed consent cannot be used if you tell participants that your study is anonymous. For online studies, asking participants to click on an “I approve” box is usually sufficient).</em></p><p id="25f20bc7-6618-81c9-958e-c8aeb9ff9dcb" class="" dir="auto">I have read the above information, and have received answers to any questions I asked. I consent to take part in the study.</p><p id="25f20bc7-6618-8144-8d3b-efbcefa6d13d" class="" dir="auto">Your Signature Date</p><p id="25f20bc7-6618-81c7-b279-dba5add173e8" class="" dir="auto">Your Name (printed)</p><p id="25f20bc7-6618-8159-8ef7-fe68c427dce0" class="" dir="auto">Signature of person obtaining consent Date</p><p id="25f20bc7-6618-817a-8a66-d72bb17bd9f4" class="" dir="auto">Printed name of person obtaining consent</p><p id="25f20bc7-6618-8113-a0f3-e159650c744a" class="" dir="auto"><em>[For signed forms] This consent form will be kept by the researcher for at least three (3) years beyond the end of the study.</em></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

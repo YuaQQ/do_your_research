@@ -1,0 +1,831 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Ethics Toolkit</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="25f20bc7-6618-8025-82f9-d72ce09bed9c" class="page sans"><header><h1 class="page-title" dir="auto">Ethics Toolkit</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="26020bc7-6618-80e4-9282-d6dd35c1e3d7" class="" dir="auto"><a href="https://beep.ac.uk/content/344.0.html">Source Page</a></p><p id="26020bc7-6618-80a8-9193-fb71ae9a4eea" class="" dir="auto">
+</p><h1 id="26020bc7-6618-8093-8906-d901f6ad3075" class="" dir="auto">What is Ethics?</h1><hr id="26020bc7-6618-8089-a62a-db06581b9684" dir="auto"/><p id="26020bc7-6618-805a-b130-d6e8662878c5" class="" dir="auto">Ethics is an attempt to systematize reflections on moral behavior.<br/>There are two main categories of ethics: <strong>deontological</strong> and <strong>consequentialist</strong>.</p><ul id="26020bc7-6618-80f9-bd8e-c31b5cb94b0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Deontological ethics</strong> (deon = Greek for ‘duty’) arise from an absolute set of values that apply in all circumstances. For example, the Roman Catholic Church’s teaching that abortion is always wrong.</li></ul><ul id="26020bc7-6618-801e-96aa-e8265ac1c867" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Consequentialist ethics</strong> arise from the belief that there are no absolutes, and that the likely outcomes in any situation should be calculated. Benefit and harm are weighed, and the best situation is opted for.</li></ul><p id="26020bc7-6618-80c6-9b22-ead89c1c0c73" class="" dir="auto">
+</p><h1 id="26020bc7-6618-804b-a236-da065c382b35" class="" dir="auto">The Process of Making Ethical Decisions</h1><hr id="26020bc7-6618-808d-8b4e-d99cfac14cf8" dir="auto"/><p id="26020bc7-6618-8040-93bd-dae46589b346" class="" dir="auto">There is no single way in which ethical debates about bioethics can be unambiguously resolved to reach firm decisions. Ethical conclusions are valid if:</p><p id="26020bc7-6618-8038-84bc-e7078dcd4313" class="" dir="auto">
+</p><ul id="26020bc7-6618-8039-a263-dbd117e57522" class="bulleted-list" dir="auto"><li style="list-style-type:disc">they are based on reason;</li></ul><ul id="26020bc7-6618-808a-ae56-e6009b012147" class="bulleted-list" dir="auto"><li style="list-style-type:disc">they are based within a well established ethical framework and</li></ul><ul id="26020bc7-6618-80ec-82b7-fbe91c9670c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">they rest on a reasonable level of consensus arising from genuine debate.<br/>(Revd Prof Michael Reiss, 2003)</li></ul><p id="26020bc7-6618-80eb-844e-f8912602a7ee" class="" dir="auto">
+</p><p id="26020bc7-6618-809f-a5ac-dc43732e764e" class="" dir="auto">This is different from the more usual scientific debate where reason holds sway; in ethical debate reason alone is insufficient. For example, reason cannot decide between an ethical system which looks only at the consequences of actions and another which considers certain actions right or wrong whatever the consequences.</p><p id="26020bc7-6618-805f-8b68-ee0e056e3626" class="" dir="auto">
+</p><h3 id="26020bc7-6618-8086-8e92-e6a6aa764185" class="" dir="auto"><strong>Discussion</strong></h3><p id="26020bc7-6618-805e-9715-dbf846cde4d5" class="" dir="auto">We live in a multicultural society and in any class there will be students from different cultures with different takes on moral values and ethical arguments. So there will plenty of opportunity for debate.</p><p id="26020bc7-6618-8069-93d4-d7fb0de3789c" class="" dir="auto"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background">Debate</mark> will help you practice your arguments and develop listening skills. To write a good essay in an exam you not only need to put forward your argument, but to justify it by linking the backing evidence to your claim and presenting counter arguments to counteract any opposition.</p><p id="26020bc7-6618-80e4-bd2c-c1c48623e1f9" class="" dir="auto">
+</p><p id="26020bc7-6618-808a-88a1-c42af362f030" class="" dir="auto">
+</p><h1 id="26020bc7-6618-80b8-a99b-cd4384b47f60" class="" dir="auto">Designing Arguments</h1><hr id="26020bc7-6618-804f-a178-ef9630806c2b" dir="auto"/><ol type="1" id="26020bc7-6618-800a-96e2-f779f212fbe2" class="numbered-list" start="1" dir="auto"><li>State your claim.</li></ol><ol type="1" id="26020bc7-6618-805c-9d3d-ece222e54b76" class="numbered-list" start="2" dir="auto"><li>Support it with facts (data) arranged singly</li></ol><ol type="1" id="26020bc7-6618-8024-a376-f93a3ad084b1" class="numbered-list" start="3" dir="auto"><li>For each fact, give the evidence for the fact (warrant),</li></ol><ol type="1" id="26020bc7-6618-8009-b2a4-e8b837d19869" class="numbered-list" start="4" dir="auto"><li>For each warrant, comment on how valid it is(backing)</li></ol><ol type="1" id="26020bc7-6618-80cf-93cc-fe8ba3342d9b" class="numbered-list" start="5" dir="auto"><li>For each warrant and its backing, think of an opposing point of view (rebuttal)</li></ol><ol type="1" id="26020bc7-6618-80eb-b5b1-e74362a6f39e" class="numbered-list" start="6" dir="auto"><li>Consider possible warrants and backing for the rebuttals</li></ol><ol type="1" id="26020bc7-6618-8024-aaa5-c8df6284db66" class="numbered-list" start="7" dir="auto"><li>Having argued the rebuttals, do you wish to qualify your original claim?</li></ol><p id="26020bc7-6618-80db-a060-dbadb9941e28" class="" dir="auto">
+</p><p id="26020bc7-6618-80ec-b961-ec310945548d" class="" dir="auto">
+</p><h1 id="26020bc7-6618-80ee-b5f2-f57ab3f78efa" class="" dir="auto">Reviewing Information for Bias</h1><hr id="26020bc7-6618-80ed-9912-d04856e775cc" dir="auto"/><h2 id="26020bc7-6618-80f9-970a-f7706215a564" class="" dir="auto">Bias</h2><p id="26020bc7-6618-800d-9e1b-daf779dd3d9c" class="" dir="auto">You may well have heard the terms balance and bias used to describe the coverage of news in the media. A famous recent case concerned the BBC coverage of the Iraq war, that the government claimed was biased against them.</p><p id="26020bc7-6618-80cf-9176-ee4c846342ea" class="" dir="auto">
+</p><h2 id="26020bc7-6618-80d0-82ee-e3368fcfed2f" class="" dir="auto"><strong>But what does bias in reporting a story actually mean?</strong></h2><p id="26020bc7-6618-80d4-b814-da8c802d178b" class="" dir="auto">In order to achieve balance, it is usual for news programs to invite a spokesperson from each side of an argument or issue to contribute to an interview, and the interviewer is supposed to challenge them equally, and give then each time to respond. There may be two or three people if it is a short news item, or many more if a whole program is devoted to an issue. This seems fair. The audience gets to hear all sides of the issue and make up their own mind. But is this always balanced?</p><p id="26020bc7-6618-809b-b6bc-ca4764316f9f" class="" dir="auto">
+</p><h3 id="26020bc7-6618-80c8-8e92-d9f9aa2d85a2" class="" dir="auto"><mark class="highlight-blue" data-notion-highlight="blue">Activity: A Thought Experiment</mark></h3><p id="26020bc7-6618-80ec-bf7f-de3e27e481a3" class="" dir="auto">For example, imagine if the BBC decided to run a news item on whether or not the earth was round, and each day for a week they interviewed a scientist who believed this to be true, and a member of the flat earth society, who did not. This would be balanced, but would it be fair, or biased? Is the argument that the earth is flat strong or important enough to merit as much airtime as the argument that the earth is round? If you were planning to cover a story like this – where the weight of evidence was clearly very different on each side - how would you go about planning the program?</p><p id="26020bc7-6618-807b-8259-d100a23bf6da" class="" dir="auto">
+</p><p id="26020bc7-6618-801a-8d6c-c1cda0927c61" class="" dir="auto">The example of the flat versus the round earth may seem easy, but the issue of balance can be very difficult, especially where very strong beliefs are involved, and the stakes are very high. A real case relates to the very prolonged debate around the safety of the combined <a href="https://beep.ac.uk/content/299.0.html">measles, mumps and rubella (MMR) vaccine</a>. What can you find out about this debate? Why is it so controversial? Why is it so important to everyone, not just the parents or care takers making a choice for their child?<br/></p><h2 id="26020bc7-6618-80fd-aa37-e3e806a7eb34" class="" dir="auto">Bias and Culture: Cultural Bias</h2><p id="26020bc7-6618-80a7-8b12-eb22bb94c7e8" class="" dir="auto">It is very hard to avoid a cultural bias, after all each of us is brought up in and lives within our own culture.  We each have our history, both of our country and race, and our religious beliefs. However, peoples&#x27; beliefs and values do not always coincide with those of others.</p><p id="26020bc7-6618-80cf-a91c-cc0918c3ac36" class="" dir="auto">This is particularly true of the world wide web where people can easily set up websites to publicize their beliefs whether these match those of others or not.</p><p id="26020bc7-6618-80a3-bcc8-c8c3cbaff4b4" class="" dir="auto">In order to be able to investigate whether communicators on a website are unbiased you need to thoroughly research the area by visiting as wide a range of websites as possible in the time available. For each website you need to note its author or publisher and any affiliations. Never copy information from a website with checking on the Home Page for an About link to learn more about the authors.</p><p id="26020bc7-6618-80fb-8647-c3797eec57ea" class="" dir="auto">
+</p><h2 id="26020bc7-6618-8089-aa58-cb713bb94500" class="" dir="auto">Bias and Language: Specialist Language</h2><p id="26020bc7-6618-80f8-bfe9-cb80473a81c7" class="" dir="auto">The presentation of information to a non-specialist audience is always difficult. Specialists in any field use particular words and ways of expressing themselves that are their own short hand, and can seem very cliquey and alienating to anyone who is not in their ‘club’. This is true whatever the subject – just think about the special language used in sport for example. Who knows what off side means if they are not into football? Or what a googly is if they don’t play cricket?</p><p id="26020bc7-6618-802f-b9f7-dccacaa3c0a6" class="" dir="auto">Often this does not really matter, but when the specialists are trying to inform non-specialists about things that affect their daily lives, possibly in life altering ways, this becomes serious. This is the situation we have when scientists and non-scientists try to communicate about science. The potential for misunderstanding, and miscommunication is huge. This is why we are all so reliant on specialist communicators to interpret between the two communities – specialist and non-specialist.</p><p id="26020bc7-6618-8027-b444-db9db4a61338" class="" dir="auto">But how can we tell when the communicators are fair, unbiased, and accurate, and when they are inaccurate, through accident or on purpose, because they have a particular view they want to present?</p><p id="26020bc7-6618-8078-af28-efa5daa34f60" class="" dir="auto">
+</p><h2 id="26020bc7-6618-801c-b3fd-f6d69b0fbe92" class="" dir="auto">Bias and Funding</h2><p id="26020bc7-6618-8033-8529-fc75d739e8a9" class="" dir="auto">The issue of bias is a very tricky one to deal with. For example, it is usually assumed in the popular media (and sometimes in the specialist media too) that if research is funded by an interest group the results cannot be free from bias. So, if you have paid me to find out something, you have no chance of me telling you the truth because I will only tell you what you want to hear. Or if I find something you do not like, you will stop me telling anyone else. This may seem like ‘common sense’ but in practice commercial or other vested interests often fund research, and in the contract to carry out the work there will be conditions relating to what can be done with the findings.</p><p id="26020bc7-6618-8065-860e-e4ba2449dde3" class="" dir="auto">For example it is possible to have a contract that says that the findings can be published, whatever they say. Or it may be that the contract does put some restrictions on the publication of the findings, or on the design of the research, so that there are problems of bias. But unless you know the terms of the contract, you cannot know for sure.</p><p id="26020bc7-6618-80cc-8ac5-c824e31e7b8e" class="" dir="auto">
+</p><h3 id="26020bc7-6618-80ea-a568-fd6f13ba3d84" class="" dir="auto"><mark class="highlight-blue" data-notion-highlight="blue">Activity: A Thought Experiment</mark></h3><p id="26020bc7-6618-8023-8700-ebb72144c8f4" class="" dir="auto">Is it safer to assume that if a tobacco company pays for research it is bound to be biased towards saying smoking is OK? Or in the name of fairness, should we be more open minded?</p><p id="26020bc7-6618-806e-a634-ea7189147b3e" class="" dir="auto"><strong>What do you think?</strong></p><p id="26020bc7-6618-8093-a9dc-e9801519f650" class="" dir="auto">
+</p><h3 id="26020bc7-6618-80e7-9d7c-cdd3fb12174a" class="" dir="auto">Cost-Benefit Analysis</h3><hr id="26020bc7-6618-80e9-931d-d202bbc3a833" dir="auto"/><p id="26020bc7-6618-80bc-aa61-c3120765a115" class="" dir="auto">Cost-benefit analysis is <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">consequentialist ethics</mark> in action. It is a powerful, widely used and relatively easy tool in which the costs are weighed against the benefits for deciding whether to make a change, for example to develop a new drug.</p><p id="26020bc7-6618-8094-a4a8-e5a80ba1e7c9" class="" dir="auto">Developing a new drug is hugely costly, and gets progressively expensive as the process continues. In the early stages, when a new potentially useful compound has been identified it has to be tested, first in the lab and then on two different species of animal. If you want to read more about animals in research, click <a href="https://beep.ac.uk/content/268.0.html">here</a>.</p><p id="26020bc7-6618-808c-b906-e3084e77ad00" class="" dir="auto">First a careful cost-benefit analysis is made. The actual financial costs of development are calculated and then set against the benefit that is expected to come from deploying the drug. Where costs or benefits are paid or received over long periods of time, pharmaceutical companies have to plan for the time it will take for the benefits to repay the costs.</p><p id="26020bc7-6618-80a4-829d-cd0e5a4afc52" class="" dir="auto">Similarly, risk-benefit analysis weighs the probability and amount of potential harm against the probability and amount of potential benefit of introducing a change. Various measures of harm and risk are used. This form of analysis is widely used to set standards of public and workplace health and to assess new medicines and medical technologies. However it is more subjective, as people’s opinions vary about the “value” placed on different risks and benefits.</p><p id="26020bc7-6618-8095-89e8-ec7808d20c9a" class="" dir="auto"><a href="http://en.wikipedia.org/wiki/Risk-benefit_analysis">Risk benefit analysis – Wikipedia</a></p><p id="26020bc7-6618-8092-9327-ccded402d453" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

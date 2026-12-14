@@ -1,0 +1,827 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>使用markdown语法将Notion作为笔记和项目管理工具</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="26120bc7-6618-8041-b4cb-d15a6b604145" class="page sans"><header><h1 class="page-title" dir="auto">使用markdown语法将Notion作为笔记和项目管理工具</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="26120bc7-6618-8094-8329-c84c27710cb7" class="" dir="auto"><a href="https://markdown.com.cn/">Source Page</a></p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26120bc7-6618-805f-a13b-dacae432af21" style="display:inline-block">Markdown基本语法</h1></summary><div class="indented"><hr id="26120bc7-6618-8032-a2c1-ca609a81c2c5" dir="auto"/><h1 id="26120bc7-6618-80df-80c5-d650664cb617" class="" dir="auto">Markdown标题语法</h1><hr id="26120bc7-6618-800e-a204-c234f79ba48d" dir="auto"/><p id="26120bc7-6618-8074-b45d-ef05bd78a290" class="" dir="auto">要创建标题，请在单词或短语前面添加井号 (<code>#</code>) 。<code>#</code> 的数量代表了标题的级别。例如，添加三个 <code>#</code> 表示创建一个三级标题 (<code>&lt;h3&gt;</code>) (例如：<code>### My Header</code>)。<br/></p><table id="26120bc7-6618-80d3-ab53-d65f93eaedd7" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-80c1-9091-f1efa70aa7fc" dir="ltr"><th id="rlTS" class="simple-table-header-color simple-table-header">Markdown语法</th><th id="f]r:" class="simple-table-header-color simple-table-header">预览效果</th></tr></thead><tbody><tr id="26120bc7-6618-80f5-bdb2-e53fa3e79f1f" dir="ltr"><td id="rlTS" class=""><code># Heading level 1</code></td><td id="f]r:" class=""><strong>Heading level 1</strong></td></tr><tr id="26120bc7-6618-8000-9bd1-ee2ab7e48f0b" dir="ltr"><td id="rlTS" class=""><code>## Heading level 2</code></td><td id="f]r:" class=""><strong>Heading level 2</strong></td></tr><tr id="26120bc7-6618-80ea-83b9-f1587b0a7b37" dir="ltr"><td id="rlTS" class=""><code>### Heading level 3</code></td><td id="f]r:" class=""><strong>Heading level 3</strong></td></tr><tr id="26120bc7-6618-8072-86c8-db3ccd1805a1" dir="ltr"><td id="rlTS" class=""><code>#### Heading level 4</code></td><td id="f]r:" class=""><strong>Heading level 4</strong></td></tr><tr id="26120bc7-6618-8064-b5cb-c0e810f084eb" dir="ltr"><td id="rlTS" class=""><code>##### Heading level 5</code></td><td id="f]r:" class=""><strong>Heading level 5</strong></td></tr><tr id="26120bc7-6618-805f-b928-e6f53695f864" dir="ltr"><td id="rlTS" class=""><code>###### Heading level 6</code></td><td id="f]r:" class=""><strong>Heading level 6</strong></td></tr></tbody></table><p id="26120bc7-6618-80a6-8d88-f89f9ddab036" class="" dir="auto">
+</p><h1 id="26120bc7-6618-8017-b0ae-e956fbfed697" class="" dir="auto">Markdown段落语法</h1><hr id="26120bc7-6618-80ab-90a0-d060fe0aea57" dir="auto"/><p id="26120bc7-6618-80a5-9cf2-cfaa032ba4df" class="" dir="auto">要创建段落，请使用空白行将一行或多行文本进行分隔。不要用空格（spaces）或制表符（ tabs）缩进段落。</p><table id="26120bc7-6618-80cb-a771-dd4eaff5de30" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-803b-8214-cacef65fc22e" dir="ltr"><th id="E]}P" class="simple-table-header-color simple-table-header">Markdown语法</th><th id="QYWQ" class="simple-table-header-color simple-table-header">预览效果</th></tr></thead><tbody><tr id="26120bc7-6618-8089-8343-f7c4f4045dfc" dir="ltr"><td id="E]}P" class=""><code>I really like using Markdown.I think I&#x27;ll use it to format all of my documents from now on.</code></td><td id="QYWQ" class="">I really like using Markdown.<br/>I think I&#x27;ll use it to format all of my documents from now on.</td></tr></tbody></table><table id="26120bc7-6618-80ac-969c-deaae3b96d26" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-8082-b0ac-e04161fc4b80" dir="ltr"><th id="^zLz" class="simple-table-header-color simple-table-header">✅  Do this</th><th id="KjAr" class="simple-table-header-color simple-table-header">❌  Don&#x27;t do this</th></tr></thead><tbody><tr id="26120bc7-6618-808f-8998-e248769960e1" dir="ltr"><td id="^zLz" class=""><code>Don&#x27;t put tabs or spaces in front of your paragraphs.Keep lines left-aligned like this.</code></td><td id="KjAr" class=""><code>This can result in unexpected formatting problems.  Don&#x27;t add tabs or spaces in front of paragraphs.</code></td></tr></tbody></table><h1 id="26120bc7-6618-807e-8fdf-c87e906c3576" class="" dir="auto">Markdown强调语法</h1><hr id="26120bc7-6618-8064-baf8-d52a11565a71" dir="auto"/><p id="26120bc7-6618-80b8-be48-c6bedc647221" class="" dir="auto">通过将文本设置为粗体或斜体来强调其重要性。</p><h3 id="26120bc7-6618-8043-b0d0-db59af96e84b" class="" dir="auto">粗体（Bold）</h3><p id="26120bc7-6618-8081-89e9-f0423b2cef7d" class="" dir="auto">要加粗文本，请在单词或短语的前后各添加<mark class="highlight-yellow_background" data-notion-highlight="yellow_background">两个</mark>星号（asterisks）。如需加粗一个单词或短语的中间部分用以表示强调的话，请在要加粗部分的两侧各添加两个星号（asterisks）。</p><table id="26120bc7-6618-80ba-a197-d188e28e24c8" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-809a-b6f8-c39753ea8b72" dir="ltr"><th id="ip\V" class="simple-table-header-color simple-table-header">Markdown语法</th><th id="{AEY" class="simple-table-header-color simple-table-header">预览效果</th></tr></thead><tbody><tr id="26120bc7-6618-8090-ac8e-f0bb22070402" dir="ltr"><td id="ip\V" class=""><code>I just love **bold text**.</code></td><td id="{AEY" class="">I just love <strong>bold text</strong>.</td></tr><tr id="26120bc7-6618-80c3-b48e-f197be50dafa" dir="ltr"><td id="ip\V" class=""><code>Love**is**bold</code></td><td id="{AEY" class="">Love<strong>is</strong>bold</td></tr></tbody></table><h3 id="26120bc7-6618-8026-b31e-e5e3a7d8f770" class="" dir="auto">斜体（Italic）</h3><p id="26120bc7-6618-8031-b92e-e74314e060f9" class="" dir="auto">用斜体显示文本，请在单词或短语前后添加<mark class="highlight-yellow_background" data-notion-highlight="yellow_background">一个</mark>星号（asterisk）。要斜体突出单词的中间部分，请在字母前后各添加一个星号，中间不要带空格。</p><table id="26120bc7-6618-80c5-9603-e09b74284ded" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-80f9-9e88-f57ab1ebcadb" dir="ltr"><th id="ZQYX" class="simple-table-header-color simple-table-header">Markdown语法</th><th id="u]_b" class="simple-table-header-color simple-table-header">预览效果</th></tr></thead><tbody><tr id="26120bc7-6618-8006-ba19-dee3f7315a94" dir="ltr"><td id="ZQYX" class=""><code>Italicized text is the *cat&#x27;s meow*.</code></td><td id="u]_b" class="">Italicized text is the <em>cat’s meow</em>.</td></tr><tr id="26120bc7-6618-8072-8919-e54464f8e112" dir="ltr"><td id="ZQYX" class=""><code>A*cat*meow</code></td><td id="u]_b" class="">A<em>cat</em>meow</td></tr></tbody></table><p id="26120bc7-6618-8041-97f0-f87582cb1acc" class="" dir="auto">
+</p><h2 id="26120bc7-6618-805e-85ec-cfc5c206a3e0" class="" dir="auto">粗体和斜体</h2><p id="26120bc7-6618-808e-b05e-cefbf493450f" class="" dir="auto">要同时用粗体和斜体突出显示文本，请在单词或短语的前后各添加三个星号或下划线。要加粗并用斜体显示单词或短语的中间部分，请在要突出显示的部分前后各添加三个星号，中间不要带空格。</p><table id="26120bc7-6618-8094-af55-d7e2dee5a352" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-808c-8797-d8b7e5125d3a" dir="ltr"><th id="RDNA" class="simple-table-header-color simple-table-header">Markdown语法</th><th id="~NNb" class="simple-table-header-color simple-table-header">预览效果</th></tr></thead><tbody><tr id="26120bc7-6618-8070-af9c-cb552550a3bc" dir="ltr"><td id="RDNA" class=""><code>This text is ***really important***.</code></td><td id="~NNb" class="">This text is <em><strong>really important</strong></em>.</td></tr><tr id="26120bc7-6618-8021-ad4b-e91550243a36" dir="ltr"><td id="RDNA" class=""><code>This is really***very***important text.</code></td><td id="~NNb" class="">This is really<em><strong>very</strong></em>important text.</td></tr></tbody></table><p id="26120bc7-6618-802a-b942-f8840762685d" class="" dir="auto">
+</p><h1 id="26120bc7-6618-804e-8238-e6f8c3a20811" class="" dir="auto">Markdown引用语法</h1><hr id="26120bc7-6618-8086-b512-c1a1243a8f94" dir="auto"/><p id="26120bc7-6618-809a-9f77-d784544b7ee2" class="" dir="auto">要创建块引用，请在段落前添加一个 <code>&gt;</code> 符号。</p><p id="26120bc7-6618-8008-97f7-f2309c644c65" class="" dir="auto"><code>&gt; Dorothy followed her through many of the beautiful rooms in her castle.</code></p><p id="26120bc7-6618-801c-b98a-edba972e4857" class="" dir="auto">渲染效果如下所示：</p><blockquote id="26120bc7-6618-8086-a370-c599002c12d7" class="" dir="auto">Dorothy followed her through many of the beautiful rooms in her castle.</blockquote><h3 id="26120bc7-6618-80ae-836c-c1cd09dc6f8a" class="" dir="auto"><strong>多个段落的块引用</strong></h3><p id="26120bc7-6618-80de-bbec-dc21e6367c28" class="" dir="auto">块引用可以包含多个段落。为段落之间的空白行添加一个 <code>&gt;</code> 符号。</p><p id="26120bc7-6618-801a-879b-ffee3b3703f0" class="" dir="auto"><code>&gt; Dorothy followed her through many of the beautiful rooms in her castle.<br/>&gt;<br/>&gt; The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.</code></p><p id="26120bc7-6618-80af-bbcd-d3c6ce6856de" class="" dir="auto">渲染效果如下：</p><blockquote id="26120bc7-6618-8063-9725-ff28cfa4dcec" class="" dir="auto">Dorothy followed her through many of the beautiful rooms in her castle.<p id="26120bc7-6618-80f9-8a24-d9e10a2021df" class="" dir="auto">The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.</p></blockquote><h3 id="26120bc7-6618-8003-9aa6-fe73b80972af" class="" dir="auto"><strong>嵌套块引用</strong></h3><p id="26120bc7-6618-8076-a9d8-d73b0f961dbd" class="" dir="auto">块引用可以嵌套。在要嵌套的段落前添加一个 <code>&gt;&gt;</code> 符号。</p><p id="26120bc7-6618-80ce-931a-e05bab9e3b1e" class="" dir="auto"><code>&gt; Dorothy followed her through many of the beautiful rooms in her castle.<br/>&gt;<br/>&gt;&gt; The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.</code></p><p id="26120bc7-6618-8077-8b4a-c90dbf28ac63" class="" dir="auto">渲染效果如下：</p><blockquote id="26120bc7-6618-8030-a213-fe82b597d55a" class="" dir="auto">Dorothy followed her through many of the beautiful rooms in her castle.<blockquote id="26120bc7-6618-80e3-87cd-dab2c267905c" class="" dir="auto">The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.</blockquote></blockquote><h3 id="26120bc7-6618-809f-a534-e74b93216e3b" class="" dir="auto"><strong>带有其它元素的块引用</strong></h3><p id="26120bc7-6618-8075-b7b7-c02efbff2105" class="" dir="auto">块引用可以包含其他 Markdown 格式的元素。并非所有元素都可以使用，你需要进行实验以查看哪些元素有效。</p><p id="26120bc7-6618-80f8-aa68-fab5c250d3ad" class="" dir="auto"><code>&gt; #### The quarterly results look great!<br/>&gt;<br/>&gt; - Revenue was off the chart.<br/>&gt; - Profits were higher than ever.<br/>&gt;<br/>&gt;  *Everything* is going according to **plan**.</code></p><p id="26120bc7-6618-8079-8a1b-d4b4ac9be9de" class="" dir="auto">渲染效果如下：</p><blockquote id="26120bc7-6618-8072-ab17-e5f33e187eb8" class="" dir="auto">The quarterly results look great!<ul id="26120bc7-6618-80e7-97d9-fe84b71867b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Revenue was off the chart.</li></ul><ul id="26120bc7-6618-8009-8a15-cff7abed9589" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Profits were higher than ever.</li></ul><p id="26120bc7-6618-80db-af2d-e2a7ac83dac8" class="" dir="auto"><em>Everything</em> is going according to <strong>plan</strong>.</p></blockquote><p id="26120bc7-6618-802f-86c4-f6930cdcf913" class="" dir="auto">
+</p><p id="26120bc7-6618-806c-b04c-cd9d370d3ad7" class="" dir="auto">
+</p><h1 id="26120bc7-6618-80f2-978d-db24b93d72fc" class="" dir="auto">Markdown列表语法</h1><hr id="26120bc7-6618-802d-8fbb-c33c3b4de264" dir="auto"/><p id="26120bc7-6618-8095-8fb5-f373b2baabb9" class="" dir="auto">可以将多个条目组织成有序或无序列表。</p><h2 id="26120bc7-6618-805e-b5a9-d39c1cb4d199" class="" dir="auto"><strong>有序列表</strong></h2><p id="26120bc7-6618-80e2-837a-e44d072bc67a" class="" dir="auto">要创建有序列表，请在每个列表项前添加数字并紧跟一个英文句点。数字不必按数学顺序排列，但是列表应当以数字 1 起始。</p><table id="26120bc7-6618-805b-b3c0-deff5b8b5b83" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-80d5-aa41-f158f4e83d28" dir="ltr"><th id="c_O^" class="simple-table-header-color simple-table-header">Markdown语法</th><th id="O=\G" class="simple-table-header-color simple-table-header">预览效果</th></tr></thead><tbody><tr id="26120bc7-6618-80f1-8d69-d7f5a61ea675" dir="ltr"><td id="c_O^" class="">1. First item  <br/>2. Second item<br/>3. Third item<br/>4. Fourth item</td><td id="O=\G" class="">1. First item<br/>2. Second item<br/>3. Third item<br/>4. Fourth item</td></tr><tr id="26120bc7-6618-80e2-a6ba-ee289eeb1c2e" dir="ltr"><td id="c_O^" class="">1. First item<br/>2. Second item<br/>3. Third item<br/>    1. Indented item<br/>    2. Indented item<br/>4. Fourth item</td><td id="O=\G" class="">1. First item<br/>2. Second item<br/>3. Third item<br/>    1. Indented item<br/>    2. Indented item<br/>4. Fourth item</td></tr></tbody></table><h2 id="26120bc7-6618-801a-8de4-ca6dfecff2c9" class="" dir="auto"><strong>无序列表</strong></h2><p id="26120bc7-6618-802d-8fe1-f63b3d1032c1" class="" dir="auto">要创建无序列表，请在每个列表项前面添加破折号 (-)、星号 (*) 或加号 (+) 。缩进一个或多个列表项可创建嵌套列表。（don&#x27;t mix and match delimiters in the same list — pick one and stick with it.）</p><table id="26120bc7-6618-8062-83fb-c35b615135b4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-807b-b25e-dc0cf97cae93" dir="ltr"><th id="CJnl" class="simple-table-header-color simple-table-header">Markdown语法</th><th id="nUg=" class="simple-table-header-color simple-table-header">预览效果</th></tr></thead><tbody><tr id="26120bc7-6618-8064-be37-e73b7e7aced0" dir="ltr"><td id="CJnl" class=""><code>- First item- Second item- Third item- Fourth item</code></td><td id="nUg=" class="">• First item<br/>• Second item<br/>• Third item<br/>• Fourth item</td></tr><tr id="26120bc7-6618-80a4-b52c-f0f576146bf1" dir="ltr"><td id="CJnl" class=""><code>* First item* Second item* Third item* Fourth item</code></td><td id="nUg=" class="">• First item<br/>• Second item<br/>• Third item<br/>• Fourth item</td></tr><tr id="26120bc7-6618-8055-ba4f-c7302b399d17" dir="ltr"><td id="CJnl" class=""><code>+ First item+ Second item+ Third item+ Fourth item</code></td><td id="nUg=" class="">• First item<br/>• Second item<br/>• Third item<br/>• Fourth item</td></tr><tr id="26120bc7-6618-807d-b44f-e85b3c723ca9" dir="ltr"><td id="CJnl" class="">- First item<br/>- Second item<br/>- Third item<br/>    - Indented item<br/>    - Indented item<br/>- Fourth item</td><td id="nUg=" class="">• First item<br/>• Second item<br/>• Third item<br/>    ◦ Indented item<br/>    ◦ Indented item<br/>• Fourth item</td></tr></tbody></table><h3 id="26120bc7-6618-80d5-a965-e8c7266f11eb" class="" dir="auto"><strong>在列表中嵌套其他元素</strong></h3><p id="26120bc7-6618-805d-b58d-f3b10064a35b" class="" dir="auto">要在保留列表连续性的同时在列表中添加另一种元素，请将该元素缩进四个空格或一个制表符，如下例所示：</p><h3 id="26120bc7-6618-8045-b101-f34665164ed5" class="" dir="auto"><strong>段落</strong></h3><p id="26120bc7-6618-805e-b3b2-dcce5989463d" class="" dir="auto"><code>* This is the first list item.<br/>* Here&#x27;s the second list item. </code><div class="indented"><p id="26120bc7-6618-8023-bccd-ec5482963330" class="" dir="auto"><code>I need to add another paragraph below the second list item.</code></p></div></p><p id="26120bc7-6618-80da-bd6d-dfa27c183f4c" class="" dir="auto"><code>* And here&#x27;s the third list item.</code></p><p id="26120bc7-6618-8076-a3f0-eee6c2b92c57" class="" dir="auto">渲染效果如下：</p><ul id="26120bc7-6618-8062-a28b-c8028788509e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">This is the first list item.</li></ul><ul id="26120bc7-6618-8033-b85e-c096a319b539" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Here&#x27;s the second list item.<p id="26120bc7-6618-800a-8f5c-d95b7110a6ed" class="" dir="auto">I need to add another paragraph below the second list item.</p></li></ul><ul id="26120bc7-6618-80ba-baa2-c00a179d61d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">And here&#x27;s the third list item.</li></ul><h3 id="26120bc7-6618-80cb-ac6d-d5c04b083187" class="" dir="auto"><strong>引用块</strong></h3><p id="26120bc7-6618-80fb-b773-f2d9a308e483" class="" dir="auto"><code>* This is the first list item.<br/>* Here&#x27;s the second list item. </code><div class="indented"><p id="26120bc7-6618-8054-98c9-eb8290de4479" class="" dir="auto"><code>&gt; A blockquote would look great below the second list item.</code></p></div></p><p id="26120bc7-6618-804d-9500-f042b5b53658" class="" dir="auto"><code>* And here&#x27;s the third list item.</code></p><p id="26120bc7-6618-80fc-beb5-ce22b4f67b01" class="" dir="auto">渲染效果如下：</p><ul id="26120bc7-6618-8062-8146-fb37ff121a24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">This is the first list item.</li></ul><ul id="26120bc7-6618-800b-bb00-df9132fd97bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Here&#x27;s the second list item.<blockquote id="26120bc7-6618-800c-bbdb-c7ff64df10ab" class="" dir="auto">A blockquote would look great below the second list item.</blockquote></li></ul><ul id="26120bc7-6618-8044-94de-cbb1125adcad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">And here&#x27;s the third list item.</li></ul><h3 id="26120bc7-6618-8025-8398-f26c1e9f690e" class="" dir="auto"><strong>代码块</strong></h3><p id="26120bc7-6618-80e8-9b0f-c895251224b8" class="" dir="auto"><strong><a href="https://markdown.com.cn/basic-syntax/lists.html#code-blocks">代码块</a></strong>通常采用四个空格或一个制表符缩进。当它们被放在列表中时，请将它们缩进八个空格或两个制表符。</p><p id="26120bc7-6618-809f-b509-c7c98345176e" class="" dir="auto"><code>1.  Open the file.<br/>2.  Find the following code block on line 21:<br/><br/>        &amp;lt;html&gt;<br/>          &amp;lt;head&gt;<br/>            &amp;lt;title&gt;Test&amp;lt;/title&gt;<br/>          &amp;lt;/head&gt;<br/><br/>3.  Update the title to match the name of your website.</code></p><p id="26120bc7-6618-80dd-9f34-f644f3e2aec2" class="" dir="auto">渲染效果如下：</p><ol type="1" id="26120bc7-6618-804b-a8de-e56377d8423f" class="numbered-list" start="1" dir="auto"><li>Open the file.</li></ol><ol type="1" id="26120bc7-6618-807a-bbab-f3b83bb16703" class="numbered-list" start="2" dir="auto"><li>Find the following code block on line 21:<p id="26120bc7-6618-806d-9940-c025d9b9f351" class="" dir="auto"><code>&amp;lt;html&gt;<br/>  &amp;lt;head&gt;<br/>    &amp;lt;title&gt;Test&amp;lt;/title&gt;<br/>  &amp;lt;/head&gt;</code></p></li></ol><ol type="1" id="26120bc7-6618-8080-bf21-c86b8bee5a64" class="numbered-list" start="3" dir="auto"><li>Update the title to match the name of your website.</li></ol><h3 id="26120bc7-6618-8070-a064-e35c80e47510" class="" dir="auto"><strong>图片</strong></h3><p id="26120bc7-6618-802b-9644-d6ad9832b1a0" class="" dir="auto"><code>1.  Open the file containing the Linux mascot.<br/>2.  Marvel at its beauty.<br/><br/>    ![Tux, the Linux mascot](/assets/images/tux.png)<br/><br/>3.  Close the file.</code></p><p id="26120bc7-6618-80db-b43b-c5f86672f5dd" class="" dir="auto">渲染效果如下：</p><ol type="1" id="26120bc7-6618-8035-93f2-fcaf43fcfe03" class="numbered-list" start="1" dir="auto"><li>Open the file containing the Linux mascot.</li></ol><ol type="1" id="26120bc7-6618-80cb-b0ad-e9f705421031" class="numbered-list" start="2" dir="auto"><li>Marvel at its beauty.</li></ol><p id="26120bc7-6618-80d7-b665-e3021b75fbb5" class="" dir="auto"><div class="indented"><figure id="26120bc7-6618-8000-88ce-f309ff6f1a4e" class="image" data-notion-image="data:image/png;base64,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" dir="ltr"><a href="data:image/png;base64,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"><img src="data:image/png;base64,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"/></a></figure></div></p><figure id="26120bc7-6618-808a-8178-d4b58ff73a26" class="image" data-notion-image="%E4%BD%BF%E7%94%A8markdown%E8%AF%AD%E6%B3%95%E5%B0%86Notion%E4%BD%9C%E4%B8%BA%E7%AC%94%E8%AE%B0%E5%92%8C%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7/image.png" dir="ltr"><a href="%E4%BD%BF%E7%94%A8markdown%E8%AF%AD%E6%B3%95%E5%B0%86Notion%E4%BD%9C%E4%B8%BA%E7%AC%94%E8%AE%B0%E5%92%8C%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7/image.png"><img style="width:100px" src="%E4%BD%BF%E7%94%A8markdown%E8%AF%AD%E6%B3%95%E5%B0%86Notion%E4%BD%9C%E4%B8%BA%E7%AC%94%E8%AE%B0%E5%92%8C%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7/image.png"/></a></figure><ol type="1" id="26120bc7-6618-80f4-8c17-cd3a9e48718c" class="numbered-list" start="1" dir="auto"><li>Close the file.</li></ol><h3 id="26120bc7-6618-8025-97ea-fc45f38444e9" class="" dir="auto"><strong>列表</strong></h3><p id="26120bc7-6618-807b-800e-e6808b09f597" class="" dir="auto">You can nest an unordered list in an ordered list, or vice versa.</p><p id="26120bc7-6618-80f1-9034-c48548e90873" class="" dir="auto"><code>1. First item<br/>2. Second item<br/>3. Third item<br/>    - Indented item<br/>    - Indented item<br/>4. Fourth item</code></p><p id="26120bc7-6618-80e8-8fa3-e0b75ba1bed0" class="" dir="auto">渲染效果如下：</p><ol type="1" id="26120bc7-6618-8029-aafa-f26a72940234" class="numbered-list" start="1" dir="auto"><li>First item</li></ol><ol type="1" id="26120bc7-6618-805e-a777-cd6834f62d3b" class="numbered-list" start="2" dir="auto"><li>Second item</li></ol><ol type="1" id="26120bc7-6618-8083-a340-e120caa6fe5a" class="numbered-list" start="3" dir="auto"><li>Third item<ul id="26120bc7-6618-80c0-9df7-dec014f92f23" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Indented item</li></ul><ul id="26120bc7-6618-80e8-acca-dc56cd1dc9ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Indented item</li></ul></li></ol><ol type="1" id="26120bc7-6618-80ab-8c98-ec407d06e1e7" class="numbered-list" start="4" dir="auto"><li>Fourth item</li></ol><p id="26120bc7-6618-80a0-97c0-c0161b0520b0" class="" dir="auto">
+</p><h1 id="26120bc7-6618-80ce-a9b4-f875bde8fec7" class="" dir="auto">Markdown代码语法</h1><hr id="26120bc7-6618-807d-a278-eef73c1d6df0" dir="auto"/><p id="26120bc7-6618-80e2-8bfa-c589e8f8d4e1" class="" dir="auto">要将单词或短语表示为代码，请将其包裹在反引号 (<code>`</code>) 中。</p><table id="26120bc7-6618-80d7-8f07-d139329e282d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-80f1-b645-ed88d81a7bf9" dir="ltr"><th id="QU_:" class="simple-table-header-color simple-table-header">Markdown语法</th><th id="cW;`" class="simple-table-header-color simple-table-header">预览效果</th></tr></thead><tbody><tr id="26120bc7-6618-80ef-aa93-fd6f253a6871" dir="ltr"><td id="QU_:" class=""><code>At the command prompt, type `nano`.</code></td><td id="cW;`" class="">At the command prompt, type <code>nano</code>.</td></tr></tbody></table><h3 id="26120bc7-6618-8034-8c16-e810ebeaa599" class="" dir="auto"><strong>转义反引号</strong></h3><p id="26120bc7-6618-8042-a96b-fcb6cade97c6" class="" dir="auto">如果你要表示为代码的单词或短语中包含一个或多个反引号，则可以通过将单词或短语包裹在双反引号(<code>``</code>)中。</p><table id="26120bc7-6618-8011-8757-de5411057411" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-8023-b7f5-edb644c208eb" dir="ltr"><th id="UUnq" class="simple-table-header-color simple-table-header">Markdown语法</th><th id="cDCh" class="simple-table-header-color simple-table-header">预览效果</th></tr></thead><tbody><tr id="26120bc7-6618-80b5-8d56-c08199c38344" dir="ltr"><td id="UUnq" class=""><code>``Use `code` in your Markdown file.``</code></td><td id="cDCh" class=""><code>Use `code` in your Markdown file.</code></td></tr></tbody></table><p id="26120bc7-6618-8067-94f3-db09acee10f0" class="" dir="auto">
+</p><h1 id="26120bc7-6618-8057-b0f1-c033d951a5e5" class="" dir="auto">Markdown分隔线语法</h1><hr id="26120bc7-6618-8022-b64b-f447f611ff1e" dir="auto"/><p id="26120bc7-6618-8002-aaa6-e9c565b8f86e" class="" dir="auto">要创建分隔线，请在单独一行上使用三个破折号 (<code>---</code>) ，并且不能包含其他内容。为了兼容性，请在分隔线的前后均添加空白行。</p><table id="26120bc7-6618-8013-b3c6-ce1824fe2350" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-800b-a3b6-eceadbafe189" dir="ltr"><th id="m]_z" class="simple-table-header-color simple-table-header">✅  Do this</th><th id="MhDS" class="simple-table-header-color simple-table-header">❌  Don&#x27;t do this</th></tr></thead><tbody><tr id="26120bc7-6618-808f-b120-d9d4071bba50" dir="ltr"><td id="m]_z" class=""><code>Try to put a blank line before...---...and after a horizontal rule.</code></td><td id="MhDS" class=""><code>Without blank lines, this would be a heading.---Don&#x27;t do this!</code></td></tr></tbody></table><p id="26120bc7-6618-802f-be93-d020e5d1fda0" class="" dir="auto">
+</p><h1 id="26120bc7-6618-8069-91dc-e9851edc757d" class="" dir="auto">Markdown链接语法</h1><hr id="26120bc7-6618-8057-892e-ec698e0a6497" dir="auto"/><p id="26120bc7-6618-80e4-bfae-fdf6362b095b" class="" dir="auto">链接文本放在中括号内，链接地址放在后面的括号中，链接title可选。</p><p id="26120bc7-6618-8096-bf27-f12531a51e50" class="" dir="auto">超链接Markdown语法代码：<code>[超链接显示名](超链接地址 &quot;超链接title&quot;)</code></p><p id="26120bc7-6618-8018-8b35-ef13a11d4148" class="" dir="auto">对应的HTML代码：<code>&lt;a href=&quot;超链接地址&quot; title=&quot;超链接title&quot;&gt;超链接显示名&lt;/a&gt;</code></p><p id="26120bc7-6618-80e3-82ad-dfa685b5c0f7" class="" dir="auto"><code>这是一个链接 [Markdown语法](https://markdown.com.cn)。</code></p><p id="26120bc7-6618-80bb-86da-cf97ae42a47b" class="" dir="auto">渲染效果如下：</p><p id="26120bc7-6618-80b1-ba06-f54b3c0cf013" class="" dir="auto">这是一个链接 <strong><a href="https://markdown.com.cn/">Markdown语法 (opens new window)</a></strong>。</p><h3 id="26120bc7-6618-8004-b645-c401f4855fda" class="" dir="auto"><strong>给链接增加 Title</strong></h3><p id="26120bc7-6618-802c-84ac-c9bf1139c028" class="" dir="auto">链接title是当鼠标悬停在链接上时会出现的文字，这个title是可选的，它放在圆括号中链接地址后面，跟链接地址之间以空格分隔。</p><p id="26120bc7-6618-80e0-8967-cbd0c735489c" class="" dir="auto"><code>这是一个链接 [Markdown语法](https://markdown.com.cn &quot;最好的markdown教程&quot;)。</code></p><p id="26120bc7-6618-80a1-a9a3-ea92f21bf02f" class="" dir="auto">渲染效果如下：</p><p id="26120bc7-6618-80b3-84fe-e0bdb2e692e1" class="" dir="auto">这是一个链接 <strong><a href="https://markdown.com.cn/">Markdown语法 (opens new window)</a></strong>。</p><h3 id="26120bc7-6618-80f7-b7f2-e11f1d9d7d56" class="" dir="auto"><strong>网址和Email地址</strong></h3><p id="26120bc7-6618-803e-b8b1-d6704b17b864" class="" dir="auto">使用尖括号可以很方便地把URL或者email地址变成可点击的链接。</p><p id="26120bc7-6618-80bf-9289-dd77bd538478" class="" dir="auto"><code>&lt;https://markdown.com.cn&gt;<br/>&lt;fake@example.com&gt;</code></p><p id="26120bc7-6618-8092-b76d-f5f3a8d19be6" class="" dir="auto">渲染效果如下：</p><p id="26120bc7-6618-805a-880d-d2d33e79c2e3" class="" dir="auto"><strong><a href="https://markdown.com.cn/">https://markdown.com.cn(opens new window)</a></strong></p><p id="26120bc7-6618-80f4-90eb-fa4ea2ccfc43" class="" dir="auto"><strong><a href="mailto:fake@example.com">fake@example.com</a></strong></p><h3 id="26120bc7-6618-80b0-a909-f6a13587ee26" class="" dir="auto"><strong>带格式化的链接</strong></h3><p id="26120bc7-6618-8023-b641-ce5f8eabc609" class="" dir="auto"><strong><a href="https://markdown.com.cn/basic-syntax/links.html#emphasis">强调</a></strong> 链接, 在链接语法前后增加星号。 要将链接表示为代码，请在方括号中添加反引号。</p><p id="26120bc7-6618-80b0-879d-c50d069e0c53" class="" dir="auto"><code>I love supporting the **[EFF](https://eff.org)**.<br/>This is the *[Markdown Guide](https://www.markdownguide.org)*.<br/>See the section on [`code`](#code).</code></p><p id="26120bc7-6618-8030-b9b8-cd4671c3877b" class="" dir="auto">渲染效果如下：</p><p id="26120bc7-6618-802e-929b-e70b40adb1dd" class="" dir="auto">I love supporting the <strong><a href="https://eff.org/">EFF (opens new window)</a></strong>.</p><p id="26120bc7-6618-8060-874d-d0b89bf42ce2" class="" dir="auto">This is the <em><strong><a href="https://www.markdownguide.org/">Markdown Guide (opens new window)</a></strong></em>.</p><p id="26120bc7-6618-8029-ae23-ca20cc7a022e" class="" dir="auto">See the section on <code><strong><a href="https://markdown.com.cn/basic-syntax/links.html#code">code</a></strong></code>.</p><h3 id="26120bc7-6618-8033-b092-cd04e7ae5b8c" class="" dir="auto"><strong>引用类型链接</strong></h3><p id="26120bc7-6618-80a2-9c20-c74a3c3f5bc4" class="" dir="auto">引用样式链接是一种特殊的链接，它使URL在Markdown中更易于显示和阅读。参考样式链接分为两部分：与文本保持内联的部分以及存储在文件中其他位置的部分，以使文本易于阅读。</p><h3 id="26120bc7-6618-8012-90b4-ec00cde7f7e1" class="" dir="auto"><strong>链接的第一部分格式</strong></h3><p id="26120bc7-6618-80d5-9dd4-eaa0a97c248e" class="" dir="auto">引用类型的链接的第一部分使用两组括号进行格式设置。第一组方括号包围应显示为链接的文本。第二组括号显示了一个标签，该标签用于指向您存储在文档其他位置的链接。</p><p id="26120bc7-6618-805b-89c3-c7321bf3ed83" class="" dir="auto">尽管不是必需的，可以在第一组和第二组括号之间包含一个空格。第二组括号中的标签不区分大小写，可以包含字母，数字，空格或标点符号。</p><p id="26120bc7-6618-8028-805a-db3f5db135bf" class="" dir="auto">以下示例格式对于链接的第一部分效果相同：</p><ul id="26120bc7-6618-80c8-97c7-d1b2ba3365b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[hobbit-hole][1]</code></li></ul><ul id="26120bc7-6618-80c1-8a0a-d250e9902a5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[hobbit-hole] [1]</code></li></ul><h3 id="26120bc7-6618-80b4-8459-c41ad4a9954f" class="" dir="auto"><strong>链接的第二部分格式</strong></h3><p id="26120bc7-6618-809b-9adb-dd5dac446b30" class="" dir="auto">引用类型链接的第二部分使用以下属性设置格式：</p><ol type="1" id="26120bc7-6618-80f5-9305-e7f5caeef94c" class="numbered-list" start="1" dir="auto"><li>放在括号中的标签，其后紧跟一个冒号和至少一个空格（例如<code>[label]:</code>）。</li></ol><ol type="1" id="26120bc7-6618-8054-9bb6-f5d2f0da0357" class="numbered-list" start="2" dir="auto"><li>链接的URL，可以选择将其括在尖括号中。</li></ol><ol type="1" id="26120bc7-6618-805d-a828-d0e4b93dedd8" class="numbered-list" start="3" dir="auto"><li>链接的可选标题，可以将其括在双引号，单引号或括号中。</li></ol><p id="26120bc7-6618-80de-82ba-edb0f7f0f36e" class="" dir="auto">以下示例格式对于链接的第二部分效果相同：</p><ul id="26120bc7-6618-8049-8128-f8586061fff8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[1]: https://en.wikipedia.org/wiki/Hobbit#Lifestyle</code></li></ul><ul id="26120bc7-6618-8020-8642-ee48bc9a63f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[1]: https://en.wikipedia.org/wiki/Hobbit#Lifestyle &quot;Hobbit lifestyles&quot;</code></li></ul><ul id="26120bc7-6618-80f7-9c90-c5f68a0ca9f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[1]: https://en.wikipedia.org/wiki/Hobbit#Lifestyle &#x27;Hobbit lifestyles&#x27;</code></li></ul><ul id="26120bc7-6618-80ca-89d8-e274f15fb140" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[1]: https://en.wikipedia.org/wiki/Hobbit#Lifestyle (Hobbit lifestyles)</code></li></ul><ul id="26120bc7-6618-8025-b5ff-f44ccec35f5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[1]: &lt;https://en.wikipedia.org/wiki/Hobbit#Lifestyle&gt; &quot;Hobbit lifestyles&quot;</code></li></ul><ul id="26120bc7-6618-8010-b578-cc497c98bacf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[1]: &lt;https://en.wikipedia.org/wiki/Hobbit#Lifestyle&gt; &#x27;Hobbit lifestyles&#x27;</code></li></ul><ul id="26120bc7-6618-808f-8765-e06c4767b8a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[1]: &lt;https://en.wikipedia.org/wiki/Hobbit#Lifestyle&gt; (Hobbit lifestyles)</code></li></ul><p id="26120bc7-6618-8038-aba8-f66256120b5e" class="" dir="auto">可以将链接的第二部分放在Markdown文档中的任何位置。有些人将它们放在出现的段落之后，有些人则将它们放在文档的末尾（例如尾注或脚注）。</p><h3 id="26120bc7-6618-8097-9f7e-fb0782e6467f" class="" dir="auto"><strong>链接最佳实践</strong></h3><p id="26120bc7-6618-80dc-9338-ff7904e96d6f" class="" dir="auto">不同的 Markdown 应用程序处理URL中间的空格方式不一样。为了兼容性，请尽量使用%20代替空格。</p><table id="26120bc7-6618-807d-b0e9-d18ceecb13de" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-800c-a0a3-ef2c78c5f71f" dir="ltr"><th id="C:DD" class="simple-table-header-color simple-table-header">✅  Do this</th><th id="JVgQ" class="simple-table-header-color simple-table-header">❌  Don&#x27;t do this</th></tr></thead><tbody><tr id="26120bc7-6618-8098-aa70-e5a20fb7561e" dir="ltr"><td id="C:DD" class=""><code>[link](https://www.example.com/my%20great%20page)</code></td><td id="JVgQ" class=""><code>[link](https://www.example.com/my great page)</code> </td></tr></tbody></table><p id="26120bc7-6618-80f9-9774-f1e6f2beb9dc" class="" dir="auto">
+</p><p id="26120bc7-6618-802b-8ece-eac27cc3ac78" class="" dir="auto">（其他懒得写了，需要的话自查<a href="https://markdown.com.cn/basic-syntax/">source page</a>）</p><p id="26120bc7-6618-80ac-a091-c8ac8bd8c4c3" class="" dir="auto">
+</p></div></details><p id="26120bc7-6618-80c1-8475-c8637a458324" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26120bc7-6618-8008-9ced-e3a764dc81a1" style="display:inline-block">Markdown语法速查表</h1></summary><div class="indented"><hr id="26120bc7-6618-8085-933d-dbfa2585d44d" dir="auto"/><p id="26120bc7-6618-8058-8192-c8747da0cd0c" class="" dir="auto">
+</p><p id="26120bc7-6618-8066-8ab6-d45f823b7888" class="" dir="auto">这些是 John Gruber 的原始设计文档中列出的元素。所有 Markdown 应用程序都支持这些元素。</p><table id="26120bc7-6618-8031-9b6e-d02c42cd3e80" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-8078-b4ad-f212634f7506" dir="ltr"><th id="qJtG" class="simple-table-header-color simple-table-header">元素</th><th id="yh{{" class="simple-table-header-color simple-table-header">Markdown 语法</th></tr></thead><tbody><tr id="26120bc7-6618-801a-8fbb-efe6456cf904" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/headings.html">标题（Heading）</a></strong></td><td id="yh{{" class=""><code># H1## H2### H3</code></td></tr><tr id="26120bc7-6618-80e8-88aa-e426d6debe57" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/bold.html">粗体（Bold）</a></strong></td><td id="yh{{" class=""><code>**bold text**</code></td></tr><tr id="26120bc7-6618-807f-a74b-df2c941f0e80" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/italic.html">斜体（Italic）</a></strong></td><td id="yh{{" class=""><code>*italicized text*</code></td></tr><tr id="26120bc7-6618-8004-8460-d1fa0aa2438c" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/blockquotes.html">引用块（Blockquote）</a></strong></td><td id="yh{{" class=""><code>&gt; blockquote</code></td></tr><tr id="26120bc7-6618-80e3-a554-e8650dfcf426" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/ordered-lists.html">有序列表（Ordered List）</a></strong></td><td id="yh{{" class=""><code>1. First item2. Second item3. Third item</code></td></tr><tr id="26120bc7-6618-80a3-bf51-c46e5a485986" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/unordered-lists.html">无序列表（Unordered List）</a></strong></td><td id="yh{{" class=""><code>- First item- Second item- Third item</code></td></tr><tr id="26120bc7-6618-8078-9078-c116fbee2a62" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/code.html">代码（Code）</a></strong></td><td id="yh{{" class=""><code>`code`</code></td></tr><tr id="26120bc7-6618-8090-a466-c413b467d14f" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/horizontal-rules.html">分隔线（Horizontal Rule）</a></strong></td><td id="yh{{" class=""><code>---</code></td></tr><tr id="26120bc7-6618-80b1-9c07-f8fecff80d96" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/links.html">链接（Link）</a></strong></td><td id="yh{{" class=""><code>[title](https://www.example.com)</code></td></tr><tr id="26120bc7-6618-800d-8760-c077497f673f" dir="ltr"><td id="qJtG" class=""><strong><a href="https://markdown.com.cn/basic-syntax/images.html">图片（Image）</a></strong></td><td id="yh{{" class=""><code>![alt text](image.jpg)</code></td></tr></tbody></table><h2 id="26120bc7-6618-8010-987b-f8de16795a9c" class="" dir="auto"><strong>扩展语法</strong></h2><p id="26120bc7-6618-80a5-8125-c66d4f680b1d" class="" dir="auto">这些元素通过添加额外的功能扩展了基本语法。但是，并非所有 Markdown 应用程序都支持这些元素。</p><table id="26120bc7-6618-80fb-b43d-f872b30ecb65" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26120bc7-6618-80db-8637-dd615be99537" dir="ltr"><th id="A{xB" class="simple-table-header-color simple-table-header">元素</th><th id="uTT_" class="simple-table-header-color simple-table-header">Markdown 语法</th></tr></thead><tbody><tr id="26120bc7-6618-80a9-b381-c5bc54f0de59" dir="ltr"><td id="A{xB" class=""><strong><a href="https://markdown.com.cn/extended-syntax/tables.html">表格（Table）</a></strong></td><td id="uTT_" class=""><code>| Syntax      | Description || ----------- | ----------- || Header      | Title       || Paragraph   | Text        |</code></td></tr><tr id="26120bc7-6618-8011-a1e0-f549274c6fd2" dir="ltr"><td id="A{xB" class=""><strong><a href="https://markdown.com.cn/extended-syntax/fenced-code-blocks.html">代码块（Fenced Code Block）</a></strong></td><td id="uTT_" class=""><code>```{  &quot;firstName&quot;: &quot;John&quot;,  &quot;lastName&quot;: &quot;Smith&quot;,  &quot;age&quot;: 25}```</code></td></tr><tr id="26120bc7-6618-80bc-b7e9-e07001cdcd5c" dir="ltr"><td id="A{xB" class=""><strong><a href="https://markdown.com.cn/extended-syntax/footnotes.html">脚注（Footnote）</a></strong></td><td id="uTT_" class="">Here&#x27;s a sentence with a footnote. <code>[^1][^1]</code>: This is the footnote.</td></tr><tr id="26120bc7-6618-80f0-bfb5-e36565da561d" dir="ltr"><td id="A{xB" class=""><strong><a href="https://markdown.com.cn/extended-syntax/heading-ids.html">标题编号（Heading ID）</a></strong></td><td id="uTT_" class=""><code>### My Great Heading {#custom-id}</code></td></tr><tr id="26120bc7-6618-807b-8522-da84b3af1c99" dir="ltr"><td id="A{xB" class=""><strong><a href="https://markdown.com.cn/extended-syntax/definition-lists.html">定义列表（Definition List）</a></strong></td><td id="uTT_" class=""><code>term: definition</code></td></tr><tr id="26120bc7-6618-80eb-9a24-caa440a3aed5" dir="ltr"><td id="A{xB" class=""><strong><a href="https://markdown.com.cn/extended-syntax/strikethrough.html">删除线（Strikethrough）</a></strong></td><td id="uTT_" class=""><code>~~The world is flat.~~</code></td></tr><tr id="26120bc7-6618-806d-9a29-c1e4838d2b26" dir="ltr"><td id="A{xB" class=""><strong><a href="https://markdown.com.cn/extended-syntax/task-lists.html">任务列表（Task List）</a></strong></td><td id="uTT_" class=""><code>- [x] Write the press release- [ ] Update the website- [ ] Contact the media</code></td></tr></tbody></table></div></details><p id="26120bc7-6618-8018-a250-df623d7031e0" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

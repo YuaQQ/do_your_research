@@ -1,0 +1,818 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Hermeneutic Research</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="26920bc7-6618-80d0-a823-dc40c58b4867" class="page sans"><header><h1 class="page-title" dir="auto">Hermeneutic Research</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="26920bc7-6618-808f-8208-faafc900753b" class="" dir="auto"><strong>一、解释学研究的特点</strong></h1><p id="26920bc7-6618-8081-b541-fb5a930f6910" class="" dir="auto">解释学（Hermeneutics）最初是一门关于<strong>文本解释</strong>的理论，尤其侧重于对《圣经》和古典文献等权威文本的理解。在现代社会科学和人文研究中，它已发展成为一种重要的<strong>质性研究方法论</strong>，其核心关注点是<strong>理解人类经验、现象和行动背后的深层意义</strong>。</p><p id="26920bc7-6618-809a-a499-c3a618db7bb5" class="" dir="auto">它认为，理解不是一个被动的、客观的接收过程，而是一个积极的、参与性的<strong>意义建构过程</strong>。</p><h2 id="26920bc7-6618-80ee-b989-fee27d818b4f" class="" dir="auto"><strong>1. 核心哲学与特征</strong></h2><ul id="26920bc7-6618-8082-82a5-d95e08d573a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>理解（Verstehen）而非解释（Erklären）：</strong> 解释学研究的目标不是像自然科学那样寻找普适的因果规律（解释），而是达成对特定现象在特定情境中的<strong>深度理解</strong>。它关注的是“内在逻辑”和“意义”。</li></ul><ul id="26920bc7-6618-80d1-a5fa-db96ffe5c872" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>诠释循环（Hermeneutic Circle）：</strong> 这是解释学的核心概念。它描述了一种理解模式：<strong>部分的理解依赖于对整体的理解，而对整体的理解又依赖于对部分的理解</strong>。这是一个动态、迭代的过程。例如，理解一个句子中的单词（部分）需要理解整个句子的意思（整体），反之亦然。在研究过程中，这体现为在文本（或现象）的整体和部分之间不断来回参照，从而修正和深化理解。</li></ul><ul id="26920bc7-6618-80b6-80c3-c23311597020" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>前理解（Pre-understanding）的作用：</strong> 研究者不是一块“白板”。他们带着自己的文化背景、个人经历、现有知识和理论视角（即“前理解”）进入研究。解释学不是要消除前理解，而是<span style="border-bottom:0.05em solid">将其作为理解的起点，并在与研究材料的对话中不断</span><strong><span style="border-bottom:0.05em solid">反思、检验和修正</span></strong><span style="border-bottom:0.05em solid">自己的前理解</span>。</li></ul><ul id="26920bc7-6618-80ff-a8cd-d706e78c27af" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>对话与对话性：</strong> 理解被视为研究者与文本（或研究现象）之间的<strong>对话</strong>。研究者向文本提问，文本则通过其内容“回应”研究者，从而生成新的问题和更深的理解。</li></ul><ul id="26920bc7-6618-80fa-b8d6-f5b8b39b1677" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>语境化（Contextualization）：</strong> 任何现象或文本都必须在其<strong>具体的历史、文化和社会背景</strong>中被理解。脱离语境，就无法把握其真实意义。</li></ul><h2 id="26920bc7-6618-808c-8891-ca9f1959843c" class="" dir="auto"><strong>2. 与研究的关系</strong></h2><p id="26920bc7-6618-80f4-9a29-fb6b9dfe5ee5" class="" dir="auto">解释学不仅是一种哲学，更是一种指导性的研究实践。它强调：</p><ul id="26920bc7-6618-80df-9f33-c4d1232fc335" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>深描（Thick Description）：</strong> 对现象进行极其详细、丰富的描述，捕捉其背后的语境、意图和社会网络。</li></ul><ul id="26920bc7-6618-80bf-b505-cb4d4e86b0ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>反思性（Reflexivity）：</strong> 研究者必须持续地、批判性地反思自己的角色、立场和前理解如何影响研究过程和结论。</li></ul><ul id="26920bc7-6618-80ef-9fcf-dd5b4e68197a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>意义的多元性：</strong> 承认对同一现象可能存在多种有效的、合理的解释，研究的目的不是找到唯一真理，而是生成富有启发性的、可信的解读。</li></ul><h2 id="26920bc7-6618-807e-91a4-e2fc48090652" class="" dir="auto"><strong>3. 研究步骤（一个非线性的、迭代的过程）</strong></h2><p id="26920bc7-6618-80ab-99e4-f6d92ac6af37" class="" dir="auto">解释学研究没有固定的“食谱”，但通常包含以下环节：</p><ol type="1" id="26920bc7-6618-8080-bba6-c4229756fcf8" class="numbered-list" start="1" dir="auto"><li><strong>确定研究焦点：</strong> 选择一个涉及人类意义和理解的复杂现象。（例如：理解长期照顾阿尔茨海默病患者的配偶的情感体验。）</li></ol><ol type="1" id="26920bc7-6618-80ab-af18-f5780714b669" class="numbered-list" start="2" dir="auto"><li><strong>接触现象与收集材料：</strong> 收集需要被“解读”的“文本”。这里的“文本”是广义的，可以是：<ul id="26920bc7-6618-8030-b713-d52651431285" class="bulleted-list" dir="auto"><li style="list-style-type:disc">访谈转录稿</li></ul><ul id="26920bc7-6618-8036-ac3f-f49e7742b66b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">历史文献</li></ul><ul id="26920bc7-6618-8052-a7bd-f53dae51f0f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文学作品</li></ul><ul id="26920bc7-6618-8090-ba4e-cc6c0667e4d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">艺术品</li></ul><ul id="26920bc7-6618-8077-a29c-dd0c9de9ed0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">观察记录（将社会行为视为待解读的“文本”）</li></ul></li></ol><ol type="1" id="26920bc7-6618-809c-a705-d07bcfcd3178" class="numbered-list" start="3" dir="auto"><li><strong>初步阅读/沉浸：</strong> 反复阅读文本，以获得一个整体的、直观的感受和初步印象。</li></ol><ol type="1" id="26920bc7-6618-808b-8ba9-e8fc0660115f" class="numbered-list" start="4" dir="auto"><li><strong>进行诠释分析（诠释循环的应用）：</strong><ul id="26920bc7-6618-80c3-8cae-ce76da501934" class="bulleted-list" dir="auto"><li style="list-style-type:disc">研究者深入文本的<strong>部分</strong>（如一个故事、一段陈述、一个关键词）。</li></ul><ul id="26920bc7-6618-8060-8bf1-fb2202cb0174" class="bulleted-list" dir="auto"><li style="list-style-type:disc">尝试理解这个部分在<strong>整体</strong>文本（如整个访谈、整个文化背景）中的意义。</li></ul><ul id="26920bc7-6618-801d-831d-d998ca6164f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">基于对整体的新理解，再回到部分进行重新解读。</li></ul><ul id="26920bc7-6618-8003-b75c-f6ae47c1e395" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在这个不断循环的过程中，主题和深层意义开始浮现。</li></ul></li></ol><ol type="1" id="26920bc7-6618-80df-aaf3-f6ceab006edc" class="numbered-list" start="5" dir="auto"><li><strong>撰写分析备忘录：</strong> 在整个过程中，记录下自己的解读、想法、困惑以及前理解如何被挑战或修正。</li></ol><ol type="1" id="26920bc7-6618-803e-8f04-fc54cf7b3fe4" class="numbered-list" start="6" dir="auto"><li><strong>整合与合成：</strong> 将各个部分的解读整合成一个连贯的、有说服力的整体性理解或叙事。</li></ol><ol type="1" id="26920bc7-6618-806b-acab-d4bc53477183" class="numbered-list" start="7" dir="auto"><li><strong>验证：</strong> 通过与其他学者讨论、回到原始文本检查一致性、或与参与者交流（成员核查）来检验解读的可信度（Trustworthiness），而非客观效度。</li></ol><hr id="26920bc7-6618-80f5-813e-f8a48bf5e172" dir="auto"/><p id="26920bc7-6618-8034-b200-f8b52d54d225" class="" dir="auto">
+</p><h1 id="26920bc7-6618-80c8-b211-c45493aa4181" class="" dir="auto"><strong>二、实例：解读一位退役运动员的职业转型叙事</strong></h1><p id="26920bc7-6618-8089-b5d8-ce0e74fb0026" class="" dir="auto"><strong>背景：</strong> 一位研究者希望深入理解精英运动员在结束竞技生涯后，如何理解和经历职业身份转型的过程。</p><h3 id="26920bc7-6618-809f-874d-e35f5721812a" class="" dir="auto"><strong>1. 研究焦点</strong></h3><ul id="26920bc7-6618-8069-b7ae-cf7090817dd4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">研究问题：“精英运动员在其退役叙事中，如何建构和理解‘成功’转型的意义？”</li></ul><h3 id="26920bc7-6618-8094-99f6-e327bae0abf0" class="" dir="auto"><strong>2. 收集“文本”</strong></h3><ul id="26920bc7-6618-80ed-bea6-d00eead9955c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">研究者对10位退役运动员进行了深度的叙事访谈，邀请他们讲述从退役至今的完整故事。</li></ul><ul id="26920bc7-6618-80cd-9692-c8b672f18fa1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">访谈问题开放，如：“请告诉我您从决定退役到现在的整个经历和感受。”</li></ul><h3 id="26920bc7-6618-80fb-afef-c75ceff03d99" class="" dir="auto"><strong>3. 初步阅读与沉浸</strong></h3><ul id="26920bc7-6618-8019-94e9-cdf39d6fc95e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">研究者反复阅读访谈转录稿，试图整体把握每个故事的情感和叙事弧线。</li></ul><h3 id="26920bc7-6618-8091-8a67-d27f8729944c" class="" dir="auto"><strong>4. 诠释分析（应用诠释循环）</strong></h3><ul id="26920bc7-6618-80ce-8c13-fc7873800529" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>识别部分：</strong> 研究者注意到一位运动员反复使用“废墟”、“迷失”、“从头再来”等词汇来描述退役初期的体验。</li></ul><ul id="26920bc7-6618-809a-946b-da85a3f22251" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>参照整体：</strong> 研究者将“废墟”这个部分放在他整个生命故事的<strong>整体</strong>中来理解：他从小进入体工队，身份和价值感完全建立在运动成就上，社会关系也局限于体育圈。因此，“退役”对他而言不仅仅是换工作，而是整个<strong>意义世界和身份认同的崩塌</strong>。这就是“废墟”的深层含义。</li></ul><ul id="26920bc7-6618-8078-84c5-ddd0a92b2646" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>循环深化：</strong> 基于对“废墟”的深度理解，研究者重新审视他故事中后续的“部分”：他谈到去大学读书时感到“像个婴儿”、“什么都不懂”。此时，研究者理解的不再是简单的“学习新知识”，而是一个<strong>在废墟上重建自我</strong>的艰难过程。</li></ul><ul id="26920bc7-6618-8092-9dc1-d7a6ad916035" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>挑战前理解：</strong> 研究者最初的前理解可能是“职业转型就是找新工作”。但通过与文本对话，他的前理解被修正了：他发现核心议题是<strong>身份重构和意义寻找</strong>，而不仅仅是职业转换。</li></ul><h3 id="26920bc7-6618-8043-868c-c670199d066b" class="" dir="auto"><strong>5. 发现主题与整合</strong></h3><ul id="26920bc7-6618-8055-af2d-d84dfd0c0906" class="bulleted-list" dir="auto"><li style="list-style-type:disc">通过分析多位运动员的叙事，研究者识别出几个核心主题：<ul id="26920bc7-6618-80c3-bb92-ef4559c1b488" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>“死亡的隐喻”：</strong> 许多人将退役体验为一种“死亡”——旧我的死亡。</li></ul><ul id="26920bc7-6618-80da-a26d-e0bdd6a46d74" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>“迷茫的朝圣者”：</strong> 转型初期是一个没有地图的迷茫探索阶段。</li></ul><ul id="26920bc7-6618-80d5-9488-ca322c7f9062" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>“重建圣殿”：</strong> 成功转型并非恢复昔日荣光，而是用新的价值观（如家庭、教育、助人）在废墟上建造一座不同的“圣殿”（新身份）。</li></ul></li></ul><ul id="26920bc7-6618-8010-90d4-e42016a3b4b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>研究者的解读（合成）：</strong> 成功转型的深层意义，并非由外部社会标准（如新工作的薪水）定义，而是一个内在的、心理上的旅程——它关乎个体能否<strong>哀悼失去的旧身份</strong>，并<strong>成功地将过去的碎片（如纪律、韧性）整合到一个新的、更复杂的自我叙事之中</strong>。</li></ul><h3 id="26920bc7-6618-8059-b414-febd0b70133d" class="" dir="auto"><strong>6. 验证与报告</strong></h3><ul id="26920bc7-6618-80e5-ace8-f37c60ab3adf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">研究者可以将初步分析<span style="border-bottom:0.05em solid">反馈给一些参与者，询问他们的感受</span>（“这是否捕捉到了您的体验？”），这并非寻求一致同意，而是为了丰富和修正解读。</li></ul><ul id="26920bc7-6618-803d-9b1d-eaabdc5d1752" class="bulleted-list" dir="auto"><li style="list-style-type:disc">最终研究报告将不会是一堆数据片段，而是<mark class="highlight-yellow_background" data-notion-highlight="yellow_background">一个</mark><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>富有洞察力的论证</strong></mark>，它通过直接引用运动员生动有力的语言，并<mark class="highlight-yellow_background" data-notion-highlight="yellow_background">结合深入的理论分析</mark>，来呈现上述解读，从而为支持运动员转型的政策和心理咨询提供全新的、基于深刻理解的视角。</li></ul><p id="26920bc7-6618-8042-88b7-f1ac7e9d6bca" class="" dir="auto"><div class="indented"><p id="26920bc7-6618-808b-864f-c5a169ac0d6b" class="" dir="auto">这个实例展示了解释学研究如何超越表面描述，深入人类经验的深层意义结构，揭示那些无法被量化统计所捕捉的、关于存在和身份的复杂真相。</p><hr id="26920bc7-6618-800c-b805-d8aa8cc1d416" dir="auto"/><p id="26920bc7-6618-8004-893c-cd0b05a51276" class="" dir="auto">
+</p><h1 id="26920bc7-6618-806c-8bc7-c2114c75f771" class="" dir="auto">三、与Descriptive Research的异同</h1><p id="26920bc7-6618-801d-b454-cc1f4f0728b5" class="" dir="auto">
+</p><h3 id="26920bc7-6618-801e-a718-ce14d3a55735" class="" dir="auto"><strong>核心哲学与目标的根本不同</strong></h3><table id="26920bc7-6618-8076-a8b2-d746521c461c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26920bc7-6618-80cc-8eb6-f4ffcf216a7a" dir="ltr"><th id="Ib`t" class="simple-table-header-color simple-table-header"><strong>特征</strong></th><th id="IiUL" class="simple-table-header-color simple-table-header"><strong>解释学研究 (Hermeneutic Research)</strong></th><th id="SgaA" class="simple-table-header-color simple-table-header"><strong>描述性研究 (Descriptive Research)</strong></th></tr></thead><tbody><tr id="26920bc7-6618-80b8-aa2c-c31b1c3531d3" dir="ltr"><td id="Ib`t" class=""><strong>核心目标</strong></td><td id="IiUL" class=""><strong>理解（Verstehen）</strong>：深入探究现象背后的<strong>深层含义、意图和动机</strong>。回答“这<strong>意味着</strong>什么？”</td><td id="SgaA" class=""><strong>描述（Beschreiben）</strong>：准确、系统地<strong>描绘和呈现</strong>现象的特征、频率和分布。回答“<strong>是</strong>什么？”或“<strong>有多少</strong>？”</td></tr><tr id="26920bc7-6618-8087-bc42-e81c0d91c312" dir="ltr"><td id="Ib`t" class=""><strong>哲学根基</strong></td><td id="IiUL" class="">诠释学、现象学、建构主义。认为意义是<strong>主观的</strong>，由人与文本/世界的互动<strong>建构</strong>而成。</td><td id="SgaA" class="">实证主义、逻辑实证主义。追求<strong>客观</strong>地记录可观察的事实，假设存在一个独立于观察者的现实。</td></tr><tr id="26920bc7-6618-80fb-925e-ca6bd5f69819" dir="ltr"><td id="Ib`t" class=""><strong>研究者角色</strong></td><td id="IiUL" class=""><strong>积极的解释者</strong>：研究者自身的背景和前理解是理解过程不可或缺的一部分。</td><td id="SgaA" class=""><strong>中立的记录员</strong>：研究者力求最小化个人偏见，像一台相机一样准确地捕捉现实。</td></tr><tr id="26920bc7-6618-80cb-8ec5-f614f18b237c" dir="ltr"><td id="Ib`t" class=""><strong>对“现实”的看法</strong></td><td id="IiUL" class="">多重现实。意义是<strong>情境化的</strong>和<strong>语境依赖的</strong>的，因不同的人和文化而异。</td><td id="SgaA" class="">单一现实。假设存在一个<strong>可被客观测量</strong>的单一外部现实。</td></tr></tbody></table><h3 id="26920bc7-6618-8015-a643-fd74ee3c892d" class="" dir="auto"><strong>研究过程与方法的差异</strong></h3><table id="26920bc7-6618-8049-abea-cc58b2d1dc75" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26920bc7-6618-80e3-97f9-d8f4d6a12de7" dir="ltr"><th id="UFla" class="simple-table-header-color simple-table-header"><strong>特征</strong></th><th id="qTC^" class="simple-table-header-color simple-table-header"><strong>解释学研究 (Hermeneutic Research)</strong></th><th id=";Ud|" class="simple-table-header-color simple-table-header"><strong>描述性研究 (Descriptive Research)</strong></th></tr></thead><tbody><tr id="26920bc7-6618-80b2-9b49-d9c57204cd19" dir="ltr"><td id="UFla" class=""><strong>方法性质</strong></td><td id="qTC^" class=""><strong>质性</strong>为主。深度、小样本。</td><td id=";Ud|" class=""><strong>量化</strong>为主（但也可包含质性描述）。广度、大样本。</td></tr><tr id="26920bc7-6618-8071-b92b-e33a2fb464c5" dir="ltr"><td id="UFla" class=""><strong>典型方法</strong></td><td id="qTC^" class="">深度访谈、文本分析、对话分析、历史文档分析。</td><td id=";Ud|" class="">问卷调查、结构化观察、统计记录、标准化测试。</td></tr><tr id="26920bc7-6618-8094-a104-f63d84131b4c" dir="ltr"><td id="UFla" class=""><strong>分析过程</strong></td><td id="qTC^" class=""><strong>诠释循环</strong>：在部分与整体之间不断来回迭代，形成深度理解。过程是<strong>非线性的、递归的</strong>。</td><td id=";Ud|" class=""><strong>统计分析</strong>：使用描述性统计（频率、平均值、百分比、标准差）汇总数据。过程是<strong>结构化的、线性的</strong>。</td></tr><tr id="26920bc7-6618-80fd-b256-d80d3b0b60a3" dir="ltr"><td id="UFla" class=""><strong>结果输出</strong></td><td id="qTC^" class=""><strong>“厚描”</strong>、主题、叙事、理论阐释。提供丰富的、背景化的<strong>洞见</strong>。</td><td id=";Ud|" class=""><strong>图表、表格、摘要统计</strong>（如“70%的用户满意”）。提供清晰的、可概括的<strong>事实</strong>。</td></tr><tr id="26920bc7-6618-80d2-a33a-c403c7212ae5" dir="ltr"><td id="UFla" class=""><strong>有效性标准</strong></td><td id="qTC^" class=""><strong>可信性（Trustworthiness）</strong>、真实性、可转移性、确认性。</td><td id=";Ud|" class=""><strong>效度（Validity）</strong>、信度（Reliability）、可概括性。</td></tr></tbody></table><p id="26920bc7-6618-80d6-abc4-fd2ce6e06e85" class="" dir="auto">
+</p></div></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,821 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>A Biotic Knee Exoskeleton that Assists Patients in Rehabilitation with walking activities</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="28d20bc7-6618-8068-ab40-e8221096ee95" class="page sans"><header><h1 class="page-title" dir="auto">A Biotic Knee Exoskeleton that Assists Patients in Rehabilitation with walking activities</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-date"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/calendar_gray.svg" style="width:14px;height:14px;display:block"/></span>Date</th><td><time datetime="2025-10-16">10/16/2025</time></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Field</th><td><span class="selected-value select-value-color-red">Engineering</span></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Type</th><td><span class="selected-value select-value-color-gray">Student Work</span></td></tr></tbody></table></header><div class="page-body"><nav id="28d20bc7-6618-8059-bc4a-cb0caf141348" class="block-color-gray table_of_contents" data-notion-highlight="gray" data-notion-toc="" dir="ltr"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#28d20bc7-6618-80cc-b12b-f3e4b804bafa">Abstract</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#28d20bc7-6618-8040-a683-fe234441cd26">Introduction and Literature Review</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#28d20bc7-6618-80e8-837e-c9d97bb2a6f3"><strong>Methodology, Results and Discussion</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#28d20bc7-6618-8084-b5e4-e2baf0fd3bf6">Conclusion</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#28d20bc7-6618-807a-9393-d6637399a307">Reference</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#28d20bc7-6618-8045-b989-d9f109558760">Appendix</a></div></nav><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="28d20bc7-6618-80cc-b12b-f3e4b804bafa" style="display:inline-block">Abstract</h1></summary><div class="indented"><ul id="28d20bc7-6618-807e-9bac-e3c3082bc458" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Need for rehabilitation equipment (data)</li></ul><ul id="28d20bc7-6618-8086-a993-ddc30d7ab11b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limitation of financial problems (patients cannot afford the expensive equipment)</li></ul><ul id="28d20bc7-6618-80c4-a5b8-c8ceaafa5fa5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Current knee exoskeletons’ problems<ul id="28d20bc7-6618-80f8-b2c0-dd304fc4b7ef" class="bulleted-list" dir="auto"><li style="list-style-type:circle">simplicity of structure</li></ul><ul id="28d20bc7-6618-8045-a03e-d759534da4d1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">match to the rotation pattern of human knee</li></ul><ul id="28d20bc7-6618-804f-8c9e-e88c6e33f985" class="bulleted-list" dir="auto"><li style="list-style-type:circle">assistive mode </li></ul></li></ul><ul id="28d20bc7-6618-8038-8616-d56c83dfdeec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Research Topic</strong><ul id="28d20bc7-6618-8082-a425-d6f3c8dd4b9b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Development of a knee exoskeleton device, using servos &amp; springs, driving a low-intensity activity in a semi-active mode, to assist middle-stages of rehabilitation<ul id="28d20bc7-6618-8017-a553-da9791c27e94" class="bulleted-list" dir="auto"><li style="list-style-type:square">Features<ul id="28d20bc7-6618-80a5-82b3-f179b9cd5a08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">rotational mechanism with a slid mimicking the shape of femur front end</li></ul><ul id="28d20bc7-6618-80a1-a95b-c6e5ae048199" class="bulleted-list" dir="auto"><li style="list-style-type:disc">a 3-rotation axis fixation mechanism mimicking the tibia’s function</li></ul><ul id="28d20bc7-6618-8086-9fe0-ca5721a09bfa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">can assist the patient walking at a moderate motion frequency</li></ul><ul id="28e20bc7-6618-804b-ba70-dc81a74d59b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">better matching the motion patterns of human knee than traditional devices</li></ul><ul id="28e20bc7-6618-80be-ad70-da70585143a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">reduce the additional stress on knee</li></ul></li></ul></li></ul></li></ul><p id="28d20bc7-6618-801d-b9ff-d37c459c777e" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="28d20bc7-6618-8040-a683-fe234441cd26" style="display:inline-block">Introduction and Literature Review</h1></summary><div class="indented"><h2 id="28e20bc7-6618-8070-b4a7-c192d2d7d70c" class="" dir="auto">Background</h2><ul id="28e20bc7-6618-800e-be78-df1dba83db1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Significance of rehabilitation equipment in recovery from injury</li></ul><ul id="28e20bc7-6618-8073-b151-ec87ed60ab9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limited access to rehabilitation devices, especially in knee rehabilitation<ul id="28e20bc7-6618-8065-85d3-d59d22017e7a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Reason: complexity of movement characteristics of human joints</li></ul><ul id="28e20bc7-6618-801e-9a50-f4cc2529cb60" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Existing devices cannot both guarantee:<ul id="28e20bc7-6618-802a-868c-f2649fa7f5c8" class="bulleted-list" dir="auto"><li style="list-style-type:square">effectiveness of rehabilitation</li></ul><ul id="28e20bc7-6618-806c-b282-c75ed7c42866" class="bulleted-list" dir="auto"><li style="list-style-type:square">popularity among the general public </li></ul></li></ul><ul id="28e20bc7-6618-80a3-81fa-d67d3e5734ac" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Current design: focus on electronic control design, captures &amp; tracks lower limb motions<ul id="28e20bc7-6618-80a0-9d02-cf2e0f2b8ec2" class="bulleted-list" dir="auto"><li style="list-style-type:square">Limitation:<ul id="28e20bc7-6618-806b-9aa2-ca3a294f7361" class="bulleted-list" dir="auto"><li style="list-style-type:disc">complex control system, expensive equipment → increase cost</li></ul><ul id="28e20bc7-6618-800c-a590-e3eacc5ecbb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">oversimplify the rotational mechanism → limit comfort &amp; effectiveness</li></ul><ul id="28e20bc7-6618-8084-8c21-cd1195e04226" class="bulleted-list" dir="auto"><li style="list-style-type:disc">too large to be portable</li></ul></li></ul></li></ul></li></ul><ul id="28e20bc7-6618-8028-98dd-e2121993fdcc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bionic concept: simpler solutions to complex / paradoxical problems<ul id="28e20bc7-6618-805e-98eb-e85686d14823" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Umcomplicated structure (avoid 3 maintenance spikes)</li></ul><ul id="28e20bc7-6618-805e-ab03-d5090fcf17b9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Reduced cost</li></ul><ul id="28e20bc7-6618-8083-a9d0-e5eb6f04fcaa" class="bulleted-list" dir="auto"><li style="list-style-type:circle">increase the fit of users</li></ul></li></ul><p id="28e20bc7-6618-80f3-8944-c8f1f63945c6" class="" dir="auto">
+</p><h2 id="28e20bc7-6618-80dc-a8ee-d9edcf211f67" class="" dir="auto">Current Research</h2><ul id="28e20bc7-6618-8076-99e3-e0cef01cb9b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LI et al. 2021<ul id="28e20bc7-6618-802d-88de-ddbcf4438f64" class="bulleted-list" dir="auto"><li style="list-style-type:circle">asymmetric complete exoskeleton leg: the lumbar support, hip joint, thigh, bionic knee, calf, ankle joint</li></ul><ul id="28e20bc7-6618-805d-b2a4-f5517915d772" class="bulleted-list" dir="auto"><li style="list-style-type:circle">four-link bionic knee joint mimicking the “J-shaped” curve</li></ul><ul id="28e20bc7-6618-8071-a11f-efa186436a9b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">AC servo linked to the knee joint through bevel gears</li></ul><ul id="28e20bc7-6618-8068-a54e-e2ff602a28c3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">For control: torque sensors installed on the driving shaft of the knee</li></ul><ul id="28e20bc7-6618-8055-938f-f10b48e0256b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">admittance control method (Figure 2 not mentioned in text)</li></ul></li></ul><ul id="28e20bc7-6618-80bf-9adb-f032ab1519b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Kamali et al. 2016<ul id="28e20bc7-6618-80b1-89a3-cb770665b735" class="bulleted-list" dir="auto"><li style="list-style-type:circle">method of knee exoskeleton control: predicts human knee movements &amp; torque based on the inverse dynamic model based on previous database of human knee movements</li></ul><ul id="28e20bc7-6618-809b-8455-eaa6a1aca556" class="bulleted-list" dir="auto"><li style="list-style-type:circle">utilize an impedance controller for force assistance</li></ul><ul id="28e20bc7-6618-80a2-a648-ef94c5d8eb9c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">allow the user to control the movement rate</li></ul></li></ul><ul id="28e20bc7-6618-80e6-bd4c-f8e4740f07b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Rastergarpanah &amp; Saadat, 2016<ul id="28e20bc7-6618-80a7-ad6d-dc24a0fff29d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">analyzed a 6 degree-of-freedom exoskeleton &amp; measured position error between the exoskeleton &amp; human knee motion → 1.2mm error in y axis</li></ul></li></ul><ul id="28e20bc7-6618-809e-bb25-d5b4417f64f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dollar &amp; Herr, 2008<ul id="28e20bc7-6618-8088-9fd5-ca2308de59ab" class="bulleted-list" dir="auto"><li style="list-style-type:circle">three-link mechanism knee exoskeleton device: large electric actuator as direct power source</li></ul><ul id="28e20bc7-6618-80b2-89cf-e4cd25191ef3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Problem: <ul id="28e20bc7-6618-8087-98fd-cd4381c7c329" class="bulleted-list" dir="auto"><li style="list-style-type:square">single-rotation mechanism does not fit human knee movement</li></ul><ul id="28e20bc7-6618-8005-ba2d-e8bfb38315d6" class="bulleted-list" dir="auto"><li style="list-style-type:square">inconvenient to wear when exercising at moderate to intense levels, due to the mass of the electric actuator</li></ul><ul id="28e20bc7-6618-80d7-b03a-f2495b71f7ef" class="bulleted-list" dir="auto"><li style="list-style-type:square">too small angle of rotation</li></ul><ul id="28e20bc7-6618-802f-81d7-c3a451f4c939" class="bulleted-list" dir="auto"><li style="list-style-type:square">larger assistive force than required by the patient</li></ul></li></ul></li></ul><ul id="28e20bc7-6618-801d-af48-d73fc283d005" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Shepherd &amp; Rouse 2016<ul id="28e20bc7-6618-80b0-aced-e9192298bee3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">use fiber glass to control torque output &amp; helps patient go from sitting down to standing up</li></ul><ul id="28e20bc7-6618-80df-936e-c7dda543d9e8" class="bulleted-list" dir="auto"><li style="list-style-type:circle">a motor and bolt rotate to control the movement of the main structural plate of the lower leg</li></ul><ul id="28e20bc7-6618-80c3-899e-c823a76c8dec" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Problem:<ul id="28e20bc7-6618-8028-87c1-cd50e053d7c8" class="bulleted-list" dir="auto"><li style="list-style-type:square">the knee movement is still oversimplified → single rotational mechanism</li></ul><ul id="28e20bc7-6618-803d-84a9-d8bc5c06586d" class="bulleted-list" dir="auto"><li style="list-style-type:square">the motors are in a forward position → instability due to inertia caused by displacement of gravity center during high-intensity movements</li></ul></li></ul></li></ul><ul id="28e20bc7-6618-80e3-9302-ffd9354f004b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Liu et al. 2019<ul id="28e20bc7-6618-80e3-b065-ee7ecc4d9976" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Bionic device mimicking human knee motion to an extent</li></ul><ul id="28e20bc7-6618-8064-afe8-cd0ac5733528" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Problem<ul id="28e20bc7-6618-809b-bf46-cb2930a7ce8f" class="bulleted-list" dir="auto"><li style="list-style-type:square">overly complex design → increased difficulty in assembly &amp; design</li></ul><ul id="28e20bc7-6618-809e-8c79-f042ab809a36" class="bulleted-list" dir="auto"><li style="list-style-type:square">Impossible to tailor the design for individual patients on large scale</li></ul><p id="28e20bc7-6618-80c5-95a7-c40182d96c47" class="" dir="auto">
+</p></li></ul></li></ul><ul id="28e20bc7-6618-80f0-b147-e1163225c7e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gap<ul id="28e20bc7-6618-8085-a67a-e8463b701c7c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Common problem in design<ul id="28e20bc7-6618-80b8-9219-da71439b3841" class="bulleted-list" dir="auto"><li style="list-style-type:square">do not take into account the matching degree of the mechanism with human knee joint activity mode</li></ul><ul id="28e20bc7-6618-8085-bbda-d04526694bb1" class="bulleted-list" dir="auto"><li style="list-style-type:square">If the device is considering the matching degree problem, the structure is too complex</li></ul><ul id="28e20bc7-6618-8007-bdee-f2b1657d00da" class="bulleted-list" dir="auto"><li style="list-style-type:square">Need: adaptability &amp; lightness</li></ul></li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="28d20bc7-6618-80e8-837e-c9d97bb2a6f3" style="display:inline-block"><strong>Methodology, Results and Discussion</strong></h1></summary><div class="indented"><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="28d20bc7-6618-8015-8ede-f72e1458249e" style="display:inline-block">The 1st Iteration</h2></summary><div class="indented"><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-8000-b40d-d9ca5a1f7182" style="display:inline-block">Theoretical Design</h3></summary><div class="indented"><ul id="28e20bc7-6618-8098-a538-f7f58c9d723a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Observation: knee joint moves in a carriage motion between the femur and the tibia; the crescent-shaped contour of the femur determines the trajectory of the tibia → design to mimic the motion</li></ul><ul id="28e20bc7-6618-8054-a0bf-d701c20881e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Position of the center of rotation changes as the angle changes</li></ul><ul id="28e20bc7-6618-80ef-b384-e73431342753" class="bulleted-list" dir="auto"><li style="list-style-type:disc">(Description of the structural design)</li></ul><ul id="28e20bc7-6618-80b3-a413-cf39e4b5eb99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Rotating mechanism: crescent-shaped track attached to the main structural plate of the thigh in conjunction with 3 rotating axes attached to the main structural plate of the lower leg → mimic the shape &amp; function of the femur &amp; patella<ul id="28e20bc7-6618-8067-bd4e-df915ed5a272" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Data of average size of human femur: from Brach et al. 2017</li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-802a-9ac8-e6c25d54b7ce" style="display:inline-block">Structural Design</h3></summary><div class="indented"><ul id="28e20bc7-6618-802d-8329-c8b06014b7a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">main structural panels from existing market products<ul id="28e20bc7-6618-804e-a1f4-f61fc6f2f4f7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Justification: mature design (facilitate strapping &amp; fit the shape of leg)</li></ul></li></ul><ul id="28e20bc7-6618-806b-9c12-c347e7fee0d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Optimization of the structure to avoid affecting the movement of the patient<ul id="28e20bc7-6618-8029-b026-e090edfd4d7f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Data on ideal lengths to achieve the goal: length, rotation angle</li></ul></li></ul><ul id="28e20bc7-6618-80cf-a206-f8c84e2c9325" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explanation of connection design between electric actuator &amp; linear bearing on the light bar</li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-800c-90cc-d66b9177f861" style="display:inline-block">Hardware Design</h3></summary><div class="indented"><ul id="28e20bc7-6618-806b-af0a-fac9f92da7db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Arduino Uno as control module to control the electric actuator<ul id="28e20bc7-6618-8091-b21a-ec0a596b0b2f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Justification: easy to use, good environmental environment, compatible with other modules</li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-806d-992c-d2b19660da44" style="display:inline-block">Software/programming</h3></summary><div class="indented"><ul id="28e20bc7-6618-800e-af88-e501472dfefb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Preset movements pre-programmed into the Arduino uno control board at low speeds<ul id="28e20bc7-6618-80d4-ad42-cb4228ea5576" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Justification: to suit the lower movement speed of patients; actuator produces maximum thrust to drive the exoskeleton system → the knee exoskeleton can bend &amp; straighten periodically</li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-802e-96de-edafc10594d3" style="display:inline-block">Experiment</h3></summary><div class="indented"><ul id="28e20bc7-6618-8008-86ba-c42d80b20d7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Purpose</li></ul><ul id="28e20bc7-6618-80c6-8482-e3337767e119" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Material</li></ul><ul id="28e20bc7-6618-80b2-9c40-c6336c6bb93b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Steps</li></ul><ul id="28e20bc7-6618-80b7-bb3a-daae709c9973" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Results<ul id="28e20bc7-6618-80cb-9b26-d9d085f1cb5f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">1.2 kg assistance provided (5.5kg required)</li></ul></li></ul><ul id="28e20bc7-6618-80f4-8f21-c18e1866c3e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Result Analysis<ul id="28e20bc7-6618-8052-8855-ca4a9f0e2de6" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Small light-weight motors cannot provide sufficient assisting torque</li></ul></li></ul></div></details></div></details><p id="28e20bc7-6618-807f-84cc-eda82ec71b2c" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="28e20bc7-6618-8076-bcf2-f7330b1e74dd" style="display:inline-block">2nd Generation</h2></summary><div class="indented"><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-801f-8e23-ce9e41642180" style="display:inline-block">Theoretical Design</h3></summary><div class="indented"><ul id="28e20bc7-6618-80b9-a6d9-f2f3126e96d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reflection on 1st generation<ul id="28e20bc7-6618-8057-951f-e1892322366a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The fully constrained design of the electric actuator-linear bearing limited the angle of movement of the lower leg (110°, while the requirement is 150°)</li></ul><ul id="28e20bc7-6618-8029-9ef4-cfdba4bc0c63" class="bulleted-list" dir="auto"><li style="list-style-type:circle">the off-the-shelf metal plate limits the design &amp; adjustment space</li></ul></li></ul><ul id="28e20bc7-6618-806f-a318-d78f1fb1fbcf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Finding<ul id="28e20bc7-6618-8032-96c9-d1017956d509" class="bulleted-list" dir="auto"><li style="list-style-type:circle">the lower leg needs assistance in extension &amp; flexion only when walking</li></ul><ul id="28e20bc7-6618-8029-8214-d0e099a765be" class="bulleted-list" dir="auto"><li style="list-style-type:circle">when squatting &amp; standing up, calf only needs assistance in extension </li></ul></li></ul><ul id="28e20bc7-6618-80b8-8217-e11398ec7f3f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">New design<ul id="28e20bc7-6618-809b-9e6d-d5b0f4d6598e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">use heavier motors &amp; optimized strapping to reduce the impact of the added mass on the wearing experience</li></ul><ul id="28e20bc7-6618-806f-8fc8-c1d1fc2cb362" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Choice of motor: servo<ul id="28e20bc7-6618-8036-869c-f83ee8b44b45" class="bulleted-list" dir="auto"><li style="list-style-type:square">Justification: large torque (cannot be achieved by electric actuator or ordinary motors)</li></ul></li></ul><ul id="28e20bc7-6618-8083-8c0f-c3d4f740ee60" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Four-bar linkage system in the 1st generation<ul id="28e20bc7-6618-8065-9194-d329abde9068" class="bulleted-list" dir="auto"><li style="list-style-type:square">Justification<ul id="28e20bc7-6618-806a-a49f-e5ef58d65a10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">increased arm length compared to a 3-bar linkage system</li></ul><ul id="28e20bc7-6618-800f-b7b8-e8d97f8c9ebd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">decreasing the structural stress</li></ul><ul id="28e20bc7-6618-8067-b7a0-d65d88bd2034" class="bulleted-list" dir="auto"><li style="list-style-type:disc">allowing more freedom in arrangement of mechanical components</li></ul></li></ul><ul id="28e20bc7-6618-805d-b78a-f3e8a0e3321f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Series of equations to quantify the force acting on the rod</li></ul><ul id="28e20bc7-6618-80f2-824a-c2b107c67fc6" class="bulleted-list" dir="auto"><li style="list-style-type:square">Use of spring with high coefficient of strength<ul id="28e20bc7-6618-80c2-89ff-db6fa613566c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Justification: to reduce the motor involvement in the booster process to avoid obstruction to the angle of motion</li></ul><ul id="28e20bc7-6618-804b-a943-e16e30af9d99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cam-cam slide design &amp; justification</li></ul></li></ul><ul id="28e20bc7-6618-80da-bba5-fb90b17b0aba" class="bulleted-list" dir="auto"><li style="list-style-type:square">Double-slot design<ul id="28e20bc7-6618-80e7-a4f3-d2bcfc62386b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Justification: to decrease the frictional resistance due to misfit in the single-jointed slide rotation system in the 1st generation</li></ul></li></ul></li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-807f-8195-fa8c83c801a2" style="display:inline-block">Structural Design</h3></summary><div class="indented"><ul id="28e20bc7-6618-8091-9a26-c34b337cea52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">main structural plates’ preparation, connection &amp; sizes</li></ul><ul id="28e20bc7-6618-8003-8e34-d26694c3461b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Leg fixation mechanism:<ul id="28e20bc7-6618-80fd-a83d-f4d9692aab28" class="bulleted-list" dir="auto"><li style="list-style-type:circle">rigid plate + strap fixation on both sides (reference to existing types)</li></ul><ul id="28e20bc7-6618-8021-983d-d498ad38b7bb" class="bulleted-list" dir="auto"><li style="list-style-type:circle">flexible pressure sensors attached to the straps on front &amp; back</li></ul><ul id="28e20bc7-6618-80ad-a775-e8d4a9c68e62" class="bulleted-list" dir="auto"><li style="list-style-type:circle">elastic band to prevent displacement</li></ul></li></ul><ul id="28e20bc7-6618-80d2-ba04-f5b843ea1935" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bending slide rotation mechanism<ul id="28e20bc7-6618-80cf-b72d-ce0ca8f66dc0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">meniscus slide + thigh rigid plate &amp; triple rotating fixed part attached to lower leg rigid plate<ul id="28e20bc7-6618-809d-8840-cd7794932b1e" class="bulleted-list" dir="auto"><li style="list-style-type:square">Justification<ul id="28e20bc7-6618-80b0-928c-c887f02ddfb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">meniscus slide: mimic the anterior end of femur</li></ul><ul id="28e20bc7-6618-8074-a94b-f9b7abd29fbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">can customize the patient to simulate knee joint movement pattern</li></ul></li></ul></li></ul></li></ul><ul id="28e20bc7-6618-804f-b25a-c953dbb73a7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Motion-assisted mechanism<ul id="28e20bc7-6618-806d-b5d7-fc93b7dbc198" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Power model + linkage<ul id="28e20bc7-6618-80cb-92f9-f1c5191b0744" class="bulleted-list" dir="auto"><li style="list-style-type:square">Power module generate tension on calf</li></ul><ul id="28e20bc7-6618-8002-ae1c-d867825a5b22" class="bulleted-list" dir="auto"><li style="list-style-type:square">spring generates thrust on calf</li></ul></li></ul><ul id="28e20bc7-6618-800f-a965-e251d7e8296f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Placed at the highest position of thigh diameter<ul id="28e20bc7-6618-80b8-904a-fbab3f0531ca" class="bulleted-list" dir="auto"><li style="list-style-type:square">Justification: it determines the center of gravity; positioned in such a way to ensure stability</li></ul></li></ul><ul id="28e20bc7-6618-8052-84c5-f81763e39ce6" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Design &amp; justification of other connector designs. Omitted</li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-80f4-a168-f0afd26c3f44" style="display:inline-block">Hardware Design</h3></summary><div class="indented"><ul id="28e20bc7-6618-80c1-af29-d3546a4a8da6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">DH-03X servo: torque = 380 kg/cm, rotation speed = 0.5S/60°</li></ul><ul id="28e20bc7-6618-8093-b580-cbb47fe07abe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">L-shaped servo bracket fixed</li></ul><ul id="28e20bc7-6618-8002-af1a-f7dd791c80ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">additional aluminum plate attached <ul id="28e20bc7-6618-8031-8ca8-ee271297a943" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Justification: to increase structural strength to cope with the larger torque</li></ul></li></ul><ul id="28e20bc7-6618-80b7-8d47-c78b4d8d9589" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Choice of gear in transmission<ul id="28e20bc7-6618-80f6-9675-fa6d60571760" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Justification<ul id="28e20bc7-6618-8055-a573-fcc4b5efc896" class="bulleted-list" dir="auto"><li style="list-style-type:square">Slow rotational speed → to increase cyclic frequency</li></ul></li></ul></li></ul><ul id="28e20bc7-6618-8015-92df-fb5cc9583cc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Control system: Arduino Uno<ul id="28e20bc7-6618-806c-96fd-e674bb6f5f87" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Justification<ul id="28e20bc7-6618-8049-a9d9-d4772cc6ef22" class="bulleted-list" dir="auto"><li style="list-style-type:square">light-weight</li></ul><ul id="28e20bc7-6618-80ab-9e98-d536b7b7f7a9" class="bulleted-list" dir="auto"><li style="list-style-type:square">simple</li></ul><ul id="28e20bc7-6618-803d-94a1-da42a745bc87" class="bulleted-list" dir="auto"><li style="list-style-type:square">easily combined with the Bluetooth module &amp; pressure sensor</li></ul></li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-80f1-bb49-c0284de34b2f" style="display:inline-block">Motion Patterns / Software Control / Programming</h3></summary><div class="indented"><ul id="28e20bc7-6618-8072-a53c-f0c127d4118e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Motion pattern<ul id="28e20bc7-6618-80ae-9074-ca6aa13158b1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Walking phase</li></ul><ul id="28e20bc7-6618-80c8-aa42-f2541be342a3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Squatting phase</li></ul></li></ul><ul id="28e20bc7-6618-801c-8e2c-d3ced7ee7556" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Electronic control<ul id="28e20bc7-6618-809c-a244-ccc1e5b13ad6" class="bulleted-list" dir="auto"><li style="list-style-type:circle">mobile Bluetooth control mode</li></ul><ul id="28e20bc7-6618-8030-b80e-dd057569eba7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">exoskeleton automatic assistance mode (schematic flow chart)</li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="28e20bc7-6618-806e-9dc1-e1ca74a84e9a" style="display:inline-block">Experiment</h3></summary><div class="indented"><ul id="28e20bc7-6618-807d-8669-cc90f175c57e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Purpose: the matching degree of knee joint rotation structure to match the knee joint<ul id="28e20bc7-6618-80b7-8f89-c77f47e7e152" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Variables<ul id="28e20bc7-6618-8056-8ef8-cf3648ab18e4" class="bulleted-list" dir="auto"><li style="list-style-type:square">IV &amp; DV specified</li></ul></li></ul><ul id="28e20bc7-6618-801c-8b72-e852ca1baf72" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Material</li></ul><ul id="28e20bc7-6618-8053-9c96-e9c87532957a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Steps</li></ul><ul id="28e20bc7-6618-80b6-8512-db23fae31638" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Results<ul id="28e20bc7-6618-806c-8fdb-e5d0a3b14e73" class="bulleted-list" dir="auto"><li style="list-style-type:square">Quantitative trend shown in figure</li></ul><ul id="28e20bc7-6618-8077-b129-f2cc80689475" class="bulleted-list" dir="auto"><li style="list-style-type:square">The pressure exerted varied significantly with angle change</li></ul></li></ul><ul id="28e20bc7-6618-80e1-8f9a-eb69bc32fb9a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Result Analysis<ul id="28e20bc7-6618-8095-91d9-f97fdb3bef76" class="bulleted-list" dir="auto"><li style="list-style-type:square">Smaller fluctuation in pressure values on the knee than that of the normal single rotation exoskeleton</li></ul></li></ul></li></ul><ul id="28e20bc7-6618-8049-b3ff-f8fede95e173" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Purpose: verify the amount of motion assistance under walking scenarios<ul id="28e20bc7-6618-800c-b120-cce72cc1254d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Material</li></ul><ul id="28e20bc7-6618-80d7-aa29-eb49dd8f95eb" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Steps</li></ul><ul id="28e20bc7-6618-8073-bd7c-d41b2f767b07" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Results<ul id="28e20bc7-6618-8040-84fa-fdff8350446b" class="bulleted-list" dir="auto"><li style="list-style-type:square">6.3kg assistance provided by the servo (5.5kg required)</li></ul></li></ul><ul id="28e20bc7-6618-808e-9950-d855275ac956" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Analysis<ul id="28e20bc7-6618-805b-bef7-e0713f10006c" class="bulleted-list" dir="auto"><li style="list-style-type:square">the exoskeleton can provide the amount of assist required for daily walking of a recovering patient</li></ul><ul id="28e20bc7-6618-80c3-b26d-f0927427ac4b" class="bulleted-list" dir="auto"><li style="list-style-type:square">The angular displacement did not significantly affect the use</li></ul><ul id="28e20bc7-6618-80f4-b192-db320d48f84b" class="bulleted-list" dir="auto"><li style="list-style-type:square">Small deviation of rotating mechanism → solved by replacing the components with a higher coefficient of strength</li></ul></li></ul></li></ul></div></details></div></details><p id="29420bc7-6618-8035-b982-eaab5e17eeef" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="29420bc7-6618-8027-8af8-f35d9b886363" style="display:inline-block">3rd Generation</h2></summary><div class="indented"><ul id="29420bc7-6618-8015-a052-c2b229cec5ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">2nd generation displays effective force assistance with relatively high frequency</li></ul><ul id="29420bc7-6618-800c-a96a-c6646b233eeb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Problems:<ul id="29420bc7-6618-80a5-845f-fa430b1f350e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">structural stress</li></ul><ul id="29420bc7-6618-8030-a286-f4f392f5ed4f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">friction</li></ul><ul id="29420bc7-6618-800f-af62-d78360c59e83" class="bulleted-list" dir="auto"><li style="list-style-type:circle">center of mass</li></ul><ul id="29420bc7-6618-801b-8f67-ff51bdf66305" class="bulleted-list" dir="auto"><li style="list-style-type:circle">sudden impulses of movement may lead to fatal structural failures in gears &amp; servo mount due to local stress accumulation on components</li></ul><p id="29420bc7-6618-8094-8a69-c068ae5d92e6" class="" dir="auto">
+</p></li></ul><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="29420bc7-6618-8058-ac26-c78381e22b20" style="display:inline-block">Design</h3></summary><div class="indented"><ul id="29420bc7-6618-80f4-bf5a-fa88ed0da53c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduce friction between the contact surfaces in the rotational system by using bearings instead of directly placing metal shafts at the base of contact<ul id="29420bc7-6618-808b-bd0e-c70ed4bcc3dd" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Bionic design → better stress resistance</li></ul></li></ul><ul id="29420bc7-6618-80bd-a081-e69bea32d57a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">URES (resultant displacement) for 3rd gen vs. single-rotational joint system:<ul id="29420bc7-6618-80ad-87a2-cea518f0328d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">3rd gen biotic: 8.519e-01mm → negligible</li></ul><ul id="29420bc7-6618-8065-b766-e88d34fa7a4f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">single-rotational: 3.598e00mm → great shift in position</li></ul></li></ul><ul id="29420bc7-6618-8082-87ac-d6d09496c149" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reconfigured transmission system → better placement of the servo &amp; main structures<ul id="29420bc7-6618-8098-a7b3-da214dd383a9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Replace the 4-bar linkage with a direct drive<ul id="29420bc7-6618-8037-bb33-eb3e82ba60e9" class="bulleted-list" dir="auto"><li style="list-style-type:square">Prevent structural failures of gears (due to omitting small transmission components where mechanical stress can be multiplied due to difference in force arms)</li></ul><ul id="29420bc7-6618-80e9-b2ca-dc80a8470d0b" class="bulleted-list" dir="auto"><li style="list-style-type:square">Allows free placement of the servo motor → improve mass distribution → higher stability &amp; better user comfort</li></ul></li></ul><ul id="29420bc7-6618-8043-8373-ed563cb022c4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Servo motor: 380kg torque → 120kg torque: lighter &amp; optimal weight distribution</li></ul></li></ul><ul id="29420bc7-6618-802c-89db-ca54ecd9ff0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Redesigned servo mount<ul id="29420bc7-6618-8074-81ea-f0367c7891a0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">2nd gene steel → 3rd gene ASB plastic (lighter)</li></ul><ul id="29420bc7-6618-8028-889f-c1452e0c10ad" class="bulleted-list" dir="auto"><li style="list-style-type:circle">better compatibility</li></ul><ul id="29420bc7-6618-802f-a8f3-f31416217cf3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">servo stability (resistant to deformation)<ul id="29420bc7-6618-8054-a49d-da50524e377b" class="bulleted-list" dir="auto"><li style="list-style-type:square">Data<ul id="29420bc7-6618-807e-a493-ebc672de0842" class="bulleted-list" dir="auto"><li style="list-style-type:disc">modulus elasticity 2*10^9 N/m^2, Poisson ratio = 0.394</li></ul><ul id="29420bc7-6618-80fd-9f5b-c2ba41ac59d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">maximum URES = 2.876e-01 mm (negligible compared to the movement range of the exoskeleton)</li></ul></li></ul></li></ul><ul id="29420bc7-6618-805b-a820-e1dd5bbc4a83" class="bulleted-list" dir="auto"><li style="list-style-type:circle">user comfort<ul id="29420bc7-6618-80f1-a11c-d70d2ab1f950" class="bulleted-list" dir="auto"><li style="list-style-type:square">elastic rebound resistance system: allows the patient to squat with the assistance yet without the constraint of the exoskeleton</li></ul></li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="29420bc7-6618-8043-a88e-c6a1304e020d" style="display:inline-block">Experiment</h3></summary><div class="indented"><ul id="29420bc7-6618-808b-8403-c550ab85a99d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Exoskeleton force assistance test<ul id="29420bc7-6618-80c4-b258-df9f32676219" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Purpose: quantify motion assistance under walking scenarios</li></ul><ul id="29420bc7-6618-8079-a569-c86fe84d83f9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Materials</li></ul><ul id="29420bc7-6618-80a2-8346-c008e8afb98f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Experimental procedures</li></ul><ul id="29420bc7-6618-801e-abf5-cd19b99d2936" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Result<ul id="29420bc7-6618-8001-b68d-e1254a879e57" class="bulleted-list" dir="auto"><li style="list-style-type:square">The servo provides 11.3 kg of assistance (&gt; 5.5kg required)</li></ul></li></ul><ul id="29420bc7-6618-80e3-a96b-fb67f4ae430f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Analysis<ul id="29420bc7-6618-80f9-be95-e8591d8cdc72" class="bulleted-list" dir="auto"><li style="list-style-type:square">the 3rd gen’s tricycle plate remains stable &amp; has low friction compared to the 2nd gen</li></ul></li></ul><p id="29420bc7-6618-807f-b998-f99b0fa6d844" class="" dir="auto">
+</p></li></ul><ul id="29420bc7-6618-8060-8ca6-c10616b333d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Exoskeleton movement cycle test<ul id="29420bc7-6618-80c4-abed-d5c6824fb877" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Purpose: verify the cycle of motion of the servo when assisting the knee joint &amp; test the ability to assist walking</li></ul><ul id="29420bc7-6618-8097-a66e-e795990572ac" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Materials</li></ul><ul id="29420bc7-6618-802c-83bb-fdf1b9c24ab0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Experimental procedures</li></ul><ul id="29420bc7-6618-8079-819a-d5a99f552602" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Results<ul id="29420bc7-6618-8021-a718-dc47027add1b" class="bulleted-list" dir="auto"><li style="list-style-type:square">Figure showing Extended time change in response to bend angle under different conditions</li></ul></li></ul><ul id="29420bc7-6618-80de-befa-c7462b57e8c0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Analysis<ul id="29420bc7-6618-80ca-934a-c6da48cdf69b" class="bulleted-list" dir="auto"><li style="list-style-type:square">Bending takes longer due to the spring</li></ul><ul id="29420bc7-6618-8069-a343-c0b3e0e85009" class="bulleted-list" dir="auto"><li style="list-style-type:square">straightening action takes shorter than in unassisted state</li></ul><ul id="29420bc7-6618-8088-9801-fe55b916a8d3" class="bulleted-list" dir="auto"><li style="list-style-type:square">Perfectly sufficient to assist with daily low-intensity, slow-speed walking</li></ul></li></ul></li></ul></div></details></div></details></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="28d20bc7-6618-8084-b5e4-e2baf0fd3bf6" style="display:inline-block">Conclusion</h1></summary><div class="indented"><ul id="28d20bc7-6618-80bd-b6e9-e4868deef6aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Produced a knee exoskeleton robot that<ul id="29420bc7-6618-800a-b4ed-fb50c666a96b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">fit more closely to human body</li></ul><ul id="29420bc7-6618-8036-b2a5-e3dc8e6ce261" class="bulleted-list" dir="auto"><li style="list-style-type:circle">fully assist with low-intensity walking</li></ul><ul id="29420bc7-6618-80d8-9029-ee637031e416" class="bulleted-list" dir="auto"><li style="list-style-type:circle">provide rehabilitation assistance to a specific group of patients</li></ul></li></ul><ul id="29420bc7-6618-80e3-b911-fce18adbfa95" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Effect<ul id="29420bc7-6618-8000-951e-c585585dee07" class="bulleted-list" dir="auto"><li style="list-style-type:circle">2nd gen: maximum assistance for fully assisted walking</li></ul></li></ul><ul id="29420bc7-6618-8092-b1f6-df9c0ac163a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Product audience<ul id="29420bc7-6618-80f6-86f1-ede7f20cc8db" class="bulleted-list" dir="auto"><li style="list-style-type:circle">People who need some booster assistance, but not high-intensity exercise</li></ul><ul id="29420bc7-6618-80c2-a02d-ea34ece6aa35" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Justification for use in middle stage of recovery<ul id="29420bc7-6618-80f5-b60d-dc6addb3f135" class="bulleted-list" dir="auto"><li style="list-style-type:square">requires partial assistance; this device helps low-intensity walk</li></ul><ul id="29420bc7-6618-80e1-9add-d3f467da3d8c" class="bulleted-list" dir="auto"><li style="list-style-type:square">incompletely healed knee structure still needs to be positioned with an exoskeleton that has good trajectory match</li></ul><ul id="29420bc7-6618-805c-87de-c79e5daa0631" class="bulleted-list" dir="auto"><li style="list-style-type:square">the patient can adjust the knee exoskeleton → rotational joints can reduce the stress &amp; stabilize the restraints, reducing secondary injuries</li></ul></li></ul></li></ul><ul id="29420bc7-6618-80ff-a5ef-e6afd35f74e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Problems &amp; prospects<ul id="29420bc7-6618-801a-ad8e-da43c50538c1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">2nd gen: structural strength problem<ul id="29420bc7-6618-800c-af9d-da445072efbd" class="bulleted-list" dir="auto"><li style="list-style-type:square">When &gt;6.3kg pressure, the servo bracket twisted<ul id="29420bc7-6618-8087-a1ec-cd2bd6ee9c92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">highlights the influence of structural strength in gear mechanisms</li></ul></li></ul><ul id="29420bc7-6618-80d3-8bf1-d6a85ddf266c" class="bulleted-list" dir="auto"><li style="list-style-type:square">Experiment focusing on the gear itself shows high torque characteristics &amp; susceptibility to stress → potential to further assist movement → goal &amp; path for subsequent optimization</li></ul><ul id="29420bc7-6618-8042-867a-e2bbb6fa5afa" class="bulleted-list" dir="auto"><li style="list-style-type:square">This projects shows that a light, low-cost device is possible to replace large-scale knee rehabilitation devices used in clinic</li></ul></li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="28d20bc7-6618-807a-9393-d6637399a307" style="display:inline-block">Reference</h1></summary><div class="indented"><ul id="28d20bc7-6618-8044-8398-dc6476fc6bcb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Style<ul id="28d20bc7-6618-806b-afb3-d11edd8216dd" class="bulleted-list" dir="auto"><li style="list-style-type:circle">American Psychological Association (APA) 7th Edition in text</li></ul><ul id="29420bc7-6618-80bd-8165-c68fec03846e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">But seems to be Chicago as the list of literature is entitled “Bibliography” (and not starting a new page)</li></ul></li></ul><ul id="28d20bc7-6618-8015-8603-c09902c41aeb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">10 articles</li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="28d20bc7-6618-8045-b989-d9f109558760" style="display:inline-block">Appendix</h1></summary><div class="indented"><p id="28d20bc7-6618-80c9-b91b-d0a4ae72b98c" class="" dir="auto">None</p></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

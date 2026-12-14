@@ -1,0 +1,822 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Type 1 vs. Type II Errors: Causes, Examples &amp; Prevention</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="29920bc7-6618-80f4-b350-e1218b0a5c24" class="page sans"><header><h1 class="page-title" dir="auto">Type 1 vs. Type II Errors: Causes, Examples &amp; Prevention</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="29920bc7-6618-80f4-8d8b-d09a2d210b42" class="" dir="auto"><a href="https://www.formpl.us/blog/type-errors">Source Page</a></p><p id="29920bc7-6618-80fb-a985-c271eaca51c5" class="" dir="auto">
+</p><p id="29920bc7-6618-80d2-a031-ca235a3a59f3" class="" dir="auto">There are two common types of errors, type I and type II errors you’ll likely encounter when testing a statistical hypothesis. The mistaken rejection of the finding or the null hypothesis is known as a type I error. In other words, type I error is the false-positive finding in <a href="https://www.formpl.us/blog/hypothesis-testing">hypothesis testing</a>. Type II error on the other hand is the false-negative finding in hypothesis testing.</p><p id="29920bc7-6618-8003-b40e-d255ccddd4e8" class="" dir="auto">To better understand the two types of errors, here’s an example:</p><p id="29920bc7-6618-8061-9f9d-e46ebdf054db" class="" dir="auto">Let’s assume you notice some flu-like symptoms and decide to go to a hospital to get tested for the presence of malaria. There is a possibility of two errors occurring:</p><ol type="1" id="29920bc7-6618-80ff-a3c1-fec7a3530c9f" class="numbered-list" start="1" dir="auto"><li>In type I error (False positive): The result of the test shows you have malaria but you actually don’t have it.</li></ol><ol type="1" id="29920bc7-6618-80b8-be69-fc3c4efb95c2" class="numbered-list" start="2" dir="auto"><li>Type II error (false negative): The test result indicates that you don’t have malaria when you in fact do.</li></ol><p id="29920bc7-6618-80ec-b90e-fc9162f5cb77" class="" dir="auto">Type I error and Type II error are extensively used in areas such as computer science, Engineering, Statistics, and many more.</p><p id="29920bc7-6618-8005-818c-d6d2f58c606d" class="" dir="auto">The chance of committing a type I error is known as alpha (α), while the chance of committing a type II error is known as beta (β). If you carefully plan your study design, you can minimize the probability of committing either of the errors.</p><p id="29920bc7-6618-8076-84b4-c4c2cde01f49" class="" dir="auto">
+</p><p id="29920bc7-6618-801b-8c0f-dfb335325f44" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="29920bc7-6618-80c8-ad3d-d6845674e2c4" style="display:inline-block"><strong>What are Type I Errors?</strong></h2></summary><div class="indented"><p id="29920bc7-6618-805a-90b6-eb8cb8ffbc94" class="" dir="auto">Type I error is an omission that happens when a null hypothesis is reprobated during hypothesis testing. This is when it is indeed precise or positive and should not have been initially disapproved. So if a null hypothesis is erroneously rejected when it is positive, it is called a Type I error.</p><p id="29920bc7-6618-8069-a716-f9f828dbcebd" class="" dir="auto">What this means is that results are concluded to be significant when in actual fact, it was obtained by chance.</p><p id="29920bc7-6618-8066-b92a-e8f99b4d7aba" class="" dir="auto">When conducting hypothesis testing, a null hypothesis is determined before carrying out the actual test. The null hypothesis may presume that there is no chain of circumstances between the items being tested which may cause an outcome for the test.</p><p id="29920bc7-6618-8059-8499-e478dfbfdb4d" class="" dir="auto">When a null hypothesis is rejected, it means a chain of circumstances has been established between the items being tested even though it is a false alarm or false positive. This could lead to an error or many errors in a test, known as a Type I error.</p><p id="29920bc7-6618-80cd-8c52-de22d94c061b" class="" dir="auto">It is worthy of note that statistical outcomes of every testing involve uncertainties, so making errors while performing these hypothesis testings is unavoidable. It is inherent that type I error may be considered as an error of commission in the sense that the producer or researcher mistakenly decides on a false outcome.</p><p id="29920bc7-6618-8012-b139-fc5d852f0b71" class="" dir="auto">
+</p><h3 id="29920bc7-6618-8071-b497-e455e8e13c7e" class="" dir="auto"><strong>Causes of Type I Error</strong></h3><ol type="1" id="29920bc7-6618-809f-8f3f-f04da991f0ef" class="numbered-list" start="1" dir="auto"><li>When a factor other than the variable affects the variables being tested. This factor that causes the effect produces a result that supports the decision to reject the null hypothesis.</li></ol><ol type="1" id="29920bc7-6618-80ac-bab1-c96d40779bdb" class="numbered-list" start="2" dir="auto"><li>When the result of a hypothesis testing is caused by chance, it is a Type I error.</li></ol><ol type="1" id="29920bc7-6618-8091-aaeb-cc999479c2c8" class="numbered-list" start="3" dir="auto"><li>Lastly, because a null hypothesis and the significance level are decided before conducting a hypothesis test, and also the sample size is not considered, a type I error may occur due to chance.</li></ol><p id="29920bc7-6618-8083-8e92-dd203dad412f" class="" dir="auto">
+</p><h3 id="29920bc7-6618-806c-943b-cac9d3f607c8" class="" dir="auto"><strong>Risk Factor and Probability of Type I Error</strong></h3><ol type="1" id="29920bc7-6618-80ae-bf60-f8c148d366dc" class="numbered-list" start="1" dir="auto"><li>The risk factor and probability of Type I error are mostly set in advance and the level of significance of the hypothesis testing is known.</li></ol><ol type="1" id="29920bc7-6618-8082-9edb-c4193c463591" class="numbered-list" start="2" dir="auto"><li>The level of significance in a test is represented by α and it signifies the rate of the possibility of Type I error.</li></ol><ol type="1" id="29920bc7-6618-8093-b941-e848d1fe4616" class="numbered-list" start="3" dir="auto"><li>While it is possible to reduce the rate of Type I error by using a determined sample size. The consequence of this, however, is that the possibility of a Type II error occurring in a test will increase.</li></ol><ol type="1" id="29920bc7-6618-80d3-b221-f900198f4416" class="numbered-list" start="4" dir="auto"><li>In a case where Type I error is decided at 5 percent, it means in the null hypothesis (<em>H</em>0), chances are there that 5 in the 100 hypotheses even if true will be rejected.</li></ol><ol type="1" id="29920bc7-6618-80d7-877c-e1089f26159e" class="numbered-list" start="5" dir="auto"><li>Another risk factor is that both Type I and Type II errors can not be changed simultaneously. To reduce the possibility of one error occurring means the possibility of the other error will increase. Hence changing the outcome of one test inherently affects the outcome of the other test.</li></ol><p id="29920bc7-6618-800c-bb3f-f1d197fc208e" class="" dir="auto">
+</p><h3 id="29920bc7-6618-80cd-86d0-c992e09dec23" class="" dir="auto"><strong>Consequences of a Type I Error</strong></h3><p id="29920bc7-6618-80a6-b9f2-cb08b6495990" class="" dir="auto">A type I error will result in a false alarm. The outcome of the hypothesis testing will be a false positive. This implies that the researcher decided the result of a hypothesis testing is true when in fact, it is not.</p><p id="29920bc7-6618-809e-9b5c-f6d24fa2e366" class="" dir="auto">For a sales group, the consequences of a type I error may result in losing potential market and missing out on probable sales because the findings of a test are faulty.</p></div></details><hr id="29920bc7-6618-8032-8348-f5b6bf650436" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="29920bc7-6618-8048-bbe7-e2be3cc5410b" style="display:inline-block">What are Type II Errors?</h2></summary><div class="indented"><p id="29920bc7-6618-80a8-b973-c73c4859ab3b" class="" dir="auto">A Type II error means a researcher or producer did not disapprove of the alternate hypothesis when it is in fact negative or false. This does not mean the null hypothesis is accepted as positive as hypothesis testing only indicates if a null hypothesis should be rejected.</p><p id="29920bc7-6618-8095-942e-e38632ec5ac1" class="" dir="auto">A Type II error means a conclusion on the effect of the test wasn’t recognized when an effect truly existed. Before a test can be said to have a real effect, it has to have a power level that is 80% or more.</p><p id="29920bc7-6618-8090-9b1a-fee9558d1a24" class="" dir="auto">This implies the statistical power of a test determines the risk of a type II error. The probability of a type II error occurring largely depends on how high the statistical power is.</p><p id="29920bc7-6618-8038-b68c-c46a1ca94a12" class="" dir="auto">Note: Null hypothesis is represented as (H0) and alternative hypothesis is represented as (H1)</p><h3 id="29920bc7-6618-801c-a16a-df17dc5bc31a" class="" dir="auto"><strong>Causes of Type II Error</strong></h3><ol type="1" id="29920bc7-6618-80e4-b491-d1f991a6c574" class="numbered-list" start="1" dir="auto"><li>Type II error is mainly caused by the statistical power of a test being low. A Type II error will occur if the statistical test is not powerful enough.</li></ol><ol type="1" id="29920bc7-6618-804f-92f0-ee40bd880bf8" class="numbered-list" start="2" dir="auto"><li>The size of the sample can also lead to a Type I error because the outcome of the test will be affected. A small sample size might hide the significant level of the items being tested.</li></ol><ol type="1" id="29920bc7-6618-8052-bbcc-c6d527d483fd" class="numbered-list" start="3" dir="auto"><li>Another cause of Type Ii error is the possibility that a researcher may disapprove of the actual outcome of a hypothesis even when it is correct.</li></ol><p id="29920bc7-6618-802a-8e03-ca6a760d31e1" class="" dir="auto">
+</p><h3 id="29920bc7-6618-8075-9621-eee8bdbac6d8" class="" dir="auto"><strong>Probability of Type II Error</strong></h3><ol type="1" id="29920bc7-6618-8037-a897-dc01a44a96f4" class="numbered-list" start="1" dir="auto"><li>To arrive at the possibility of a Type II error occurring, the power of the test must be deducted from type 1.</li></ol><ol type="1" id="29920bc7-6618-802e-9192-ee66f9edb981" class="numbered-list" start="2" dir="auto"><li>The level of significance in a test is represented by β and it shows the rate of the possibility of Type I error.</li></ol><ol type="1" id="29920bc7-6618-8043-b196-c2388fb2ea58" class="numbered-list" start="3" dir="auto"><li>It is possible to reduce the rate of Type II error if the significance level of the test is increased.</li></ol><ol type="1" id="29920bc7-6618-80f3-a21b-c810bce18e46" class="numbered-list" start="4" dir="auto"><li>In a case where Type II error is decided at 5 percent, it means in the null hypothesis (<em>H</em>0), chances are there that 5 in the 100 hypotheses even if it is false will be accepted.</li></ol><ol type="1" id="29920bc7-6618-8042-88d0-d39a098637b7" class="numbered-list" start="5" dir="auto"><li>Type I error and Type II error are connected. Hence, to reduce the possibility of one type of error from occurring means the possibility of the other error will increase.</li></ol><ol type="1" id="29920bc7-6618-8099-900f-e2818ebf6be4" class="numbered-list" start="6" dir="auto"><li>It is important to decide which error has lesser effects on the test.</li></ol><p id="29920bc7-6618-80fa-b738-f43cbf67fa20" class="" dir="auto">
+</p><h3 id="29920bc7-6618-80ab-af1f-ccb43e0a0d60" class="" dir="auto"><strong>Consequences of a Type II Error</strong></h3><p id="29920bc7-6618-8084-8a92-f6e6491033c7" class="" dir="auto">Type II errors can also result in a wrong decision that will affect the outcomes of a test and have real-life consequences.</p><p id="29920bc7-6618-80ed-8c9f-f32c76b0bc81" class="" dir="auto">Note that even if you proved your test hypothesis, your conversion result can invalidate the outcome unintended. This turn of events can be discouraging, hence the need to be extra careful when conducting hypothesis testing.</p></div></details><hr id="29920bc7-6618-80d5-8095-c550b920e571" dir="auto"/><h2 id="29920bc7-6618-8023-af4f-d9f27a5fd338" class="" dir="auto"><strong>How to Avoid Type I and II errors</strong></h2><p id="29920bc7-6618-80d1-a5a6-fe977d0b2091" class="" dir="auto">Type I error and type II errors can not be entirely avoided in hypothesis testing, but the researcher can reduce the probability of them occurring.</p><p id="29920bc7-6618-800a-ac3b-c61d72b444c3" class="" dir="auto">For Type I error, minimize the significance level to avoid making errors. This can be determined by the researcher.</p><p id="29920bc7-6618-80c2-af23-feecb9ad2329" class="" dir="auto">To avoid type II errors, ensure the test has high statistical power. The higher the statistical power, the higher the chance of avoiding an error. Set your statistical power to 80% and above and conduct your test.</p><p id="29920bc7-6618-80a0-8b75-cead22a1ad0d" class="" dir="auto">Increase the sample size of the hypothesis testing.</p><p id="29920bc7-6618-805b-a7e8-fd8a1262fcf4" class="" dir="auto">The Type II error can also be avoided if the significance level of the test hypothesis is chosen.</p><h2 id="29920bc7-6618-8064-a9b6-d325bd1973e4" class="" dir="auto"><strong>How to Detect Type I and Type II Errors in Data</strong></h2><p id="29920bc7-6618-80e9-8a24-fc5bba528fa8" class="" dir="auto">After completing a study, the researcher can conduct any of the<a href="https://www.formpl.us/blog/hypothesis-testing"> available statistical tests</a> to reject the default hypothesis in favor of its alternative. If the study is free of bias, there are four possible outcomes. See the image below;</p><figure id="29920bc7-6618-8051-9a09-fa29011f82d1" class="image" data-notion-image="Type%201%20vs%20Type%20II%20Errors%20Causes,%20Examples%20&amp;%20Preven/image.png" dir="ltr"><a href="Type%201%20vs%20Type%20II%20Errors%20Causes,%20Examples%20&amp;%20Preven/image.png"><img style="width:512px" src="Type%201%20vs%20Type%20II%20Errors%20Causes,%20Examples%20&amp;%20Preven/image.png"/></a></figure><p id="29920bc7-6618-80f4-adc0-c19d472e05d5" class="" dir="auto">If the findings in the sample and reality in the population match, the researchers’ inferences will be correct. However, if in any of the situations a type I or II error has been made, the inference will be incorrect.</p><h2 id="29920bc7-6618-8088-9c9c-efb4fe1ce041" class="" dir="auto"><strong>Key Differences between Type I &amp; II Errors</strong></h2><ol type="1" id="29920bc7-6618-80c7-8366-d922d25cb8a7" class="numbered-list" start="1" dir="auto"><li>In statistical hypothesis testing, a type I error is caused by disapproving a null hypothesis that is otherwise correct while in contrast, Type II error occurs when the null hypothesis is not rejected even though it is not true.</li></ol><ol type="1" id="29920bc7-6618-8098-8ac0-f4def46fbdf6" class="numbered-list" start="2" dir="auto"><li>Type I error is the same as a false alarm or false positive while Type II error is also referred to as false negative.</li></ol><ol type="1" id="29920bc7-6618-8034-9685-d29b96b38ce1" class="numbered-list" start="3" dir="auto"><li>A Type I error is represented by α while a Type II error is represented by β.</li></ol><ol type="1" id="29920bc7-6618-8076-b1fa-e39ae43e92c8" class="numbered-list" start="4" dir="auto"><li>The level of significance determines the possibility of a type I error while type II error is the possibility of deducting the power of the test from 1.</li></ol><ol type="1" id="29920bc7-6618-80c2-9310-fc9814a9362a" class="numbered-list" start="5" dir="auto"><li>You can decrease the possibility of Type I error by reducing the level of significance. The same way you can reduce the probability of a Type II error by increasing the significance level of the test.</li></ol><ol type="1" id="29920bc7-6618-8009-94e6-dcf21c5d2f79" class="numbered-list" start="6" dir="auto"><li>Type I error occurs when you reject the null hypothesis, in contrast, Type II error occurs when you accept an incorrect outcome of a false hypothesis</li></ol><h2 id="29920bc7-6618-8055-ae07-f07b69c1c18d" class="" dir="auto"><strong>Examples of Type I &amp; II errors</strong></h2><h3 id="29920bc7-6618-8026-ad1d-fd7e0c3a4df6" class="" dir="auto"><strong>Type I error examples</strong></h3><p id="29920bc7-6618-80f7-bbb4-cfbf39c02fc3" class="" dir="auto">To understand the statistical significance of Type I error, let us look at this example.</p><p id="29920bc7-6618-801d-b76d-ce62cb924bf2" class="" dir="auto">In this hypothesis, a driver wants to determine the relationship between him getting a new driving wheel and the number of passengers he carries in a week.</p><p id="29920bc7-6618-8092-b4e5-cf72b05bae0e" class="" dir="auto">Now, if the number of passengers he carries in a week increases after he got a new driving wheel than the number of passengers he carried in a week with the old driving wheel, this driver might assume that there is a relationship between the new wheel and the increase in the number of passengers and support the alternative hypothesis.</p><p id="29920bc7-6618-8090-812d-f35226690cdc" class="" dir="auto">However, the increment in the number of passengers he carried in a week, might have been influenced by chance and not by the new wheel which results in type I error.</p><p id="29920bc7-6618-8075-ada6-eb484ccb8e91" class="" dir="auto">By this indication, the driver should have supported the null hypothesis because the increment of his passengers might have been due to chance and not fact.</p><h3 id="29920bc7-6618-801e-9ae8-c29eea21c3df" class="" dir="auto"><strong>Type II error examples</strong></h3><p id="29920bc7-6618-8082-a36e-d078dcb4b53e" class="" dir="auto">For Type II error and statistical power, let us assume a hypothesis where a farmer that rears birds assumes none of his birds have bird-flu. He observes his birds for four days to find out if there are symptoms of the flu.</p><p id="29920bc7-6618-80f6-b1c3-cd6acacc03dd" class="" dir="auto">If after four days, the farmer sees no symptoms of the flu in his birds, he might assume his birds are indeed free from bird flu whereas the bird flu might have affected his birds and the symptoms are obvious on the sixth day.</p><p id="29920bc7-6618-8003-a16e-d805d9ac0737" class="" dir="auto">By this indication, the farmer accepts that no flu exists in his birds. This leads to a type II error where it supports the null hypothesis when it is in fact false.</p><h2 id="29920bc7-6618-8065-b695-f8bd02d273d8" class="" dir="auto"><strong>Frequently Asked Questions about Type I and II Errors</strong></h2><ul id="29920bc7-6618-8062-a1fa-ff3ef532e2c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Is a Type I or Type II error worse?</strong></li></ul><p id="29920bc7-6618-801f-b2a8-f7cbc054f66e" class="" dir="auto">Both Type I and type II errors could be worse based on the type of research being conducted.</p><p id="29920bc7-6618-8011-8651-cf4e702fadc5" class="" dir="auto">A Type I error means an incorrect assumption has been made when the assumption is in reality not true. The consequence of this is that other alternatives are disapproved of to accept this conclusion. A type II error implies that a null hypothesis was not rejected. This means that a significant outcome wouldn’t have any benefit in reality.</p><p id="29920bc7-6618-80f9-9d17-dcd0847b2384" class="" dir="auto">A Type I error however may be terrible for statisticians. It is difficult to decide which of the errors is worse than the other but both types of errors could do enough damage to your research.</p><ul id="29920bc7-6618-80f0-9e26-cd7ccb5eccc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Does sample size affect type 1 error?</strong></li></ul><p id="29920bc7-6618-806d-85a5-c1d42ca70aa2" class="" dir="auto">Small or large sample size does not affect type I error. So sample size will not increase the occurrence of Type I error.</p><p id="29920bc7-6618-80d6-839d-dd02540ea936" class="" dir="auto">The only principle is that your test has a normal sample size. If the sample size is small in Type II errors, the level of significance will decrease.</p><p id="29920bc7-6618-805d-bf54-e3afa907070b" class="" dir="auto">This may cause a false assumption from the researcher and discredit the outcome of the hypothesis testing.</p><ul id="29920bc7-6618-8053-b640-f9dd8871b510" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>What is statistical power as it relates to Type I or Type II errors</strong></li></ul><p id="29920bc7-6618-80ec-bc5e-fe4f79f68d8c" class="" dir="auto">Statistical power is used in type II to deduce the measurement error. This is because random errors reduce the statistical power of hypothesis testing. Not only that, the larger the size of the effect, the more detectable the errors are.</p><p id="29920bc7-6618-8033-abb1-df1286e85840" class="" dir="auto">The statistical power of a hypothesis increases when the level of significance increases. The statistical power also increases when a larger sample size is being tested thereby reducing the errors. If you want the risk of Type II error to reduce, increase the level of significance of the test.</p><ul id="29920bc7-6618-809e-a85a-d942406b9c9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>What is statistical significance as it relates to Type I or Type II errors</strong></li></ul><p id="29920bc7-6618-80a0-b034-ecefd61ac15d" class="" dir="auto">Statistical significance relates to Type I error. Researchers sometimes assume that the outcome of a test is statistically significant when they are not and the researcher then rejects the null hypothesis. The fact is, the outcome might have happened due to chance.</p><p id="29920bc7-6618-804a-97e2-ddce4ebd369a" class="" dir="auto">A type I error decreases when a lower significance level is set.</p><p id="29920bc7-6618-80e2-8acd-e4f3abbf4694" class="" dir="auto">If your test power is lower compared to the significance level, then the alternative hypothesis is relevant to the statistical significance of your test, then the outcome is relevant.</p><h3 id="29920bc7-6618-80c9-a95b-e096b1bf4657" class="" dir="auto"><strong>Conclusion</strong></h3><p id="29920bc7-6618-8000-b60d-e2fa73958d63" class="" dir="auto">In this article, we have extensively discussed Type I error and Type II error. We have also discussed their causes, the probabilities of their occurrence, and how to avoid them. We have seen that both Types of errors have their usefulness and limitations. The best approach as a researcher is to know which to apply and when.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

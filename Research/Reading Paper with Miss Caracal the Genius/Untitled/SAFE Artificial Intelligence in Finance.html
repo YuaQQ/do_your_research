@@ -1,0 +1,850 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>SAFE Artificial Intelligence in Finance</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="26d20bc7-6618-8004-91d5-d3db9619577a" class="page sans"><header><h1 class="page-title" dir="auto">SAFE Artificial Intelligence in Finance</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-date"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/calendar_gray.svg" style="width:14px;height:14px;display:block"/></span>Date</th><td><time datetime="2025-09-13">09/13/2025</time></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Field</th><td><span class="selected-value select-value-color-default">Economics</span><span class="selected-value select-value-color-brown">Maths</span></td></tr><tr class="property-row property-row-file"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/attachment_gray.svg" style="width:14px;height:14px;display:block"/></span>Files &amp; media</th><td><span style="margin-inline-end:6px"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/SAFE_Artificial_Intelligence_in_finance.pdf">SAFE Artificial Intelligence in finance.pdf</a></span></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Type</th><td><span class="selected-value select-value-color-purple">Literature</span></td></tr></tbody></table></header><div class="page-body"><p id="26d20bc7-6618-80d6-82d5-de8c17abfb8f" class="" dir="auto"><a href="https://d3n7w3548u188s.cloudfront.net/c2fec3b4-0ed8-41b2-b77c-92d608048c02">SAFE Artificial Intelligence in finance.pdf</a></p><p id="26d20bc7-6618-80a5-a8e7-efc6863843cc" class="" dir="auto">
+</p><h2 id="26d20bc7-6618-8043-a05d-e43e6c38cd8f" class="" dir="auto">SAFE AI Framework Overview</h2><p id="26d20bc7-6618-802c-b303-c398226f7a69" class="" dir="auto">The SAFE framework represents a comprehensive approach to evaluating AI trustworthiness in finance through four integrated metrics: <strong>Sustainability</strong>, <strong>Accuracy</strong>, <strong>Fairness</strong>, and <strong>Explainability</strong>. This framework addresses the critical <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">gap</mark> in standardized metrics for assessing high-risk AI applications as required by the European AI Act.</p><p id="26d20bc7-6618-8031-8c5b-e43b2ef04e2e" class="" dir="auto">
+</p><p id="26d20bc7-6618-8030-9ab5-fcf6b7735b33" class="" dir="auto"><strong>Core Innovation</strong>: All four metrics are unified under the Lorenz Zonoid statistical tool, providing a robust and consistent measurement approach that is resilient to extreme data points and applicable across different response variable types (binary, categorical, continuous).</p><p id="26d20bc7-6618-804b-84e3-c75dcb5f0edd" class="" dir="auto">
+</p><p id="26d20bc7-6618-80b5-a96d-d8da10eb81b4" class="" dir="auto"><strong>Key Advantages</strong>:</p><ul id="26d20bc7-6618-80df-9611-c88950c7b268" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Model-agnostic assessment capability</li></ul><ul id="26d20bc7-6618-80c1-b029-c169c783270f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Normalized scores for easy interpretation and comparison</li></ul><ul id="26d20bc7-6618-8009-a6c6-f2d3afd008d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Robust to data variations and extreme observations</li></ul><ul id="26d20bc7-6618-80f5-bd16-d4952d20cf5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Unified mathematical foundation for all trustworthiness dimensions</li></ul><h2 id="26d20bc7-6618-80a1-83d1-ebc5871ff279" class="" dir="auto">Lorenz Zonoid Mathematical Foundation</h2><p id="26d20bc7-6618-80b6-bb8e-d3cafd290581" class="" dir="auto">The Lorenz Zonoid serves as the mathematical backbone of the SAFE framework, extending the traditional Lorenz curve concept to measure statistical dispersion in terms of mutual variability among observations.</p><p id="26d20bc7-6618-8071-80a9-f5ee1ef0f2e4" class="" dir="auto">
+</p><p id="26d20bc7-6618-807c-bcfe-c907261e0a5f" class="" dir="auto"><strong>Mathematical Definition</strong>:</p><figure id="26d20bc7-6618-8008-b770-e5fef35ab9d9" class="image" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735096138(1).png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735096138(1).png"><img style="width:204px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735096138(1).png"/></a></figure><p id="26d20bc7-6618-80df-a368-f481e8db37ae" class="" dir="auto">Where:</p><ul id="26d20bc7-6618-80cc-86fd-c165b5165934" class="bulleted-list" dir="auto"><li style="list-style-type:disc">r(·) represents rank-scores of the variable</li></ul><ul id="26d20bc7-6618-8068-a699-d5055e05c248" class="bulleted-list" dir="auto"><li style="list-style-type:disc">E(·) is the expected value</li></ul><ul id="26d20bc7-6618-80bc-98da-c9357a054860" class="bulleted-list" dir="auto"><li style="list-style-type:disc">n is the sample size</li></ul><p id="26d20bc7-6618-80d5-b8c1-c9be5d8d91af" class="" dir="auto">
+</p><p id="26d20bc7-6618-8060-a874-d2fb2dc87b01" class="" dir="auto"><strong>Key Properties</strong>:</p><ul id="26d20bc7-6618-80a0-b62e-eef2418487b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Inclusion Property</strong>: <figure id="26d20bc7-6618-80b9-bce6-dcd6f15ed2e5" class="image" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735752223.png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735752223.png"><img style="width:162px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735752223.png"/></a></figure><p id="26d20bc7-6618-8091-a37a-cd6c05e3565f" class="" dir="auto">predicted values&#x27; Lorenz Zonoid is contained within the actual response variable&#x27;s Lorenz Zonoid</p></li></ul><ul id="26d20bc7-6618-80ea-9b14-c280517e1869" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Robustness</strong>: Based on mutual variability rather than variance from mean, making it resilient to extreme observations</li></ul><ul id="26d20bc7-6618-8049-9116-d040c799046a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Universality</strong>: Applicable to any ordered response variable type</li></ul><p id="26d20bc7-6618-8075-bc38-fefbfcde84f4" class="" dir="auto">
+</p><h2 id="26d20bc7-6618-8070-a52c-c16b5a4bcad9" class="" dir="auto">Explainability Measurement</h2><p id="26d20bc7-6618-8089-9165-f2cf8cb84da8" class="" dir="auto">Explainability in the SAFE framework combines Shapley values with Lorenz Zonoids to create </p><p id="26d20bc7-6618-80ae-bd97-eca4f8712bbb" class="" dir="auto"><strong>Shapley-Lorenz values</strong>, providing normalized and robust measures of variable contribution to predictive accuracy.</p><p id="26d20bc7-6618-808a-a061-ce10d1cca759" class="" dir="auto">
+</p><p id="26d20bc7-6618-80a1-994f-fc886f9c7adf" class="" dir="auto"><strong>Shapley-Lorenz Formula</strong>:</p><figure id="26d20bc7-6618-801e-a28a-cc339466f470" class="image" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735861237.png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735861237.png"><img style="width:347px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735861237.png"/></a></figure><p id="26d20bc7-6618-802e-aa29-e4344b885269" class="" dir="auto">
+</p><p id="26d20bc7-6618-8078-90c8-ccfd9281cd7e" class="" dir="auto"><strong>Explainability Score</strong>:</p><figure id="26d20bc7-6618-8095-8ebc-f8c51cdd8c15" class="image" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735910307(1).png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735910307(1).png"><img style="width:347px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735910307(1).png"/></a></figure><p id="26d20bc7-6618-80cb-8684-f4b13e0de414" class="" dir="auto">
+</p><p id="26d20bc7-6618-804b-a547-ecbab7f48ee6" class="" dir="auto"><strong>Advantages over Standard Shapley Values</strong>:</p><ul id="26d20bc7-6618-80d7-9abf-dec4ba668b60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Normalized to [0,1] interval for easy interpretation</li></ul><ul id="26d20bc7-6618-80a4-bb76-ef77eef2a1d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Measures contribution to predictive accuracy rather than prediction values</li></ul><ul id="26d20bc7-6618-80d8-ad54-fda98872e5f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Robust to extreme observations</li></ul><ul id="26d20bc7-6618-80ac-81ed-e0a302af458b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Applicable across different response variable types</li></ul><h2 id="26d20bc7-6618-80cc-8bfb-fed14fa19a35" class="" dir="auto">Accuracy Assessment</h2><p id="26d20bc7-6618-803a-8e91-d872ccea7ec0" class="" dir="auto">Accuracy measurement leverages the Lorenz Zonoid&#x27;s universality to provide a consistent metric across binary, categorical, and continuous response variables, unlike traditional metrics that are response-type specific.</p><p id="26d20bc7-6618-80e5-b147-d8d83fba3176" class="" dir="auto">
+</p><p id="26d20bc7-6618-80c8-8f51-f8b5d4f8f6c6" class="" dir="auto"><strong>Accuracy Score Definition</strong>:</p><figure id="26d20bc7-6618-8028-b2b7-fed45f47dd11" class="image" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735954517(1).png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735954517(1).png"><img style="width:294px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735954517(1).png"/></a></figure><p id="26d20bc7-6618-8041-8b85-d96977b8cb79" class="" dir="auto">Where:</p><figure id="27120bc7-6618-80c5-8f9c-f99079945d90" class="image" style="text-align:left" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1758067501234.png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1758067501234.png"><img style="width:134px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1758067501234.png"/></a></figure><p id="26d20bc7-6618-808d-bc49-f6c3cef7d4b6" class="" dir="auto">is the Lorenz Zonoid of predicted values using k predictors</p><p id="26d20bc7-6618-8021-8d0f-c25efc81f465" class="" dir="auto">
+</p><figure id="27120bc7-6618-8043-b68f-fb4b28fd6e85" class="image" style="text-align:left" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1758067563495.png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1758067563495.png"><img style="width:72.96875px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1758067563495.png"/></a></figure><p id="26d20bc7-6618-80a3-8f19-c1fb8e3dec5f" class="" dir="auto">is the Lorenz Zonoid of actual response values in test set</p><p id="27120bc7-6618-8002-90d6-ec6dbd9f4fba" class="" dir="auto">
+</p><p id="26d20bc7-6618-80b6-9665-d9fae38579bd" class="" dir="auto"><strong>Model Selection Enhancement</strong>:</p><ul id="26d20bc7-6618-80ff-acb6-fd1e60a50de9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Forward stepwise procedure based on Lorenz Zonoid comparisons</li></ul><ul id="26d20bc7-6618-807d-90fe-f7102548ccad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Statistical significance testing for predictor inclusion</li></ul><ul id="26d20bc7-6618-8039-be5a-db7eef368d0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Pay-off calculation</strong>: </li></ul><figure id="26d20bc7-6618-8027-a311-ed00dd681ceb" class="image" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757736215798(1).png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757736215798(1).png"><img style="width:347px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757736215798(1).png"/></a></figure><ul id="26d20bc7-6618-800a-a8fe-eb9eb1ae2ab3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Results in parsimonious models with enhanced sustainability</li></ul><h2 id="26d20bc7-6618-806a-aa67-ca314ccbd5b0" class="" dir="auto">Fairness Evaluation</h2><p id="26d20bc7-6618-8025-a8ed-fda7b60315e6" class="" dir="auto">Fairness assessment extends the Gini coefficient to measure concentration of explanatory variables&#x27; effects across different population groups, identifying potential biases in AI model predictions.</p><p id="26d20bc7-6618-8086-a66a-fad25ff94d15" class="" dir="auto">
+</p><p id="26d20bc7-6618-804d-9e7e-e80cfa9bce3a" class="" dir="auto"><strong>Methodology</strong>:</p><ol type="1" id="26d20bc7-6618-8068-8f27-c2ceb49308e5" class="numbered-list" start="1" dir="auto"><li>Calculate Shapley-Lorenz values for each predictor in each population group</li></ol><ol type="1" id="26d20bc7-6618-80be-b589-e7f6f8af0cf9" class="numbered-list" start="2" dir="auto"><li>Create vector </li></ol><figure id="26d20bc7-6618-8042-8220-ddb49e9ca0a7" class="image" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757736276024.png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757736276024.png"><img style="width:297px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757736276024.png"/></a></figure><ol type="1" id="26d20bc7-6618-804a-9848-cc01c4c50ff3" class="numbered-list" start="1" dir="auto"><li>Apply Gini coefficient to measure concentration across groups</li></ol><p id="26d20bc7-6618-80ef-97d2-dbfe5c71a5fa" class="" dir="auto">
+</p><p id="26d20bc7-6618-80ba-b033-cfd48a4681ac" class="" dir="auto"><strong>Fairness Score</strong>:</p><figure id="26d20bc7-6618-809d-a0fb-db31712f34fe" class="image" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735307994(1).png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735307994(1).png"><img style="width:284px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735307994(1).png"/></a></figure><p id="26d20bc7-6618-8031-bbd7-f07b0d673fa3" class="" dir="auto">
+</p><p id="26d20bc7-6618-808e-82e1-c75e8babaef8" class="" dir="auto"><strong>Interpretation</strong>:</p><ul id="26d20bc7-6618-800f-9ff6-e37020443776" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Values close to 1: Fair distribution across population groups</li></ul><ul id="26d20bc7-6618-80a3-94d4-d56413d7aeb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Values close to 0: Biased effects concentrated in specific groups</li></ul><figure id="26d20bc7-6618-8079-aa62-cb1ae00c9258" class="image" style="text-align:left" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735468533(1).png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735468533(1).png"><img style="width:99px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735468533(1).png"/></a></figure><p id="26d20bc7-6618-80e0-a8d1-e1af5f636a77" class="" dir="auto">represents the Gini coefficient of Shapley-Lorenz values across populations</p><h2 id="26d20bc7-6618-803a-b24b-d0d2619a7de1" class="" dir="auto">Sustainability Measurement</h2><p id="26d20bc7-6618-80f6-a949-f225e1eb1ae4" class="" dir="auto">Sustainability evaluation assesses model robustness against extreme data events and cyber manipulations by analyzing predictive consistency across ordered data subsets.</p><p id="26d20bc7-6618-804c-8c98-f12f6486d88a" class="" dir="auto">
+</p><p id="26d20bc7-6618-807d-85b3-dcf09b191e0d" class="" dir="auto"><strong>Dual Definition of Sustainability</strong>:</p><ol type="1" id="26d20bc7-6618-8093-855a-d56784dcdb1a" class="numbered-list" start="1" dir="auto"><li><strong>Operational</strong>: Ability to maintain consistent output despite extreme data events or cyber manipulations</li></ol><ol type="1" id="26d20bc7-6618-801e-982f-fbd155a8afaa" class="numbered-list" start="2" dir="auto"><li><strong>Environmental</strong>: Minimizing energy consumption and CO2 emissions through model efficiency</li></ol><p id="26d20bc7-6618-806f-9521-c69536d371ba" class="" dir="auto">
+</p><p id="26d20bc7-6618-80ee-b847-f5c16629695a" class="" dir="auto"><strong>Measurement Process</strong>:</p><ol type="1" id="26d20bc7-6618-80f9-b0d6-cedc7cd3acf5" class="numbered-list" start="1" dir="auto"><li>Order predictions by accuracy from highest to lowest</li></ol><ol type="1" id="26d20bc7-6618-80df-8077-cf7ae443f7b5" class="numbered-list" start="2" dir="auto"><li>Divide into G equal-sized groups (e.g., deciles)</li></ol><ol type="1" id="26d20bc7-6618-809f-8486-cac9130addbd" class="numbered-list" start="3" dir="auto"><li>Calculate Shapley-Lorenz values for each group</li></ol><ol type="1" id="26d20bc7-6618-8026-8b0c-f5ea3b4ec25b" class="numbered-list" start="4" dir="auto"><li>Apply Gini coefficient to measure concentration</li></ol><p id="26d20bc7-6618-80b8-be4a-dff1caa3421e" class="" dir="auto">
+</p><p id="26d20bc7-6618-805e-a2a9-ef3f2ddf3f96" class="" dir="auto"><strong>Sustainability Score</strong>:</p><figure id="26d20bc7-6618-8035-bc1a-c02f9ad4fc19" class="image" data-notion-image="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735681068.png" dir="ltr"><a href="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735681068.png"><img style="width:283px" src="SAFE%20Artificial%20Intelligence%20in%20Finance/1757735681068.png"/></a></figure><p id="26d20bc7-6618-80f5-927c-f67a5727b39b" class="" dir="auto">
+</p><p id="26d20bc7-6618-808b-bf36-e5e9b82cc272" class="" dir="auto"><strong>Benefits</strong>:</p><ul id="26d20bc7-6618-808c-9b70-fc4f81322569" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Identifies model vulnerability to data manipulation</li></ul><ul id="26d20bc7-6618-80a0-9763-fbe9dfd64463" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Promotes selection of parsimonious, more stable models</li></ul><ul id="26d20bc7-6618-80c9-b723-ce2d0920531d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Supports both operational and environmental sustainability goals</li></ul><h2 id="26d20bc7-6618-80fb-85b8-ceb9d519dcd1" class="" dir="auto">Bitcoin Price Prediction Case Study</h2><p id="26d20bc7-6618-8091-83ea-ea6fe0f6933d" class="" dir="auto">The SAFE framework was applied to cryptocurrency time series data (May 2016 - April 2018) to demonstrate practical implementation and compare with traditional metrics.</p><p id="26d20bc7-6618-80e7-b49f-e7ef836f09da" class="" dir="auto">
+</p><p id="26d20bc7-6618-8003-b8d2-e74572f1fea7" class="" dir="auto"><strong>Dataset Characteristics</strong>:</p><ul id="26d20bc7-6618-804b-8aed-c8c8e40f642f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Response Variable</strong>: Bitcoin prices (continuous and binary classifications)</li></ul><ul id="26d20bc7-6618-80b8-a1ac-d7ba57c57b99" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Explanatory Variables</strong>: Oil prices, Gold prices, SP500 index, EUR/USD exchange rate</li></ul><ul id="26d20bc7-6618-806b-b15f-c7d6f49283a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Time Period</strong>: 735 daily observations</li></ul><ul id="26d20bc7-6618-807c-b7c0-f6622695454a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Model Types</strong>: Random Forest, Neural Networks, Linear Regression</li></ul><p id="26d20bc7-6618-8070-9f18-d0d7f602f472" class="" dir="auto">
+</p><p id="26d20bc7-6618-8065-b142-dcf230aaadb7" class="" dir="auto"><strong>Key Findings</strong>:</p><ul id="26d20bc7-6618-8008-af14-dc9531d41a91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SAFE metrics provided more interpretable and comparable results across different response types</li></ul><ul id="26d20bc7-6618-8038-9c42-cc86a988ae56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lorenz Zonoid-based measures showed greater robustness to data variations</li></ul><ul id="26d20bc7-6618-801a-8d61-f2224eda05e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Framework successfully identified optimal predictor subsets for enhanced sustainability</li></ul><ul id="26d20bc7-6618-8045-b44a-ea793f7971cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Direct comparison possible between binary and continuous cases (unlike RMSE/AUROC)</li></ul><p id="27120bc7-6618-807e-befe-e69d73f0d72b" class="" dir="auto">
+</p><h3 id="26d20bc7-6618-8081-85bc-fe3403c67131" class="" dir="auto">Comparative Analysis Results</h3><p id="26d20bc7-6618-8049-ae0d-cdfcb4a1692e" class="" dir="auto"><strong>SAFE vs Traditional Metrics Performance</strong>:</p><table id="26d20bc7-6618-8023-a361-ffba5b428207" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="26d20bc7-6618-8096-8ce2-f04a381d5111" dir="ltr"><th id="X_qS" class="simple-table-header-color simple-table-header">Metric Type</th><th id="&gt;|d&gt;" class="simple-table-header-color simple-table-header">SAFE Framework</th><th id=":``}" class="simple-table-header-color simple-table-header">Traditional Metrics</th></tr></thead><tbody><tr id="26d20bc7-6618-80c5-893e-c989ed34c418" dir="ltr"><td id="X_qS" class=""><strong>Universality</strong></td><td id="&gt;|d&gt;" class="">Single approach for all response types</td><td id=":``}" class="">Response-specific (RMSE, AUROC)</td></tr><tr id="26d20bc7-6618-80b9-a1a5-e67910aa5689" dir="ltr"><td id="X_qS" class=""><strong>Normalization</strong></td><td id="&gt;|d&gt;" class="">All scores in [0,1] range</td><td id=":``}" class="">Different scales, difficult comparison</td></tr><tr id="26d20bc7-6618-808a-bec2-e58daa442484" dir="ltr"><td id="X_qS" class=""><strong>Robustness</strong></td><td id="&gt;|d&gt;" class="">Resilient to extreme observations</td><td id=":``}" class="">Sensitive to outliers</td></tr><tr id="26d20bc7-6618-800e-a062-cbaf08cc9f06" dir="ltr"><td id="X_qS" class=""><strong>Interpretability</strong></td><td id="&gt;|d&gt;" class="">Unified interpretation across metrics</td><td id=":``}" class="">Metric-specific interpretation</td></tr></tbody></table><p id="27120bc7-6618-8030-be4b-e41a5fc11985" class="" dir="auto">
+</p><p id="26d20bc7-6618-8057-8594-f18878ecce48" class="" dir="auto"><strong>Empirical Observations</strong>:</p><ul id="26d20bc7-6618-8095-8bfc-c85e6369da64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gini coefficient values showed consistency across binary and continuous response cases</li></ul><ul id="26d20bc7-6618-805e-872f-e736d1e41b02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SAFE metrics enabled direct comparison of model performance regardless of response variable type</li></ul><ul id="26d20bc7-6618-800a-8e56-d0b06fbae945" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Traditional metrics (RMSE, AUROC) provided limited comparability due to scale differences</li></ul><ul id="26d20bc7-6618-8051-b9da-c2cc09c2acf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lorenz Zonoid approach demonstrated superior stability under data perturbations</li></ul><p id="27120bc7-6618-8053-9572-ddea02432223" class="" dir="auto">
+</p><h2 id="26d20bc7-6618-805b-b6c3-c203552d03b7" class="" dir="auto">Regulatory Compliance and Implementation</h2><p id="26d20bc7-6618-807d-82cf-da47c32240cf" class="" dir="auto">The SAFE framework directly addresses European AI Act requirements for high-risk AI applications, providing standardized metrics for regulatory compliance and risk monitoring.</p><p id="26d20bc7-6618-8001-9d7c-c2f65eb88a55" class="" dir="auto">
+</p><p id="27120bc7-6618-800b-8526-c4144fdf9a19" class="" dir="auto">
+</p><p id="26d20bc7-6618-8079-a46f-f9db815ea706" class="" dir="auto"><strong>AI Act Alignment</strong>:</p><ul id="26d20bc7-6618-802a-b8e4-ee97405881f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>High-Risk Applications</strong>: Financial AI systems requiring trustworthiness assessment</li></ul><ul id="26d20bc7-6618-80f0-92f3-f98cb4c7d18a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Mandatory Requirements</strong>: Sustainability, accuracy, fairness, explainability metrics</li></ul><ul id="26d20bc7-6618-80df-b45e-e07265dec1d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Risk-Based Approach</strong>: Quantitative measures for different risk categories</li></ul><ul id="26d20bc7-6618-807a-b12e-c8029fc283c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Continuous Monitoring</strong>: Time-series assessment capabilities</li></ul><p id="26d20bc7-6618-80d5-9633-e67338e57e88" class="" dir="auto">
+</p><p id="27120bc7-6618-801b-8dfd-dc9af30642de" class="" dir="auto">
+</p><p id="26d20bc7-6618-8089-be99-cbb214db46cc" class="" dir="auto"><strong>Implementation Benefits</strong>:</p><ul id="26d20bc7-6618-8094-afc8-dd142b03f9d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Asset Management Companies</strong>: Portfolio optimization and risk assessment</li></ul><ul id="26d20bc7-6618-8068-abc5-e6b5da694e9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Financial Authorities</strong>: Regulatory oversight and compliance monitoring</li></ul><ul id="26d20bc7-6618-8052-b924-fff22bb0f93d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Researchers</strong>: Standardized evaluation framework for AI model comparison</li></ul><ul id="26d20bc7-6618-8079-abd7-fc0c05713a0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Risk Managers</strong>: Comprehensive trustworthiness assessment tools</li></ul><p id="26d20bc7-6618-80fb-9767-d3167371d4b0" class="" dir="auto">
+</p><p id="27120bc7-6618-80e5-a8a0-d6e934d34795" class="" dir="auto">
+</p><p id="26d20bc7-6618-8039-87c8-f53fbb5ee48c" class="" dir="auto"><strong>Practical Applications</strong>:</p><ul id="26d20bc7-6618-808b-ae12-d079fca70df4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Credit lending decision validation</li></ul><ul id="26d20bc7-6618-80e9-b159-d78688eb5810" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Algorithmic trading system evaluation</li></ul><ul id="26d20bc7-6618-8048-9143-f19f2c8941e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Robo-advisor performance assessment</li></ul><ul id="26d20bc7-6618-8041-89be-e947467f5eca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fraud detection system monitoring</li></ul><p id="26d20bc7-6618-8019-8da5-e3a0268b958b" class="" dir="auto">
+</p><h2 id="26d20bc7-6618-8086-8cf0-cc276e6a932f" class="" dir="auto">Future Research Directions and Limitations</h2><p id="26d20bc7-6618-809c-93df-ce64ef7f0773" class="" dir="auto">While the SAFE framework provides a comprehensive approach to AI trustworthiness assessment, several areas warrant further investigation and development.</p><p id="26d20bc7-6618-8034-9931-c7c4fc69f3af" class="" dir="auto">
+</p><p id="26d20bc7-6618-80fa-a322-e799045d206d" class="" dir="auto"><strong>Research Opportunities</strong>:</p><ul id="26d20bc7-6618-80cf-8b68-e3078c149a8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Temporal Dynamics</strong>: Extending metrics to capture time-varying trustworthiness patterns</li></ul><ul id="26d20bc7-6618-80e8-a74d-f1f054698d16" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Multi-Modal Applications</strong>: Adapting framework for diverse AI applications beyond finance</li></ul><ul id="26d20bc7-6618-80da-8b15-fbe2305115ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Computational Efficiency</strong>: Optimizing Shapley-Lorenz calculations for large-scale implementations</li></ul><ul id="26d20bc7-6618-8087-a19f-e1efe0c8f432" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Threshold Determination</strong>: Establishing industry-specific benchmarks for acceptable SAFE scores</li></ul><p id="26d20bc7-6618-8057-997a-f81837c764ff" class="" dir="auto">
+</p><p id="26d20bc7-6618-8031-8b39-e788e0d51eaf" class="" dir="auto"><strong>Current Limitations</strong>:</p><ul id="26d20bc7-6618-805d-b1f9-d9eb5fe6bc91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Computational complexity increases with number of predictors in Shapley-Lorenz calculations</li></ul><ul id="26d20bc7-6618-8060-874a-eb6788986e1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Framework requires sufficient data for robust Lorenz Zonoid estimation</li></ul><ul id="26d20bc7-6618-80d1-a605-ecafe9957729" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limited empirical validation across diverse financial AI applications</li></ul><ul id="26d20bc7-6618-8020-b314-ff484427ed78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Need for standardized implementation protocols across institutions</li></ul><p id="26d20bc7-6618-80dc-96c8-e2412c0e65c3" class="" dir="auto">
+</p><p id="26d20bc7-6618-8011-a253-fce1ab916e02" class="" dir="auto"><strong>Integration Challenges</strong>:</p><ul id="26d20bc7-6618-80ce-9b55-f5ff547f444e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Harmonization with existing risk management frameworks</li></ul><ul id="26d20bc7-6618-8068-b561-c2f4d6194257" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Training requirements for practitioners</li></ul><ul id="26d20bc7-6618-8001-b5be-c98185060c8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Regulatory acceptance and standardization processes</li></ul><p id="26d20bc7-6618-80eb-9c1f-f4f4043b1f00" class="" dir="auto">
+</p><p id="26d20bc7-6618-8095-922e-d2233c443aef" class="" dir="auto">Generated by <a href="https://ponder.ing/">Ponder</a></p><p id="26d20bc7-6618-80a6-8a4a-e900bccd7b94" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

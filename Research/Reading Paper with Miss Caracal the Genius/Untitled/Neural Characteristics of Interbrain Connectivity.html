@@ -1,0 +1,819 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Neural Characteristics of Interbrain Connectivity in Unresponsive Wakefulness Syndrome Patients</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="2b120bc7-6618-801b-a353-c9d8795c2912" class="page sans"><header><h1 class="page-title" dir="auto">Neural Characteristics of Interbrain Connectivity in Unresponsive Wakefulness Syndrome Patients</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-date"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/calendar_gray.svg" style="width:14px;height:14px;display:block"/></span>Date</th><td><time datetime="2025-11-20">11/20/2025</time></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Field</th><td><span class="selected-value select-value-color-orange">Science</span></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Type</th><td><span class="selected-value select-value-color-gray">Student Work</span></td></tr></tbody></table></header><div class="page-body"><nav id="2b120bc7-6618-8081-8158-e589cfdf7a89" class="block-color-gray table_of_contents" data-notion-highlight="gray" data-notion-toc="" dir="ltr"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2b120bc7-6618-8019-80a4-e9c81e955965">Abstract</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2b120bc7-6618-8060-9ea5-ef877ead191f">Introduction</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2b120bc7-6618-8042-bffd-f13af1f01243">Lit Review</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2b120bc7-6618-80ed-8b51-e74166c9614d">Methods &amp; materials</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2b120bc7-6618-806b-949a-ecd0fca24d64">Results</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2b520bc7-6618-8078-8d57-f2d8d2c08511">Discussions</a></div></nav><h1 id="2b120bc7-6618-8019-80a4-e9c81e955965" class="" dir="auto">Abstract</h1><ul id="2b120bc7-6618-8041-bdf1-cb9361673365" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Communication requires<ul id="2b120bc7-6618-8023-a978-ff9de1db66d1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">verbal exchange</li></ul><ul id="2b120bc7-6618-80d8-a2eb-c1325ac8d5bd" class="bulleted-list" dir="auto"><li style="list-style-type:circle">literal comprehension</li></ul><ul id="2b120bc7-6618-80b9-b925-dd47da4b95a7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">consciousness</li></ul><ul id="2b120bc7-6618-80b4-a06d-d84f4cfc6956" class="bulleted-list" dir="auto"><li style="list-style-type:circle">awareness of social context of the interpersonal relationships</li></ul></li></ul><ul id="2b120bc7-6618-807e-b2d3-dcc0827d9953" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gap: current research on communication did not addressing cognition</li></ul><ul id="2b120bc7-6618-80d4-9a65-f3ffd84293ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Novelty: use hyper-scanning to examine difference between UWS patients vs. healthy people</li></ul><ul id="2b120bc7-6618-808e-820e-ed235000a0a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Result</li></ul><ul id="2b120bc7-6618-8072-ae90-f246c24973a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Significance of results</li></ul><p id="2b120bc7-6618-800c-892a-c5538b5ccab9" class="" dir="auto">
+</p><h1 id="2b120bc7-6618-8060-9ea5-ef877ead191f" class="" dir="auto">Introduction</h1><ul id="2b120bc7-6618-80c4-a334-d88ab3df8f6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UWS, a common form of the disorders of consciousness (DoC)<ul id="2b120bc7-6618-80fb-a4aa-e59012fe4d4e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">absence of awareness</li></ul><ul id="2b120bc7-6618-800c-8bed-fe734f6603fe" class="bulleted-list" dir="auto"><li style="list-style-type:circle">preserve hypothalamic &amp; brain-stem autonomic functions</li></ul></li></ul><ul id="2b120bc7-6618-807a-820e-e2b4ecdf9ee3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Present ways to diagnose UWS<ul id="2b120bc7-6618-80de-b388-fa58db0b0f45" class="bulleted-list" dir="auto"><li style="list-style-type:circle">minimally conscious state (MCS)</li></ul><ul id="2b120bc7-6618-8090-81e7-db2a8de59bcd" class="bulleted-list" dir="auto"><li style="list-style-type:circle">locked-in syndrome (LIS)</li></ul></li></ul><ul id="2b120bc7-6618-80bf-82d1-c4d76b5cb4bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Novelty<ul id="2b120bc7-6618-80c3-971f-cb79be630611" class="bulleted-list" dir="auto"><li style="list-style-type:circle">examine consciousness in UWS patients through the neural synchrony of story comprehension of either a story of self / others from a familial / stranger to a UWS / healthy listener.</li></ul><ul id="2b120bc7-6618-80fe-a865-db15bc51c459" class="bulleted-list" dir="auto"><li style="list-style-type:circle">4 hypotheses<ul id="2b120bc7-6618-80f5-937e-dc8600fede13" class="bulleted-list" dir="auto"><li style="list-style-type:square">Greater neural synchronization in healthy over UWS</li></ul><ul id="2b120bc7-6618-807e-9304-d976dbafef13" class="bulleted-list" dir="auto"><li style="list-style-type:square">Greater interbrain connectivity when listening to story of self over others (for healthy people) &amp; no much difference for UWS patients (due to reduced hierarchal comprehension)</li></ul><ul id="2b120bc7-6618-8045-b896-d79cf36ccbb8" class="bulleted-list" dir="auto"><li style="list-style-type:square">Greater connectivity between dyads of family members over strangers, for healthy people</li></ul><ul id="2b120bc7-6618-8046-9ac2-ceee34117cd3" class="bulleted-list" dir="auto"><li style="list-style-type:square">Decreased difference between dyads of family members over strangers, for UWS patients</li></ul></li></ul></li></ul><p id="2b120bc7-6618-8096-8631-de74ee27aefd" class="" dir="auto">
+</p><h1 id="2b120bc7-6618-8042-bffd-f13af1f01243" class="" dir="auto">Lit Review</h1><ul id="2b120bc7-6618-8041-a640-e59d1581580c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CRS-R has limitations in prognosis of DoC</li></ul><ul id="2b120bc7-6618-8082-906b-c246004fccb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cognition assessment using EEG, fMRI, fNIR</li></ul><ul id="2b120bc7-6618-8001-a696-edbb2d87afbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">EEG’s advantages<ul id="2b120bc7-6618-801e-9b14-cc45ff948458" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Easy to establish in clinic (compared to fMRI)</li></ul><ul id="2b120bc7-6618-80e1-9126-c6076ae7625e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">suited to functional sensory analyses requiring accurate timing of stimuli &amp; responses<ul id="2b120bc7-6618-80b2-9aa3-f6dfc82db27f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Semantic N400: shown to be effective in cognition assessment of sentence fragments in healthy &amp; UWS people</li></ul></li></ul></li></ul><ul id="2b120bc7-6618-800c-9413-daaef2318fa6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">language comprehension in UWS may extend beyond simple language mechanics<ul id="2b120bc7-6618-8066-b533-c55584b9c91f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">E.g. patients’ name spoken by familiar voice (SON-FV) → auditory cortex activation significantly correlates with recovery</li></ul></li></ul><ul id="2b120bc7-6618-80d2-a6c2-d4cbd09b95fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verbal communication hierarchies (results collected from EEG hyper-scanning)<ul id="2b120bc7-6618-8008-9ec5-e9ba3c6febf1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">interactive speech process</li></ul><ul id="2b120bc7-6618-8045-920d-c7b7676e8d88" class="bulleted-list" dir="auto"><li style="list-style-type:circle">mutual understanding</li></ul><ul id="2b120bc7-6618-80d9-8beb-fec4f93659f2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">relationship establishment &amp; maintenance</li></ul></li></ul><ul id="2b120bc7-6618-80c4-a0fb-c8d1fb09153e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Previous SON-FV studies done by fMRI<ul id="2b120bc7-6618-8044-99b0-e6170d4aee09" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Limitations<ul id="2b120bc7-6618-80cf-8399-cb2874db637d" class="bulleted-list" dir="auto"><li style="list-style-type:square">signal loss in cortices</li></ul><ul id="2b120bc7-6618-80fe-970a-e43145d529b1" class="bulleted-list" dir="auto"><li style="list-style-type:square">fMRI requires independent facility</li></ul><ul id="2b120bc7-6618-80d5-9967-cf24e8b276cf" class="bulleted-list" dir="auto"><li style="list-style-type:square">did not cover the effect of the relationship between speaker &amp; listener on the patient’s brain activities</li></ul></li></ul></li></ul><ul id="2b120bc7-6618-8015-998b-d88da5a1147b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">EEG hyper-scanning<ul id="2b120bc7-6618-80b0-bf21-f424b268ce7d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Current literature: focus on rhythm of speech → the third-level language comprehension in social context</li></ul><ul id="2b120bc7-6618-807d-a05c-ec7c9fb09c78" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Intensity of connectivity between listener &amp; speaker: indicator of the listener’s level of understanding in the hierarchy of verbal communication, indicating the listener’s cognitive state</li></ul></li></ul><ul id="2b120bc7-6618-8074-a951-ca7bf8b14f36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">This study<ul id="2b120bc7-6618-80ad-8645-ceb2494d25f5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Using functional connectivity in EEG hyperscanning</li></ul><ul id="2b120bc7-6618-80b3-a80b-cd19ecc96076" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Make the prognostic predictor of language comprehension</li></ul><ul id="2b120bc7-6618-80e9-8a65-d6fa53a8a155" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Evaluate the contextual comprehension in UWS patients<ul id="2b120bc7-6618-804f-93be-ef346d1c405c" class="bulleted-list" dir="auto"><li style="list-style-type:square">effect of social context (family member vs. stranger)</li></ul><ul id="2b120bc7-6618-805a-8783-e6700b331bcc" class="bulleted-list" dir="auto"><li style="list-style-type:square">effect of language context (self / nonself stories)</li></ul></li></ul></li></ul><p id="2b120bc7-6618-8082-afb5-c7c65e2d4e1a" class="" dir="auto"> </p><h1 id="2b120bc7-6618-80ed-8b51-e74166c9614d" class="" dir="auto">Methods &amp; materials</h1><ul id="2b120bc7-6618-8041-92dd-efedefb15f81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Participants<ul id="2b120bc7-6618-8064-9d5b-ee8abe2a42d6" class="bulleted-list" dir="auto"><li style="list-style-type:circle">10 speakers (family members of the patients)</li></ul><ul id="2b120bc7-6618-80ea-a2d9-ee00aab28480" class="bulleted-list" dir="auto"><li style="list-style-type:circle">3 UWS listeners</li></ul><ul id="2b120bc7-6618-80b1-846c-e0d3f163335d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">3 healthy listeners</li></ul><ul id="2b120bc7-6618-8031-a78b-c6614a8a86c9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Consent; ethical approval</li></ul></li></ul><ul id="2b120bc7-6618-8072-9006-f21061bc3f0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Experimental Paradigm &amp; Procedures (counter-balanced)<ul id="2b120bc7-6618-80ec-b195-c67ec654e2c1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Play recordings to the listener (single-blind experiment)<ul id="2b120bc7-6618-807a-84f4-e9b702e98026" class="bulleted-list" dir="auto"><li style="list-style-type:square">Listener: UWS / healthy</li></ul><ul id="2b120bc7-6618-8092-b0a9-fe295aa86e5c" class="bulleted-list" dir="auto"><li style="list-style-type:square">Speaker: familial / stranger</li></ul><ul id="2b120bc7-6618-8047-b9fa-f53048c4a833" class="bulleted-list" dir="auto"><li style="list-style-type:square">Story content: self / nonself</li></ul></li></ul><ul id="2b120bc7-6618-8015-9071-e48e845e1674" class="bulleted-list" dir="auto"><li style="list-style-type:circle">EEG activities recorded for speaker &amp; listener, with justification for the settings</li></ul></li></ul><ul id="2b120bc7-6618-8011-80ac-d68641e10891" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Experimental procedure &amp; story<ul id="2b120bc7-6618-8058-9bd8-c254f6f5f93e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">story layout</li></ul></li></ul><ul id="2b120bc7-6618-802c-90fe-d6168685e96b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">EEG data collection &amp; processing</li></ul><ul id="2b120bc7-6618-808f-8a44-f4ec8dd45884" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Connectivity analysis (cited)</li></ul><p id="2b120bc7-6618-80d5-ae82-e963f9617afa" class="" dir="auto">
+</p><h1 id="2b120bc7-6618-806b-949a-ecd0fca24d64" class="" dir="auto">Results</h1><ul id="2b120bc7-6618-80ce-a62f-ef09d7806fa5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">debiased weighted phase lag index (dwPLI): indicate functional connectivity</li></ul><ul id="2b120bc7-6618-803b-96d1-fcc674f05bd9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">1st hypothesis: Greater neural synchronization in healthy over UWS<ul id="2b120bc7-6618-8057-a5bf-ecf12bf5970b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Figure 3 (nonself story; UWS vs. healthy)</li></ul><ul id="2b120bc7-6618-8095-9176-ebf707224565" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Interpretation of signal intensity in figure caption, supporting the hypothesis</li></ul><ul id="2b120bc7-6618-80e1-b039-e1294c3f6eeb" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Text: <ul id="2b120bc7-6618-809e-a5b1-f560833915bb" class="bulleted-list" dir="auto"><li style="list-style-type:square">suggesting more significant neural coupling in healthy dyads</li></ul><ul id="2b120bc7-6618-80fa-ba04-dd23a4207b80" class="bulleted-list" dir="auto"><li style="list-style-type:square">suggesting successful auditory stimuli perception in UWS patient &amp; potential comprehension; but lower strength → simple understanding of the stories told<ul id="2b120bc7-6618-801d-bad9-f18e05b4a4c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Other evidence supporting the claim</li></ul></li></ul></li></ul></li></ul><ul id="2b120bc7-6618-80d1-afff-c3387f694626" class="bulleted-list" dir="auto"><li style="list-style-type:disc">2nd hypothesis: Greater interbrain connectivity when listening to story of self over others (for healthy people) &amp; no much difference for UWS patients (due to reduced hierarchal comprehension)<ul id="2b120bc7-6618-80fa-91e4-c1fddba825b4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Figure 4: self vs. nonself stories; (UWS+healthy &amp; familial+unfamilial speaker)<ul id="2b120bc7-6618-804b-aef0-ecca94ab814f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Interpretation of signal intensity in figure caption<ul id="2b520bc7-6618-80fd-af27-c5e60bd3047c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Great intrabrain connectivity for nonself stories in speaker</li></ul><ul id="2b520bc7-6618-8095-a655-c33926cd3daa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Great intrabrain connectivity for self story in listener</li></ul><ul id="2b520bc7-6618-80e4-8567-e08d7e359cb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Weaker interbrain connectivity</li></ul></li></ul></li></ul><ul id="2b520bc7-6618-80cb-9b44-e8aa5d2c9fc6" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Figure 5: self vs. nonself stories; UWS vs. healthy<ul id="2b520bc7-6618-80fd-a373-f38b26ff6f30" class="bulleted-list" dir="auto"><li style="list-style-type:square">Text: only slight differences in neural connectivity between self &amp; nonself stories, both in UWS &amp; healthy</li></ul><ul id="2b520bc7-6618-80c6-8a91-dddc6f217901" class="bulleted-list" dir="auto"><li style="list-style-type:square">Interpretation: the content &amp; context of the narrative has no impact on neural synchronization regardless of the cognition state in the listener.</li></ul></li></ul></li></ul><ul id="2b120bc7-6618-8043-8fcc-fbdda675cbd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">3rd hypothesis: Greater connectivity between dyads of family members over strangers, for healthy people<ul id="2b120bc7-6618-80e4-b2d3-d046fd483a7e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Figure 6: self vs. nonself stories; told by stranger vs. family member (UWS + healthy combined)<ul id="2b520bc7-6618-807b-b53b-e7013db869f1" class="bulleted-list" dir="auto"><li style="list-style-type:square">stronger intra- and interbrain connectivity when nonself story (over self) is read by family members.</li></ul></li></ul></li></ul><ul id="2b520bc7-6618-80e8-988f-fd10fbc4c6d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">To further examine the possibility of using the difference as a prognostic predictor<ul id="2b520bc7-6618-800c-8c06-c675bd100d7e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Figure 7: self story; told by stranger vs. family member; UWS vs. healthy</li></ul><ul id="2b520bc7-6618-8050-a71e-cf55b7b8748d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Figure 8: nonself story; told by stranger vs. family member; UWS vs. healthy<ul id="2b520bc7-6618-80b8-b6ee-e1818e1147da" class="bulleted-list" dir="auto"><li style="list-style-type:square">UWS: stronger interbrain connectivity in response to family members than stranger</li></ul><ul id="2b520bc7-6618-80ca-bb0d-ef3f2724972b" class="bulleted-list" dir="auto"><li style="list-style-type:square">healthy: stronger interbrain connectivity in response to stranger than family member</li></ul><ul id="2b520bc7-6618-8031-93bd-f97a875712f4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Family member: no difference between healthy &amp; UWS listeners</li></ul></li></ul></li></ul><p id="2b520bc7-6618-8032-888d-f004b012659d" class="" dir="auto">
+</p><h1 id="2b520bc7-6618-8078-8d57-f2d8d2c08511" class="" dir="auto">Discussions</h1><ul id="2b520bc7-6618-802a-a653-eefe234ec70f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Previous study: use interbrain synchrony to determine interactivity of participants in verbal communications; correlated to understanding of social context → valid tool in this study to support the hypotheses</li></ul><ul id="2b520bc7-6618-8092-8f6e-f9d3ee240627" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Potential prognostic indicator?<ul id="2b520bc7-6618-8019-badd-ed0d2b71aaf0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Further research on MCS &amp; LIS required → establish correlation between consciousness level &amp; ability to comprehend social role of the speaker</li></ul><ul id="2b520bc7-6618-8032-a717-c464d6032acb" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Further study to explore the role of intra- &amp; interbrain connectivity (suggested by previous literatures)</li></ul></li></ul><ul id="2b520bc7-6618-809a-a110-c2df56521e81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Possible reasons for the study results that are contrary to previous literatures<ul id="2b520bc7-6618-80b3-b3db-dd0e4c38f815" class="bulleted-list" dir="auto"><li style="list-style-type:circle">experiment paradigm without conversation</li></ul><ul id="2b520bc7-6618-8030-a154-eb1abef33c8a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">story content was difficult for listeners &amp; speakers to establish empathy with</li></ul><ul id="2b520bc7-6618-8077-aaa7-db434fc0c83c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Noise from clinical environment</li></ul></li></ul><ul id="2b520bc7-6618-8061-b496-ca86a698ae56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Suggested improvement<ul id="2b520bc7-6618-8075-b0b2-ec7fae6d8068" class="bulleted-list" dir="auto"><li style="list-style-type:circle">more biological markers of responses. e.g. heart rate synchronization</li></ul><ul id="2b520bc7-6618-80ee-82be-d37a7a4ac559" class="bulleted-list" dir="auto"><li style="list-style-type:circle">increased number of participants</li></ul></li></ul><ul id="2b520bc7-6618-80a2-8bbe-cae16aa3f10c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Conclusion</li></ul><p id="2b120bc7-6618-80b7-80b0-c34f6e1e0907" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

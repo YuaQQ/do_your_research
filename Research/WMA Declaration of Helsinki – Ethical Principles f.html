@@ -1,0 +1,864 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>WMA Declaration of Helsinki – Ethical Principles for Medical Research Involving Human Participants</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="25f20bc7-6618-80d0-b64d-c3fa76e2ca60" class="page sans"><header><h1 class="page-title" dir="auto">WMA Declaration of Helsinki – Ethical Principles for Medical Research Involving Human Participants</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="25f20bc7-6618-8024-932f-d0c0bcecf5fe" class="" dir="auto">
+</p><p id="25f20bc7-6618-80ff-94ac-d459d9419ad0" class="" dir="auto"><a href="https://www.wma.net/policies-post/wma-declaration-of-helsinki/">Source Page</a></p><p id="25f20bc7-6618-806a-9659-ee27ba64ff26" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-804c-b243-ebf9f888624f" class="" dir="auto"><strong>PREAMBLE</strong></h3><ol type="1" id="25f20bc7-6618-80bb-a855-e2cdbe4543d3" class="numbered-list" start="1" dir="auto"><li>The World Medical Association (WMA) has developed the Declaration of Helsinki as a statement of <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">ethical</mark> principles for <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">medical</mark> research involving human participants, including research using <span style="border-bottom:0.05em solid">identifiable human material or data</span>.</li></ol><p id="25f20bc7-6618-8088-8d9b-d1b96785e146" class="" dir="auto">
+</p><p id="25f20bc7-6618-8037-ac0d-d758770bf58a" class="" dir="auto">The Declaration is intended to be read as a whole, and each of its constituent paragraphs should be applied with consideration of all other relevant paragraphs.</p><p id="25f20bc7-6618-80fb-a58d-cddee5659fba" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-80eb-a000-efcb33d575bc" class="numbered-list" start="2" dir="auto"><li>While the Declaration is adopted by physicians, the WMA holds that these principles should be upheld by all individuals, teams, and organizations involved in medical research, as these principles are fundamental to respect for and protection of all research participants, including both patients and healthy volunteers.</li></ol><p id="25f20bc7-6618-8018-bca3-ea41d1ebecd3" class="" dir="auto">
+</p><p id="25f20bc7-6618-80d6-bab0-e65680d8264e" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-80d3-8fcf-dfcc599e3a59" class="" dir="auto"><strong>GENERAL PRINCIPLES</strong></h3><ol type="1" id="25f20bc7-6618-8091-89a5-f06638a9a522" class="numbered-list" start="3" dir="auto"><li>The WMA Declaration of Geneva binds the physician with the words, “The health and well-being of my patient will be my first consideration,” and the WMA International Code of Medical Ethics declares “The physician must commit to the primacy of patient health and well-being and must offer care in the patient’s best interest.”</li></ol><p id="25f20bc7-6618-80df-97d3-fa321cd2d19f" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-8010-b465-cc57b13ab357" class="numbered-list" start="4" dir="auto"><li>It is the duty of the physician to promote and safeguard the health, well-being and rights of patients, including those who are involved in medical research. The physician’s knowledge and conscience are dedicated to the fulfilment of this duty.</li></ol><p id="25f20bc7-6618-80be-b436-ff03bbef9552" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-808e-9878-e9baac6ba8fa" class="numbered-list" start="5" dir="auto"><li>Medical progress is based on research that ultimately must include participants.<p id="25f20bc7-6618-807d-b652-fc1b76a27191" class="" dir="auto">Even well-proven interventions should be evaluated continually through research for their safety, effectiveness, efficiency, accessibility, and quality.</p></li></ol><p id="25f20bc7-6618-8086-82ab-ec7c7be06152" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-807f-8229-fab2b74c15cb" class="numbered-list" start="6" dir="auto"><li>Medical research involving human participants is subject to <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">ethical standards</mark> that <span style="border-bottom:0.05em solid">promote and ensure respect for all participants and protect their health and rights</span>.<p id="25f20bc7-6618-8015-ac7e-cffe69d37b44" class="" dir="auto">Since medical research takes place in the context of various structural inequities, researchers should carefully consider how the <mark class="highlight-blue_background" data-notion-highlight="blue_background">benefits</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">risks</mark>, and <mark class="highlight-blue_background" data-notion-highlight="blue_background">burdens</mark> are distributed.</p><p id="25f20bc7-6618-8038-83a6-d44d8aced03f" class="" dir="auto">Meaningful engagement with potential and enrolled participants and their communities should occur before, during, and following medical research. Researchers should enable potential and enrolled participants and their communities to <span style="border-bottom:0.05em solid">share their priorities and values</span>; to <span style="border-bottom:0.05em solid">participate in research design</span>, implementation, and other relevant activities; and to engage in <span style="border-bottom:0.05em solid">understanding and disseminating results</span>.</p><p id="25f20bc7-6618-8009-8569-ef9c261f2651" class="" dir="auto">
+</p></li></ol><ol type="1" id="25f20bc7-6618-803f-a9a1-ee07cbddef3f" class="numbered-list" start="7" dir="auto"><li>The primary purpose of medical research involving human participants is to<span style="border-bottom:0.05em solid"> generate knowledge to understand the causes, development and effects of diseases</span>; improve <mark class="highlight-purple_background" data-notion-highlight="purple_background">preventive</mark>, <mark class="highlight-purple_background" data-notion-highlight="purple_background">diagnostic</mark> and <mark class="highlight-purple_background" data-notion-highlight="purple_background">therapeutic</mark> interventions; and ultimately to advance individual and public health.<p id="25f20bc7-6618-80c9-ad88-e5611ba52740" class="" dir="auto">These purposes can <span style="border-bottom:0.05em solid">never take precedence over the rights and interests</span> of individual research participants.</p><p id="25f20bc7-6618-8032-99ea-fa328eaaa51f" class="" dir="auto">
+</p></li></ol><ol type="1" id="25f20bc7-6618-80e5-931f-cca80e3f990c" class="numbered-list" start="8" dir="auto"><li>While new knowledge and interventions may be urgently needed during public health emergencies, it remains essential to uphold the ethical principles in this Declaration during such emergencies.</li></ol><p id="25f20bc7-6618-80d7-b1f4-c0f139f0f1ce" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-8075-95db-cbe825fe4ab7" class="numbered-list" start="9" dir="auto"><li>It is the duty of physicians who are involved in medical research to protect the <mark class="highlight-blue_background" data-notion-highlight="blue_background">life</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">health</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">dignity</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">integrity</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">autonomy</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">privacy</mark>, and <mark class="highlight-blue_background" data-notion-highlight="blue_background">confidentiality</mark> of personal information of research participants. The responsibility for the protection of research participants must always rest with physicians or other researchers and never with the research participants, even though they have given consent.</li></ol><p id="25f20bc7-6618-8041-be0f-c978473b4627" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-8060-8e97-e9657fc2e950" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>Physicians and other researchers must consider the ethical, legal and regulatory norms and standards for research involving human participants in the country or countries in which the research originated and where it is to be performed, as well as applicable international norms and standards. No national or international ethical, legal or regulatory requirement should reduce or eliminate any of the protections for research participants set forth in this Declaration.</li></ol><p id="25f20bc7-6618-8057-a860-cd1da619d8f0" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-80df-8e08-cb156b8c4069" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li>Medical research should be designed and conducted in a manner that <span style="border-bottom:0.05em solid">avoids or minimizes harm to the environment</span> and strives for environmental sustainability.</li></ol><p id="25f20bc7-6618-8046-80bb-df20e9ae2457" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-8069-859f-c04448cee03e" class="numbered-list numbered-list-digits-2" start="12" dir="auto"><li>Medical research involving human participants must be conducted only by individuals with the appropriate ethics and scientific education, training and qualifications. Such research requires the supervision of a competent and appropriately qualified physician or other researcher.<p id="25f20bc7-6618-808f-813f-e7826cc220ef" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">Scientific integrity</mark> is essential in the conduct of medical research involving human participants. Involved individuals, teams, and organizations must never engage in research misconduct.</p><p id="25f20bc7-6618-805d-b26e-f4cd9acc1d68" class="" dir="auto">
+</p></li></ol><ol type="1" id="25f20bc7-6618-8003-9f7c-dd06df7e7102" class="numbered-list numbered-list-digits-2" start="13" dir="auto"><li>Groups that are underrepresented in medical research should be provided appropriate access to participation in research.</li></ol><p id="25f20bc7-6618-808a-9d7a-e9441725b4ff" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-8024-89c5-fa92167ea8bf" class="numbered-list numbered-list-digits-2" start="14" dir="auto"><li>Physicians who combine medical research with medical care should involve their patients in research only to the extent that this is justified by its potential preventive, diagnostic or therapeutic value and if the physician has good reason to believe that participation in the research will not adversely affect the health of the patients who serve as research participants.</li></ol><p id="25f20bc7-6618-8018-8a76-c2c392d248f3" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-8026-9a78-da65a427c293" class="numbered-list numbered-list-digits-2" start="15" dir="auto"><li>Appropriate compensation and treatment for participants who are harmed as a result of participating in research must be ensured.</li></ol><p id="25f20bc7-6618-805d-ae04-eb11978abc71" class="" dir="auto">
+</p><p id="25f20bc7-6618-8076-914d-c01a5136a3ef" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-80d4-a996-f1f97491e358" class="" dir="auto"><strong>Risks, Burdens, and Benefits</strong></h3><ol type="1" id="25f20bc7-6618-8077-8d65-e0af5291e263" class="numbered-list numbered-list-digits-2" start="16" dir="auto"><li>In medical practice and in medical research, most interventions involve risks and burdens.<p id="25f20bc7-6618-8056-98b5-d69154723a1d" class="" dir="auto">Medical research involving human participants may only be conducted if <span style="border-bottom:0.05em solid">the importance of the objective outweighs the risks and burdens</span> to the research participants.</p><p id="25f20bc7-6618-8074-a61e-c8fc7b8868c8" class="" dir="auto">
+</p></li></ol><ol type="1" id="25f20bc7-6618-8014-ad77-cf5cb977e946" class="numbered-list numbered-list-digits-2" start="17" dir="auto"><li>All medical research involving human participants must be preceded by careful assessment of predictable risks and burdens to the individuals and groups involved in the research in comparison with foreseeable benefits to them and to other individuals or groups affected by the condition under investigation.<p id="25f20bc7-6618-8072-a2a3-cdedd636f0e7" class="" dir="auto"><span style="border-bottom:0.05em solid">Measures to minimize the risks and burdens</span> must be implemented. The risks and burdens must be continuously monitored, assessed, and documented by the researcher.</p><p id="25f20bc7-6618-8038-bf07-e4bce7867e9a" class="" dir="auto">
+</p></li></ol><ol type="1" id="25f20bc7-6618-80dd-a5b8-ff204505ae69" class="numbered-list numbered-list-digits-2" start="18" dir="auto"><li>Physicians and other researchers may not engage in research involving human participants unless they are confident that the risks and burdens have been adequately assessed and can be satisfactorily managed.<p id="25f20bc7-6618-8051-b2cc-d9c460f44b2c" class="" dir="auto">When the risks and burdens are found to outweigh the potential benefits or when there is conclusive proof of definitive outcomes, physicians and other researchers must assess whether to continue, modify or immediately stop the research.</p><p id="25f20bc7-6618-801c-979e-c9382d90e80f" class="" dir="auto">
+</p><p id="25f20bc7-6618-80cc-bab0-e094b975eb25" class="" dir="auto">
+</p></li></ol><h3 id="25f20bc7-6618-808c-b7a2-ea430fcff030" class="" dir="auto"><strong>Individual, Group, and Community Vulnerability</strong></h3><ol type="1" id="25f20bc7-6618-802a-a582-f68664a74901" class="numbered-list numbered-list-digits-2" start="19" dir="auto"><li>Some individuals, groups, and communities are<span style="border-bottom:0.05em solid"> in a situation of more vulnerability as research participants</span> due to factors that may be fixed or contextual and dynamic, and thus are at greater risk of being wronged or incurring harm. When such individuals, groups, and communities have distinctive health needs, their exclusion from medical research can potentially perpetuate or exacerbate their disparities. Therefore,<span style="border-bottom:0.05em solid"> the harms of exclusion must be considered and weighed against the harms of inclusion</span>. In order to be fairly and responsibly included in research, they should receive specifically considered support and protections.</li></ol><p id="25f20bc7-6618-8000-a2e8-e4728c9407af" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-8099-93f5-ce2079cebf98" class="numbered-list numbered-list-digits-2" start="20" dir="auto"><li>Medical research with individuals, groups, or communities in situations of particular vulnerability is only justified if it is responsive to their health needs and priorities and the individual, group, or community stands to benefit from the resulting knowledge, practices, or interventions. Researchers should <span style="border-bottom:0.05em solid">only include those in situations of particular vulnerability when the research cannot be carried out in a less vulnerable group or community</span>, or when excluding them would perpetuate or exacerbate their disparities.</li></ol><p id="25f20bc7-6618-8050-be56-fb574349ceb8" class="" dir="auto">
+</p><p id="25f20bc7-6618-8048-80e1-ed92ed95f7c4" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-806e-a721-dfaeaad69f62" class="" dir="auto"><strong>Scientific Requirements and Research Protocols</strong></h3><ol type="1" id="25f20bc7-6618-80b0-84bc-cff89f26f962" class="numbered-list numbered-list-digits-2" start="21" dir="auto"><li>Medical research involving human participants must have a scientifically sound and rigorous design and execution that are likely to produce <mark class="highlight-blue_background" data-notion-highlight="blue_background">reliable</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">valid</mark>, and <mark class="highlight-blue_background" data-notion-highlight="blue_background">valuable</mark> knowledge and <span style="border-bottom:0.05em solid">avoid research waste</span>. The research must conform to generally accepted scientific principles, be <span style="border-bottom:0.05em solid">based on a thorough knowledge of the scientific literature</span>, other relevant sources of information, and adequate laboratory and, as appropriate, animal experimentation.<p id="25f20bc7-6618-801f-865a-dfd8794e1115" class="" dir="auto">The welfare of animals used for research must be respected.</p><p id="25f20bc7-6618-80e3-a23b-ed6c886af580" class="" dir="auto">
+</p></li></ol><ol type="1" id="25f20bc7-6618-8001-a5e7-d199260dcdd4" class="numbered-list numbered-list-digits-2" start="22" dir="auto"><li>The design and performance of all <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">medical</mark> research involving human participants must be clearly <mark class="highlight-brown_background" data-notion-highlight="brown_background">described</mark> and <mark class="highlight-brown_background" data-notion-highlight="brown_background">justified</mark> in a research protocol.<p id="25f20bc7-6618-8070-9c94-d56bdbb88e5e" class="" dir="auto">The protocol should contain a statement of the ethical considerations involved and should indicate <span style="border-bottom:0.05em solid">how the principles in this Declaration have been addressed</span>. The protocol should include information regarding <mark class="highlight-blue_background" data-notion-highlight="blue_background">aims</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">methods</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">anticipated benefits</mark> and <mark class="highlight-blue_background" data-notion-highlight="blue_background">potential risks</mark> and <mark class="highlight-blue_background" data-notion-highlight="blue_background">burdens</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">qualifications of the researcher,</mark> sources of funding, any potential <mark class="highlight-blue_background" data-notion-highlight="blue_background">conflicts of interest</mark>, provisions to <mark class="highlight-blue_background" data-notion-highlight="blue_background">protect privacy and confidentiality</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">incentives</mark> for participants, provisions for treating and/or compensating participants who are harmed as a consequence of participation, and any other relevant aspects of the research.</p><p id="25f20bc7-6618-803e-975f-de31ae4eba90" class="" dir="auto">In clinical trials, the protocol must also describe any post-trial provisions.</p></li></ol><p id="25f20bc7-6618-804b-ac71-cc051ee4833e" class="" dir="auto">
+</p><p id="25f20bc7-6618-8054-bb72-d9a9b10c7f6f" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-8020-b6c9-d4817e4e68f7" class="" dir="auto"><strong>Research Ethics Committees</strong></h3><ol type="1" id="25f20bc7-6618-803c-971f-df625f8f1a2d" class="numbered-list numbered-list-digits-2" start="23" dir="auto"><li>The protocol must be submitted for consideration, comment, guidance, and approval to the concerned <span style="border-bottom:0.05em solid">research ethics committee</span> before the research begins. This committee must be transparent in its functioning and must have the independence and authority to resist undue influence from the researcher, the sponsor, or others. The committee must have sufficient resources to fulfill its duties, and its members and staff must collectively have adequate education, training, qualifications, and diversity to effectively evaluate each type of research it reviews.<p id="25f20bc7-6618-804c-96e2-f613c1d92663" class="" dir="auto">The committee must have sufficient familiarity with local circumstances and context, and include at least one member of the general public.  It must take into consideration the ethical, legal, and regulatory norms and standards of the country or countries in which the research is to be performed as well as applicable international norms and standards, but these must not be allowed to reduce or eliminate any of the protections for research participants set forth in this Declaration.</p><p id="25f20bc7-6618-8035-b1cf-fc61e6c85736" class="" dir="auto">When collaborative research is performed internationally, the research protocol must be approved by research ethics committees in both the sponsoring and host countries.</p><p id="25f20bc7-6618-8031-979c-c7bfca02e261" class="" dir="auto">The committee must have the right to monitor, recommend changes to, withdraw approval for, and suspend ongoing research.  Where monitoring is required, the researcher must provide information to the committee and/or competent data and safety monitoring entity, especially about any serious adverse events. No amendment to the protocol may be made without consideration and approval by the committee. After the end of the research, the researchers must submit a final report to the committee containing a summary of the findings and conclusions.</p></li></ol><p id="25f20bc7-6618-80e5-9920-e19c2605f757" class="" dir="auto">
+</p><p id="25f20bc7-6618-80a6-ba75-c867640aa73a" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-80b5-bb3b-cb22d6cb643c" class="" dir="auto"><strong>Privacy and Confidentiality</strong></h3><ol type="1" id="25f20bc7-6618-800c-b29f-fddeee86bd9d" class="numbered-list numbered-list-digits-2" start="24" dir="auto"><li>Every precaution must be taken to protect the <mark class="highlight-blue_background" data-notion-highlight="blue_background">privacy</mark> of research participants and the <mark class="highlight-blue_background" data-notion-highlight="blue_background">confidentiality</mark> of their personal information.</li></ol><p id="25f20bc7-6618-802b-adcf-f84c2df19d9a" class="" dir="auto">
+</p><p id="25f20bc7-6618-80df-9b9e-eef19cae182a" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-8025-8578-fe556518ca2c" class="" dir="auto"><strong>Free and Informed Consent</strong></h3><ol type="1" id="25f20bc7-6618-803f-9f01-f4053fe3cd7b" class="numbered-list numbered-list-digits-2" start="25" dir="auto"><li><span style="border-bottom:0.05em solid">Free and informed consent</span> is an essential component of respect for individual autonomy. Participation by individuals capable of giving informed consent in medical research must be voluntary. Although it may be appropriate to consult family members or community representatives, individuals capable of giving informed consent may not be enrolled in research unless they freely agree.</li></ol><p id="26020bc7-6618-8093-bf75-f6d5b2c31701" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-8061-8be4-ef0fdb4ac21c" class="numbered-list numbered-list-digits-2" start="26" dir="auto"><li>In medical research involving human participants capable of giving informed consent, each potential participant must be adequately informed in plain language of the <mark class="highlight-blue_background" data-notion-highlight="blue_background">aims</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">methods</mark>, anticipated <mark class="highlight-blue_background" data-notion-highlight="blue_background">benefits</mark> and potential <mark class="highlight-blue_background" data-notion-highlight="blue_background">risks</mark> and <mark class="highlight-blue_background" data-notion-highlight="blue_background">burdens</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">qualifications</mark> of the researcher, sources of <mark class="highlight-blue_background" data-notion-highlight="blue_background">funding</mark>, any potential <mark class="highlight-blue_background" data-notion-highlight="blue_background">conflicts of interest</mark>, provisions to protect <mark class="highlight-blue_background" data-notion-highlight="blue_background">privacy</mark> and <mark class="highlight-blue_background" data-notion-highlight="blue_background">confidentiality</mark>, <mark class="highlight-blue_background" data-notion-highlight="blue_background">incentives</mark> for participants, provisions for treating and/or compensating participants who are harmed as a consequence of participation, and any other relevant aspects of the research.<p id="25f20bc7-6618-804d-bc6b-f18d3d6906fd" class="" dir="auto">The potential participant must be informed of the<span style="border-bottom:0.05em solid"> right to refuse to participate in the research or to withdraw consent to participate at any time without reprisal</span>. Special attention should be given to the specific information and communication needs of individual potential participants as well as to the methods used to deliver the information.</p><p id="25f20bc7-6618-800c-9835-d9d60d663d79" class="" dir="auto">After ensuring that the potential participant has understood the information, the physician or another qualified individual must then seek the potential participant’s freely given informed consent,<span style="border-bottom:0.05em solid"> formally documented on paper or electronically</span>.  If the consent cannot be expressed on paper or electronically, the<span style="border-bottom:0.05em solid"> non-written consent must be formally witnessed and documented</span>.</p><p id="25f20bc7-6618-80b0-9782-e04fe327f577" class="" dir="auto">All medical research participants should be given the option of being <span style="border-bottom:0.05em solid">informed about the general outcome and results</span> of the research.</p><p id="26020bc7-6618-8096-9740-c1b391516ddd" class="" dir="auto">
+</p></li></ol><ol type="1" id="25f20bc7-6618-80ae-8731-e69782d020b3" class="numbered-list numbered-list-digits-2" start="27" dir="auto"><li>When seeking informed consent for participation in research the physician or other researcher must be particularly cautious if the potential participant is in a dependent relationship with them or may consent under duress. In such situations, the informed consent must be sought by an appropriately qualified individual who is independent of this relationship.</li></ol><p id="26020bc7-6618-80b0-859d-c6167d3fc0a4" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-809d-8e73-ef59da1a7d87" class="numbered-list numbered-list-digits-2" start="28" dir="auto"><li>In medical research involving human participants incapable of giving free and informed consent, the physician or other qualified individual must seek informed consent from the legally authorized representative, considering preferences and values expressed by the potential participant.<p id="26020bc7-6618-80af-94d7-f0d3eb26938f" class="" dir="auto">Those persons incapable of giving free and informed consent are in situations of particular vulnerability and are entitled to the corresponding safeguards. In addition to receiving the protections for the particularly vulnerable, those incapable of giving consent must only be included if the research is likely to either personally benefit them or if it entails only minimal risk and minimal burden.</p><p id="26020bc7-6618-80c4-8c39-de36e1e743b7" class="" dir="auto">
+</p></li></ol><ol type="1" id="25f20bc7-6618-8055-8c06-fd9f6d39b539" class="numbered-list numbered-list-digits-2" start="29" dir="auto"><li>When a potential research participant who is incapable of giving free and informed consent is able to give assent to decisions about participation in research, the physician or other qualified individual must seek that assent in addition to the consent of the legally authorized representative, considering any preferences and values expressed by the potential participant. The potential participant’s dissent should be respected.</li></ol><p id="26020bc7-6618-80b6-8496-d2824ce60510" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-805c-86d9-f71214e70c0a" class="numbered-list numbered-list-digits-2" start="30" dir="auto"><li>Research involving participants who are physically or mentally incapable of giving consent (for example, unconscious patients) may be done only if the physical or mental condition that prevents giving informed consent is a necessary characteristic of the research group. In such circumstances the physician or other qualified individual must seek informed consent from the legally authorized representative. If no such representative is available and if the research cannot be delayed, the research may proceed without informed consent provided that the specific reasons for involving participants with a condition that renders them unable to give informed consent have been stated in the research protocol and the research has been approved by a research ethics committee.<p id="25f20bc7-6618-8030-b675-c638ac8671c6" class="" dir="auto">Free and informed consent to remain in the research must be obtained as soon as possible from a legally authorized representative or, if they regain capacity to give consent, from the participant.</p><p id="26020bc7-6618-80d2-8700-dea9cce0a4a8" class="" dir="auto">
+</p></li></ol><ol type="1" id="25f20bc7-6618-80cf-8aee-cb7f5fa3ecc7" class="numbered-list numbered-list-digits-2" start="31" dir="auto"><li>The physician or other researcher must fully inform potential participants which aspects of their care are related to the research. The refusal of a patient to participate in research or the patient’s decision to withdraw from research must never adversely affect the patient-physician relationship or provision of the standard of care.</li></ol><p id="26020bc7-6618-8030-acc7-f9137aabc05f" class="" dir="auto">
+</p><ol type="1" id="25f20bc7-6618-8020-8c6d-f157d0909f80" class="numbered-list numbered-list-digits-2" start="32" dir="auto"><li>Physicians or other qualified individuals must obtain free and informed consent from research participants for the collection, processing, storage, and foreseeable secondary use of biological material and identifiable or re-identifiable data. Any collection and storage of data or biological material from research participants for multiple and indefinite uses should be consistent with requirements set forth in the WMA Declaration of Taipei, including the rights of individuals and the principles of governance. A research ethics committee must approve the establishment and monitor ongoing use of such databases and biobanks.<p id="25f20bc7-6618-803c-913e-f76bcd4739c8" class="" dir="auto">Where consent is impossible or impracticable to obtain, secondary research on stored data or biological material may be done only after consideration and approval of a research ethics committee.</p></li></ol><p id="25f20bc7-6618-8013-ade0-d0f134d2e81d" class="" dir="auto">
+</p><p id="25f20bc7-6618-80c0-bbc6-d1c08d5d1788" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-8018-a8b7-dcf785eebccc" class="" dir="auto"><strong>Use of Placebo</strong></h3><ol type="1" id="25f20bc7-6618-804c-bf88-c7fa8a86f721" class="numbered-list numbered-list-digits-2" start="33" dir="auto"><li>The benefits, risks, burdens, and effectiveness of a <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">new intervention</mark> must be tested against those of the <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">best proven intervention(s)</mark>, except in the following circumstances:</li></ol><ul id="25f20bc7-6618-805a-83dc-fc90288a5650" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><span style="border-bottom:0.05em solid">If no proven intervention exists</span>, the use of <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">placebo</mark>, or no intervention, is acceptable; or</li></ul><ul id="25f20bc7-6618-8018-be5f-c193eed609c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">If for compelling and scientifically sound methodological reasons the use of any intervention other than the best proven one(s), the use of placebo, or no intervention is necessary to determine the <mark class="highlight-blue_background" data-notion-highlight="blue_background">efficacy</mark> or <mark class="highlight-blue_background" data-notion-highlight="blue_background">safety</mark> of an intervention; and the participants who receive any intervention other than the best proven one(s), placebo, or no intervention <span style="border-bottom:0.05em solid">will not be subject to additional risks of serious or irreversible harm</span> as a result of not receiving the best proven intervention.<p id="25f20bc7-6618-801a-9820-f7d1000fd325" class="" dir="auto">Extreme care must be taken to avoid abuse of this option.</p></li></ul><p id="25f20bc7-6618-808d-8805-e6fd82b323c4" class="" dir="auto">
+</p><p id="25f20bc7-6618-8009-8361-dc3ce10b61a3" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-80a3-8b9d-c9d6c3ce8b08" class="" dir="auto"><strong>Post-Trial Provisions</strong></h3><ol type="1" id="25f20bc7-6618-80a0-8580-f3f57378bcab" class="numbered-list numbered-list-digits-2" start="34" dir="auto"><li>In advance of a clinical trial, post-trial provisions must be arranged by sponsors and researchers to be provided by themselves, healthcare systems, or governments for all participants who still need an intervention identified as beneficial and reasonably safe in the trial. Exceptions to this requirement must be approved by a research ethics committee. Specific information about post-trial provisions must be disclosed to participants as part of informed consent.</li></ol><p id="25f20bc7-6618-80de-9f89-d73136d0f75e" class="" dir="auto">
+</p><p id="25f20bc7-6618-8028-8978-cc0fc6f37167" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-806e-af72-c189e24c7025" class="" dir="auto"><strong>Research Registration, Publication, and Dissemination of Results</strong></h3><ol type="1" id="25f20bc7-6618-804a-b2c9-c45c8fe4164b" class="numbered-list numbered-list-digits-2" start="35" dir="auto"><li>Medical research involving human participants must be registered in a publicly accessible database before recruitment of the first participant.</li></ol><ol type="1" id="25f20bc7-6618-80ca-a2ad-e9ae29056a82" class="numbered-list numbered-list-digits-2" start="36" dir="auto"><li>Researchers, authors, sponsors, editors, and publishers all have ethical obligations with regard to the publication and dissemination of the results of research. Researchers have a duty to <span style="border-bottom:0.05em solid">make publicly available the results of their research on human participants</span> and are <span style="border-bottom:0.05em solid">accountable for the timeliness, completeness, and accuracy of their reports</span>. All parties should adhere to accepted guidelines for ethical reporting. Negative and inconclusive as well as positive results must be published or otherwise made publicly available. Sources of funding, institutional affiliations, and conflicts of interest must be declared in the publication. Reports of research not in accordance with the principles of this Declaration should not be accepted for publication.</li></ol><p id="25f20bc7-6618-80cb-8d07-dffce3df5cfe" class="" dir="auto">
+</p><p id="25f20bc7-6618-80fa-aa9d-c439f693a827" class="" dir="auto">
+</p><h3 id="25f20bc7-6618-8006-8e1c-ce3317bef6bd" class="" dir="auto"><strong>Unproven Interventions in Clinical Practice</strong></h3><ol type="1" id="25f20bc7-6618-8072-b786-ff5a1444f1ac" class="numbered-list numbered-list-digits-2" start="37" dir="auto"><li>When an unproven intervention is utilized in an attempt to restore health or alleviate suffering for an individual patient because approved options are inadequate or ineffective and enrollment in a clinical trial is not possible, it should subsequently be made the object of research designed to evaluate <mark class="highlight-blue_background" data-notion-highlight="blue_background">safety</mark> and <mark class="highlight-blue_background" data-notion-highlight="blue_background">efficacy</mark>. Physicians participating in such interventions must <span style="border-bottom:0.05em solid">first seek expert advice, weigh possible risks, burdens, and benefits, and obtain informed consent</span>. They must also record and share data when appropriate and avoid compromising clinical trials. These interventions must never be undertaken to circumvent the protections for research participants set forth in this Declaration.</li></ol><p id="26020bc7-6618-80bc-abdd-e72d39c955ae" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

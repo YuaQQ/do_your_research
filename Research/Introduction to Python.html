@@ -1,0 +1,840 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Introduction to Python</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="2bf20bc7-6618-8044-b127-dc31300b2e74" class="page sans"><header><h1 class="page-title" dir="auto">Introduction to Python</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2c420bc7-6618-8071-98a0-e8266875ff98" style="display:inline-block">What is Python?</h1></summary><div class="indented"><hr id="2c420bc7-6618-80d3-ad3c-e7323aa23f15" dir="auto"/><ul id="2c420bc7-6618-809f-bbf5-e4c5664d78d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A general-purpose<strong> </strong><span style="border-bottom:0.05em solid">programming language</span> like JavaScript, C++, etc.</li></ul><ul id="2c420bc7-6618-80bd-a771-dc257b7f79c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">An <strong>interpreted language</strong>.</li></ul><ul id="2c420bc7-6618-8004-86c8-e06d36559d61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Typically used for <strong>web development</strong>, <strong>automation/scripting</strong>, and <strong>data science</strong>, making it exceptionally versatile for a wide range of fields.<ul id="2c420bc7-6618-80a1-aa79-c0546a1a257b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">E.g.<ul id="2c420bc7-6618-80b6-9310-c33dfe8b66e2" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Backend Web Development</strong> (using frameworks like <span style="border-bottom:0.05em solid">Django</span> and <span style="border-bottom:0.05em solid">Flask</span>)</li></ul><ul id="2c420bc7-6618-809f-8002-f522a1a427d5" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Machine Learning/AI</strong> (using libraries like <span style="border-bottom:0.05em solid">TensorFlow</span> and <span style="border-bottom:0.05em solid">PyTorch</span>)</li></ul><ul id="2c420bc7-6618-80ed-9244-d712b27124e2" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Data Analysis &amp; Visualization</strong> (using libraries like Pandas and <span style="border-bottom:0.05em solid">Matplotlib</span>)</li></ul><ul id="2c420bc7-6618-80c2-b377-c3239e24cbe1" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Automation/Scripting</strong> (creating simple programs to manage files or perform repetitive tasks)</li></ul><ul id="2c420bc7-6618-80c5-97a4-d4624305ae61" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Scientific Computing</strong> (using <span style="border-bottom:0.05em solid">NumPy</span> for complex mathematical operations)</li></ul></li></ul></li></ul><ul id="2c420bc7-6618-80ab-9c0f-d05feb3601fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Also applicable for game development, desktop applications, embedded systems, and anything requiring a clear, readable, and adaptable language.</li></ul></div></details><p id="2c420bc7-6618-800e-b60e-f9de2cf49ff7" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2c420bc7-6618-80e1-b345-c5bb9ffaff12" style="display:inline-block">When do we choose Python?</h1></summary><div class="indented"><hr id="2c420bc7-6618-80c0-ad5b-ec667883b1f5" dir="auto"/><ul id="2c420bc7-6618-8060-ad6d-de18b2218ab0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Choose <strong>Python</strong> for modelling and more complex and creative algorithms (general-purpose language)</li></ul><ul id="2c420bc7-6618-80fe-8eb4-f2301d253e50" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Choose <strong>R</strong> when there is large amount of statistical analysis and data visualization (faster)</li></ul></div></details><p id="2c420bc7-6618-80e8-a90f-e68ee4c1fff9" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2c420bc7-6618-8001-a450-d7a87ff79c0b" style="display:inline-block">How to install <a href="https://www.python.org/">Python</a> on your device?</h1></summary><div class="indented"><hr id="2c420bc7-6618-80fb-b32d-f0354a0477ed" dir="auto"/><h2 id="2c420bc7-6618-8029-85ee-e487a7be852b" class="" dir="auto">Software Download</h2><ol type="1" id="2c420bc7-6618-80d3-8925-e13a839e3b26" class="numbered-list" start="1" dir="auto"><li><a href="https://www.python.org/downloads/">Download </a><strong><a href="https://www.python.org/downloads/">Python</a></strong><strong> </strong>(the language). </li></ol><figure id="2c420bc7-6618-8015-8c7c-c84ebad8dbc9" class="image" data-notion-image="Introduction%20to%20Python/1765244756514.png" dir="ltr"><a href="Introduction%20to%20Python/1765244756514.png"><img style="width:120px" src="Introduction%20to%20Python/1765244756514.png"/></a></figure><figure id="2c420bc7-6618-8048-8953-fb911c070f62" class="image" data-notion-image="Introduction%20to%20Python/1765244791455.png" dir="ltr"><a href="Introduction%20to%20Python/1765244791455.png"><img style="width:720px" src="Introduction%20to%20Python/1765244791455.png"/></a></figure><ol type="1" id="2c420bc7-6618-8009-ac78-c36d37202e88" class="numbered-list" start="2" dir="auto"><li><a href="https://code.visualstudio.com/">Download Visual Studio Code</a> (one of the integrated development environments for computation. You may also choose <a href="https://www.jetbrains.com/pycharm/">Pycharm</a>). This is the software to be run each time you type python commands.<figure id="2c420bc7-6618-8082-a025-f45a754f0d5f" class="image" data-notion-image="Introduction%20to%20Python/1765244988290.png" dir="ltr"><a href="Introduction%20to%20Python/1765244988290.png"><img style="width:16px" src="Introduction%20to%20Python/1765244988290.png"/></a></figure><figure id="2c420bc7-6618-8087-a2a3-e704f3d601a6" class="image" data-notion-image="Introduction%20to%20Python/1765245044645.png" dir="ltr"><a href="Introduction%20to%20Python/1765245044645.png"><img style="width:653.984375px" src="Introduction%20to%20Python/1765245044645.png"/></a></figure></li></ol><p id="2c420bc7-6618-80ab-bd42-e435bc8c6630" class="" dir="auto">
+</p><ol type="1" id="2c420bc7-6618-805a-9864-ff78bc3831ba" class="numbered-list" start="3" dir="auto"><li>Installing the Extensions in VS Code.<ul id="2c420bc7-6618-80a5-84ad-f2ccf74123ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open VS Code.Click the <strong>Extensions</strong> icon (the four squares on the sidebar, or press <code>Ctrl + Shift + X</code> / <code>Cmd + Shift + X</code>). </li></ul><ul id="2c420bc7-6618-80fd-8cbb-c81c806bbaca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Search for <strong>&quot;Python&quot;</strong> (published by Microsoft) and click <strong>Install</strong>. <ul id="2c420bc7-6618-80df-a6e9-c5e60dadee3f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">This extension provides IntelliSense, debugging, and environment management.</li></ul></li></ul><ul id="2c420bc7-6618-808d-b729-cf864638bc63" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Search for “<strong>Jupyter</strong>” and click Install.<ul id="2c420bc7-6618-80ed-bd3a-e78934be92c6" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Install this one if you plan to use data science tools or interactive notebooks</li></ul><ul id="2c420bc7-6618-805d-877b-e9323ccee734" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Be sure that your device is equipped with <code>ipykernel</code> (the kernel for Jupyter) (<a href="https://ipython.readthedocs.io/en/stable/install/kernel_install.html">Source Page</a>).<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="2c420bc7-6618-8090-8d7f-c8703680446e" class="code code-wrap" data-notion-code-syntax="python"><code class="language-python" style="white-space:pre-wrap;word-break:break-all"># 在cmd或terminal中输入以下命令来查看已安装的package列表
+pip list
+
+# 若尚未安装ipykernel，输入以下命令安装
+pip install ipykernel
+ipykernel install --user
+
+# 更新ipykernel version
+pip install --upgrade ipykernel</code></pre></li></ul></li></ul></li></ol></div></details><p id="2c420bc7-6618-809e-b85c-e2952852556e" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2c420bc7-6618-8054-84f9-d22e5e6bf2e1" style="display:inline-block">Configuration of the Python Environment in <a href="https://code.visualstudio.com/">VSCode</a></h1></summary><div class="indented"><hr id="2c420bc7-6618-8004-a691-efc23c60c99d" dir="auto"/><ul id="2c420bc7-6618-807a-8101-d92d8cda95f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Use a Virtual Environment (<code>venv</code>) for every project. A <code>venv</code> isolates your project&#x27;s dependencies (packages) from other projects and your main system Python installation, preventing conflicts.<table id="2c420bc7-6618-80a8-be4a-cae31e8a34d8" class="simple-table" dir="ltr"><tbody><tr id="2c420bc7-6618-801e-9c92-d39852f69abb" dir="ltr"><td id="[LMY" class=""><strong>Step</strong></td><td id="OQ;_" class=""><strong>Windows (Command Prompt/PowerShell)</strong></td><td id="{ENR" class=""><strong>macOS/Linux (Terminal)</strong></td></tr><tr id="2c420bc7-6618-8061-9ff5-e89f40be861d" dir="ltr"><td id="[LMY" class=""><strong>1. Create Project Folder</strong></td><td id="OQ;_" class=""><code>mkdir my_python_project</code></td><td id="{ENR" class=""><code>mkdir my_python_project</code></td></tr><tr id="2c420bc7-6618-80c9-badf-d16a6e66c921" dir="ltr"><td id="[LMY" class=""></td><td id="OQ;_" class=""><code>cd my_python_project</code></td><td id="{ENR" class=""><code>cd my_python_project</code></td></tr><tr id="2c420bc7-6618-80e8-b8e0-f61b3e23ec27" dir="ltr"><td id="[LMY" class=""><strong>2. Create Virtual Env</strong></td><td id="OQ;_" class=""><code>python -m venv .venv</code></td><td id="{ENR" class=""><code>python3 -m venv .venv</code></td></tr><tr id="2c420bc7-6618-809c-9def-c0afe89324ad" dir="ltr"><td id="[LMY" class=""><strong>3. Activate Virtual Env</strong></td><td id="OQ;_" class=""><code><strong>.\.venv\Scripts\activate</strong></code></td><td id="{ENR" class=""><code><strong>source .venv/bin/activate</strong></code></td></tr><tr id="2c420bc7-6618-80a0-b8af-e336eab6b0f9" dir="ltr"><td id="[LMY" class=""><strong>4. Install Packages</strong></td><td id="OQ;_" class=""><code>pip install requests pandas</code></td><td id="{ENR" class=""><code>pip install requests pandas</code></td></tr></tbody></table></li></ul><ul id="2c420bc7-6618-805a-ac0f-ccbf25e0835f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Connecting your VSCode to the Environment.<ul id="2c420bc7-6618-80c5-981f-de9bb838de00" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Open your project folder in VS Code (<strong>File &gt; Open Folder...</strong>).</li></ul><ul id="2c420bc7-6618-80c4-896e-fd60cb137440" class="bulleted-list" dir="auto"><li style="list-style-type:circle">In the bottom-right corner of the VS Code window, you&#x27;ll see the currently selected Python interpreter (it might say &quot;No Interpreter&quot;). <strong>Click this text.</strong></li></ul><ul id="2c420bc7-6618-802c-b623-c3e2882ff5a4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A list of interpreters will appear at the top. Select the one that includes the path to your newly created virtual environment (it will usually be labeled <code><strong>.venv</strong></code> or something similar to <code>.\.venv\Scripts\python.exe</code>).</li></ul><ul id="2c420bc7-6618-8007-b846-c7b48b991cde" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Once selected, the bottom-right corner will update to show the active virtual environment.</li></ul></li></ul></div></details><p id="31220bc7-6618-80bc-800e-ff7ab19aa6d1" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="31220bc7-6618-8090-aed4-fadd19519ff9" style="display:inline-block">Create a virtual environment for coding</h1></summary><div class="indented"><h2 id="31220bc7-6618-8048-a3be-e3db9dbf7ddc" class="" dir="auto">In Windows</h2><ul id="31220bc7-6618-8090-9249-cd2adc0a9637" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open <code>cmd</code></li></ul><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="31220bc7-6618-80b0-b2c1-f181403c6d2a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">python -m venv C:\my-envs\project-env   # 使用绝对路径
+C:\my-envs\project-env\Scripts\activate   # 激活虚拟环境
+
+(my-env) python -m pip install ipython numpy matplotlib
+(my-env) ipython</code></pre><p id="31220bc7-6618-806b-9604-e8b25f70d6f3" class="" dir="auto">
+</p><h2 id="31220bc7-6618-8003-884b-f4d562d28280" class="" dir="auto">In MacOS / Linux</h2><pre id="31220bc7-6618-80a8-890f-d9fd3397050f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">$ python -m venv ~/.my-env  # Create virtual environment in the main path
+# $ python -m venv /opt/venvs/my_project_env  ## Create virtual environment in the chosen path &quot;/opt/venvs/my_project_env&quot;
+$ source ~/.my-env/bin/activate
+
+(my-env) $ python -m pip install ipython numpy matplotlib  # install the IPython console, Numpy and Matplotlib using pip
+(my-env) $ ipython</code></pre></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2c420bc7-6618-807f-92d8-fc9cc3272937" style="display:inline-block">Start coding with Python in VSCode</h1></summary><div class="indented"><hr id="2c420bc7-6618-8053-a17b-f23fc1f2b097" dir="auto"/><ul id="2c420bc7-6618-802b-84f7-fb5bebb10935" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Below is the interface of VSCode when you create a new file (type <code><a href="http://filename.py">filename.py</a></code> if you are creating a python script; type <code>filename.ipynb</code> if you are generating a python notebook script. <a href="https://stackoverflow.com/questions/57502484/what-is-the-difference-between-a-py-file-and-ipynb-file">Check for the difference here.</a>)<figure id="2c420bc7-6618-80b5-aa95-f0c86a1e0c3e" class="image" data-notion-image="Introduction%20to%20Python/c35f03fd-78ab-446e-8efc-529d294f42bb.png" dir="ltr"><a href="Introduction%20to%20Python/c35f03fd-78ab-446e-8efc-529d294f42bb.png"><img style="width:624px" src="Introduction%20to%20Python/c35f03fd-78ab-446e-8efc-529d294f42bb.png"/></a></figure><p id="2c420bc7-6618-8079-9f3b-ccc693d24049" class="" dir="auto">
+</p><figure id="2c420bc7-6618-8060-b231-eb437648b86f" class="image" data-notion-image="Introduction%20to%20Python/184520dd-a0cc-414a-85dc-a08b76fc25ea.png" dir="ltr"><a href="Introduction%20to%20Python/184520dd-a0cc-414a-85dc-a08b76fc25ea.png"><img style="width:624px" src="Introduction%20to%20Python/184520dd-a0cc-414a-85dc-a08b76fc25ea.png"/></a></figure></li></ul><p id="31220bc7-6618-8023-b3da-d08187869d5d" class="" dir="auto">
+</p><h2 id="2c420bc7-6618-80d0-96f2-cb52a2fcc65e" class="" dir="auto">Work on each project with the corresponding virtual environment</h2><ul id="31220bc7-6618-803b-8828-e7d248462788" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the project folder that contains your virtual environment (for example, named <code>my-env</code>) in VSCode.</li></ul><ul id="31220bc7-6618-80ba-9ed0-cf315b116856" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Press the shortcut <code>Ctrl+Shift+P</code> to open the Command Palette.</li></ul><ul id="31220bc7-6618-801a-97ea-d620208d3066" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Type and select <strong>Python: Select Interpreter</strong>.</li></ul><ul id="31220bc7-6618-808b-8872-d2f8463aa844" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In the list that appears, find and choose your virtual environment. Its path typically looks like <code>./my-env/Scripts/python.exe</code> or <code>.\my-env\Scripts\python.exe</code>. If it’s not in the list, you can click &quot;Enter interpreter path...&quot; and manually browse to this file.</li></ul><ul id="31220bc7-6618-80e6-a919-cf97c16b214c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">After successful selection, the status bar in the bottom-left corner of VSCode will display something like <code>Python 3.x (&#x27;my-env&#x27;: venv)</code>, indicating the switch was successful.</li></ul><ul id="31220bc7-6618-8015-bd0a-d9420c39f4fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">If you want the terminal to always activate automatically, you can check the VSCode settings. Open settings (<code>Ctrl+,</code>), search for <code>python.terminal.activateEnvironment</code>, and make sure this option is <strong>checked</strong>. After that, opening a new terminal will automatically activate the environment.<ul id="31220bc7-6618-800f-840b-f176ffbdb90d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">To verify if the activation is successful:<ul id="31220bc7-6618-801a-b244-e86957e4f5d6" class="bulleted-list" dir="auto"><li style="list-style-type:square">Create a new Python file in VSCode (e.g., <code>test.py</code>).</li></ul><ul id="31220bc7-6618-80cf-9378-cf3402f2a89b" class="bulleted-list" dir="auto"><li style="list-style-type:square">Enter the following code and run it (click the triangular run button in the top-right corner):<pre id="31220bc7-6618-80e0-a51f-e03665fd4549" class="code code-wrap" data-notion-code-syntax="python"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">import sys
+print(sys.executable)</code></pre></li></ul><ul id="31220bc7-6618-8088-9f8d-ffb1afeb346e" class="bulleted-list" dir="auto"><li style="list-style-type:square">If the output path points to your <code>my-env\Scripts\python.exe</code>, then the activation is successful.</li></ul></li></ul></li></ul></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

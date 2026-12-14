@@ -1,0 +1,945 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Building your own neural network</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="2bf20bc7-6618-80c3-8f05-c1c6efd60f13" class="page sans"><header><h1 class="page-title" dir="auto">Building your own neural network</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="31320bc7-6618-8065-9120-fbdfb5229b9b" class="" dir="auto">
+</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="31320bc7-6618-80a2-a791-fed83cf0ac73" style="display:inline-block">What is the relationship between AI, machine learning (ML), deep learning (DL), and neural networks?</h1></summary><div class="indented"><h3 id="31320bc7-6618-801d-b0c7-da6bb851d99d" class="" dir="auto">Artificial Intelligence</h3><ul id="31320bc7-6618-80eb-a68d-fb2c7e9883d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Any technique that enables computers to mimic human dehavior</li></ul><p id="31320bc7-6618-8080-8f17-dcbf9001f510" class="" dir="auto">
+</p><h3 id="31320bc7-6618-80be-be85-de26b2f1dea5" class="" dir="auto">Machine Learning (ML)</h3><ul id="31320bc7-6618-801d-8edc-f18774485a61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A subset of AI</li></ul><ul id="31320bc7-6618-8059-b1b5-f98f535ba245" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Rather than giving the computer rigid rules (if/then), we give it data and let it find the patterns itself</li></ul><ul id="31320bc7-6618-80fc-83d0-cb535b0aa71f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Used for simple data like spreadsheets, plant growth, or weather patterns</li></ul><p id="31320bc7-6618-8099-a2d3-f4c9c8f964ff" class="" dir="auto">
+</p><h3 id="31320bc7-6618-80e9-826a-f164b7383481" class="" dir="auto">Deep Learning (DL)</h3><ul id="31320bc7-6618-80ee-919e-f9a0c9627783" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A ML model that stacks simple &quot;neurons&quot; in layers and learns pattern-recognizing weights and biases from data to map inputs to outputs</li></ul><ul id="31320bc7-6618-8026-98ae-d60b103cc75a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses “deep” layers of logic to solve complex problems. E.g. recognizing a face or driving a car</li></ul><ul id="31320bc7-6618-807a-bdf3-cf593b8df196" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Used for messy data like photos, voice recordings, or translating languages</li></ul><p id="31320bc7-6618-8019-859f-c7ae50e743a8" class="" dir="auto">
+</p><h3 id="31320bc7-6618-80a1-b656-ef0bafd68a73" class="" dir="auto">Neural Networks</h3><ul id="31320bc7-6618-806c-80e0-d141757ed4ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The technology that powers deep learning.</li></ul><ul id="31320bc7-6618-8095-9ca9-e4b4a267bb0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The specific mathematical structure inspired by the human brain</li></ul><p id="31320bc7-6618-8043-b8d2-dbaa3a06c7b9" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="31320bc7-6618-809b-901a-ee1d4f2d5a76" style="display:inline-block">Working Principles of Neural Networks</h1></summary><div class="indented"><p id="31320bc7-6618-80ef-a0e0-dd30d0bad4a3" class="" dir="auto"><a href="https://www.ibm.com/think/topics/neural-networks">Source Page</a></p><p id="31320bc7-6618-804d-9bb4-cdcb9b1da8ae" class="" dir="auto">A neural network is comprised of:</p><ul id="31320bc7-6618-802e-8819-f3797ad19689" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Input layer</strong>: holds the raw features (X1,X2,X3,..).</li></ul><ul id="31320bc7-6618-804a-bea4-c5d80a3a9ef5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Hidden layers</strong>: consist of artificial neurons (or nodes) that transform inputs into new representations. Mathematically, hidden layers are expressed as the input features, multiplied by their associated weights and added bias to pass from one layer to the next layer, eventually arriving at the final output layer. This is where the <strong>linear transformation</strong> between input and output happens.</li></ul><ul id="31320bc7-6618-8096-b92c-ff42afbcf62e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Output layer</strong>: After performing the linear transformation in the hidden layer, a nonlinear activation function (tanh, sigmoid, ReLU ) is added to produce the final prediction (such as a number for regression, or a probability distribution for classification).</li></ul><figure id="31320bc7-6618-806b-ba94-e9cccd50264c" class="image" data-notion-image="Building%20your%20own%20neural%20network/image.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/image.png"><img style="width:682px" src="Building%20your%20own%20neural%20network/image.png"/></a></figure><p id="31320bc7-6618-8032-ba35-e9ef2ea5cce9" class="" dir="auto">
+</p><h2 id="31320bc7-6618-800d-ba47-fdd193338dd7" class="" dir="auto">Neural Network Training</h2><p id="31320bc7-6618-80ca-9189-eafc40a1d2ae" class="" dir="auto">To train a network, a single neuron computes:</p><figure id="31320bc7-6618-80d2-b5ed-ffa444896009" class="image" data-notion-image="Building%20your%20own%20neural%20network/1772074294558.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/1772074294558.png"><img style="width:132px" src="Building%20your%20own%20neural%20network/1772074294558.png"/></a></figure><p id="31320bc7-6618-808c-8135-c91b9d8b772a" class="" dir="auto">Where:</p><ul id="31320bc7-6618-8069-abd0-f3ece6d588c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>xi</em> = input feature,</li></ul><ul id="31320bc7-6618-802f-b110-d7d4855e2691" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>wi</em> = weight,</li></ul><ul id="31320bc7-6618-8056-a134-dd8d1d78f23d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>b</em> = bias,</li></ul><ul id="31320bc7-6618-8072-aaa9-f1340a3b4a85" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>z</em> = weighted sum (linear transformation),</li></ul><ul id="31320bc7-6618-800d-b783-d6d0b6add102" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>σ</em> = activation function (nonlinear transformation) at the output layer that transforms the linear combination to fit the decision of the function,</li></ul><ul id="31320bc7-6618-80d1-942c-f8b7dd472c1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>a</em> = output,</li></ul><p id="31320bc7-6618-8090-84bb-ca933a8f6604" class="" dir="auto">
+</p><p id="31320bc7-6618-802a-8c65-fe49ef048fb0" class="" dir="auto">Using this architecture, the input features X are transformed into an output Y, serving as a predictive machine learning model.</p><p id="31320bc7-6618-80f4-89cd-cd65a4c84f71" class="" dir="auto">
+</p><p id="31320bc7-6618-80f2-b4f6-dd9f8ef11310" class="" dir="auto">The power of a neural network comes from its ability <span style="border-bottom:0.05em solid">to learn the right weights and biases from data</span>. This is done by comparing the network’s prediction Ŷ to the true label  Y  and measuring the error using a <a href="https://www.ibm.com/think/topics/loss-function">loss function</a>. For example, in <a href="https://www.ibm.com/think/topics/classification-machine-learning">classification</a> tasks, the loss might measure how far the predicted probability is from the correct answer.</p><p id="31320bc7-6618-80c8-9f5a-ca563c371f52" class="" dir="auto">
+</p><p id="31320bc7-6618-802d-9617-efe43a7da11f" class="" dir="auto">To minimize this loss, the network uses an algorithm called <a href="https://www.ibm.com/think/topics/backpropagation">backpropagation</a>. The neural net trains in four steps:</p><ul id="31320bc7-6618-80b2-a0eb-d2fe9f145413" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Forward pass</strong>: Inputs flow through the network, computing linear combinations, passing through the nonlinear activation function and producing an output prediction.</li></ul><ul id="31320bc7-6618-8028-a60d-c1622b598f33" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Error calculation</strong>: The loss function measures the difference between prediction and truth.</li></ul><ul id="31320bc7-6618-80b3-a860-c75d97e33901" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Backward pass</strong> (backpropagation): The error is propagated backward through the network. At each neuron, the algorithm calculates how much each weight and bias contributed to the error using the chain rule of calculus.</li></ul><ul id="31320bc7-6618-80f2-8c98-ed6c752a6227" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Weight update</strong>: The weights and biases are adjusted slightly in the direction that reduces the error, using an optimization method like <a href="https://www.ibm.com/think/topics/gradient-descent">gradient descent</a>.</li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="31320bc7-6618-8016-b055-f2cffff8dba3" style="display:inline-block">Types of Neural Networks</h1></summary><div class="indented"><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="31320bc7-6618-8058-b7a2-f11bacf2033f" style="display:inline-block">Convolutional Neural Networks (CNN)</h2></summary><div class="indented"><ul id="31320bc7-6618-80f7-8eb3-c87b946cdbf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Designed for grid-like data such as images. CNNs excel at image recognition, computer vision and facial recognition thanks to convolutional filters that detect spatial hierarchies of features<figure id="31320bc7-6618-802e-8a16-c7d7adce05c6" class="image" data-notion-image="Building%20your%20own%20neural%20network/image%201.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/image%201.png"><img style="width:654px" src="Building%20your%20own%20neural%20network/image%201.png"/></a></figure></li></ul><ul id="31420bc7-6618-8049-863d-fd81d3a27a02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">General Procedure<ul id="31420bc7-6618-8049-800a-d1676887d4ae" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Initialized kernels scan through the input → feature maps (<strong>convolutions</strong>)</li></ul><ul id="31420bc7-6618-8072-bc8e-c69347dfdadd" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Feature maps transformed by <strong>activation function</strong> </li></ul><ul id="31420bc7-6618-807b-bc0a-ee05da201eab" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Pooling</strong> the transformed feature maps: downsampling<ul id="31420bc7-6618-806f-9c9c-cd1f2faf0e2e" class="bulleted-list" dir="auto"><li style="list-style-type:square">max pooling or average pooling</li></ul></li></ul><ul id="31420bc7-6618-80f9-8227-e3bd17041460" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Flattening</strong></li></ul><ul id="31420bc7-6618-8003-b05a-cdc342516eaa" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Flattened, downsampled feature map → <strong>fully connected layer</strong></li></ul><ul id="31420bc7-6618-80e5-8bbd-da48b170ad0c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Softmax</strong> to get class probabilities</li></ul></li></ul><ul id="31320bc7-6618-80ff-9ad3-ed8253a29b50" class="bulleted-list" dir="auto"><li style="list-style-type:disc"> Layers<ul id="31320bc7-6618-80cf-9a97-da7d758f7efb" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Convolution layer (CONV)</strong><ul id="31320bc7-6618-80ef-b851-d619945a5a80" class="bulleted-list" dir="auto"><li style="list-style-type:square">Uses filters that perform convolution operations as it is scanning the input <em>I</em> with respect to its dimensions. Its hyperparameters include the filter size <em>F</em> and stride <em>S</em>. The resulting output <em>O</em> is called <span style="border-bottom:0.05em solid">feature map</span> or activation map.<ul id="31320bc7-6618-8074-ad70-fd09cf14e5c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Height &amp; Width of the output:<figure id="31320bc7-6618-80ec-9e61-d7c4e19f2949" class="image" data-notion-image="Building%20your%20own%20neural%20network/41d115bed293abe6464abbabd74c6db.jpg" dir="ltr"><a href="Building%20your%20own%20neural%20network/41d115bed293abe6464abbabd74c6db.jpg"><img style="width:192px" src="Building%20your%20own%20neural%20network/41d115bed293abe6464abbabd74c6db.jpg"/></a></figure><figure id="31320bc7-6618-804b-b089-d37fb45924e7" class="image" data-notion-image="Building%20your%20own%20neural%20network/50ce892448130428ef39a8a08388f35.jpg" dir="ltr"><a href="Building%20your%20own%20neural%20network/50ce892448130428ef39a8a08388f35.jpg"><img style="width:192px" src="Building%20your%20own%20neural%20network/50ce892448130428ef39a8a08388f35.jpg"/></a></figure><ul id="31420bc7-6618-8040-825d-f614cd7be537" class="bulleted-list" dir="auto"><li style="list-style-type:circle">H(out) = height of output</li></ul><ul id="31420bc7-6618-809a-917a-cebe1b8447f4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">H(in) = height of input</li></ul><ul id="31420bc7-6618-8084-aac8-c5a52487b090" class="bulleted-list" dir="auto"><li style="list-style-type:circle">W(out) = width of output</li></ul><ul id="31420bc7-6618-804b-97f0-c30a5db7ea12" class="bulleted-list" dir="auto"><li style="list-style-type:circle">W(in) = width of input</li></ul><ul id="31420bc7-6618-801c-8e49-d7db17590a06" class="bulleted-list" dir="auto"><li style="list-style-type:circle">h = height of kernel</li></ul><ul id="31420bc7-6618-80da-9134-ef6b906f7fca" class="bulleted-list" dir="auto"><li style="list-style-type:circle">w = width of kernel</li></ul><ul id="31420bc7-6618-80f0-a2be-fdb08b00a073" class="bulleted-list" dir="auto"><li style="list-style-type:circle">P = padding</li></ul></li></ul><ul id="31320bc7-6618-8055-a06f-df46b19dd494" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The filter kernel scans through the input to produce an outcome:</li></ul><figure id="31320bc7-6618-80fe-b3f7-e770072ba32f" class="image" data-notion-image="Building%20your%20own%20neural%20network/image%202.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/image%202.png"><img style="width:598px" src="Building%20your%20own%20neural%20network/image%202.png"/></a></figure><figure id="31320bc7-6618-80a9-b578-d9c34e3282ef" class="image" style="text-align:center" data-notion-image="Building%20your%20own%20neural%20network/convolution.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/convolution.png"><img style="width:644.5977011494252px" src="Building%20your%20own%20neural%20network/convolution.png"/></a><figcaption>Convolution result of the blue cell in the above feature map: 0*0 + 3*1 + 0*1 + 2*0 + 0*1 + 1*0 + 0*1 + 1*0 + 3*0 = 3</figcaption></figure><ul id="31420bc7-6618-8068-beee-eceecb1c9222" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Before pooling: apply <strong>activation function</strong> (usually ReLU) to perform nonlinear transformation on the feature maps (as different kernels stride through the input)</li></ul></li></ul></li></ul><p id="31420bc7-6618-8076-b4bf-ff26b50de6c6" class="" dir="auto">
+</p><ul id="31320bc7-6618-80ac-b32a-d0364c2a6b18" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Pooling layer (POOL)</strong><ul id="31320bc7-6618-80ab-ab70-e26d3175384d" class="bulleted-list" dir="auto"><li style="list-style-type:square">A downsampling operation, typically applied after a convolution layer, which does some spatial invariance. <ul id="31320bc7-6618-807f-aeba-e910adf35291" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The Output of convolution is pooled.</li></ul></li></ul><ul id="31320bc7-6618-80e2-9338-d0fe3db17b46" class="bulleted-list" dir="auto"><li style="list-style-type:square">In particular, max and average pooling are special kinds of pooling where the maximum and average value is taken, respectively.<table id="31320bc7-6618-808f-a8f6-d8d6ad812c9a" class="simple-table" dir="ltr"><tbody><tr id="31320bc7-6618-80f9-85a0-d5872f9af851" dir="ltr"><td id="||c^" class="" style="width:98px"><strong>Type</strong></td><td id="Ml&gt;Y" class="" style="width:238px">Max pooling</td><td id="U;ka" class="" style="width:248px">Average pooling</td></tr><tr id="31320bc7-6618-8059-8e28-dc2141c8b062" dir="ltr"><td id="||c^" class="" style="width:98px"><strong>Purpose</strong></td><td id="Ml&gt;Y" class="" style="width:238px">Each pooling operation selects the maximum value of the current view</td><td id="U;ka" class="" style="width:248px">Each pooling operation averages the values of the current view</td></tr><tr id="31320bc7-6618-806b-adb8-ca93a26c3466" dir="ltr"><td id="||c^" class="" style="width:98px"><strong>Comments</strong></td><td id="Ml&gt;Y" class="" style="width:238px">  • Preserves detected features<br/>  • Most commonly used</td><td id="U;ka" class="" style="width:248px">  • Downsamples feature map<br/>  • Used in LeNet</td></tr></tbody></table><figure id="31320bc7-6618-802a-aa14-de52789e3b8d" class="image" data-notion-image="Building%20your%20own%20neural%20network/pooling_edited.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/pooling_edited.png"><img style="width:569.953125px" src="Building%20your%20own%20neural%20network/pooling_edited.png"/></a></figure></li></ul></li></ul><p id="31420bc7-6618-80f8-849c-d8df8e815c9d" class="" dir="auto">
+</p><ul id="31320bc7-6618-804b-9594-db35dd98e9ba" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Fully Connected Layer (FC)</strong><ul id="31320bc7-6618-803f-9fa2-c92acc774ccc" class="bulleted-list" dir="auto"><li style="list-style-type:square">Operates on a flattened input where each input is connected to all neurons. </li></ul><ul id="31320bc7-6618-80a7-91cb-dfd4daee50b1" class="bulleted-list" dir="auto"><li style="list-style-type:square">If present, FC layers are usually found towards the end of CNN architectures and can be used to optimize objectives such as class scores.<figure id="31320bc7-6618-8074-be5e-df50760121aa" class="image" data-notion-image="Building%20your%20own%20neural%20network/image%203.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/image%203.png"><img style="width:597.984375px" src="Building%20your%20own%20neural%20network/image%203.png"/></a></figure></li></ul><ul id="31420bc7-6618-80a5-afca-fda4d4bb1119" class="bulleted-list" dir="auto"><li style="list-style-type:square">The FC outputs are processed by Softmax to get class probabilities as output</li></ul><p id="31420bc7-6618-800c-8d74-cee85fdafb40" class="" dir="auto">
+</p></li></ul></li></ul><figure id="31420bc7-6618-80f8-be7b-c4e3eba6158e" class="link-to-page"><a href="Building%20your%20own%20neural%20network/Convolutional%20neural%20network%20code%20example%2031420bc7661880f8be7bc4e3eba6158e.html" data-notion-page-id="31420bc7-6618-80f8-be7b-c4e3eba6158e" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Convolutional neural network code example</a></figure><p id="31320bc7-6618-80d3-aa7a-cb2468b5fb48" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="31420bc7-6618-80f8-8a5d-dcbae86aedf6" style="display:inline-block">Recurrent Neural Networks (RNN)</h2></summary><div class="indented"><h3 id="31420bc7-6618-80d3-b249-ec3c9678c900" class="" dir="auto">Overview</h3><p id="31420bc7-6618-8079-9f8d-d087897378a3" class="" dir="auto"><a href="https://stanford.edu/~shervine/teaching/cs-230/cheatsheet-recurrent-neural-networks/">Source Page</a></p><ul id="31420bc7-6618-808d-a25c-ee72d40a5b64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A deep neural network trained on sequential or time series data to create a machine learning (ML) model that can make sequential predictions or conclusions based on sequential inputs</li></ul><ul id="31420bc7-6618-809e-813d-f1aaf79ae408" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Used in<ul id="31420bc7-6618-8062-89af-f35de9a864c6" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Natural language processing</li></ul><ul id="31420bc7-6618-8023-aaab-c736e512be8a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Speech recognition<figure id="31420bc7-6618-80c9-b67e-ed73ca27930b" class="image" data-notion-image="Building%20your%20own%20neural%20network/image%204.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/image%204.png"><img style="width:597.9375px" src="Building%20your%20own%20neural%20network/image%204.png"/></a></figure></li></ul><p id="31420bc7-6618-80bf-a331-f2eac971bae2" class="" dir="auto">
+</p></li></ul><h3 id="31420bc7-6618-803a-aead-fef4f0af2796" class="" dir="auto">Structure</h3><ul id="31420bc7-6618-806d-8812-e245adc7a630" class="bulleted-list" dir="auto"><li style="list-style-type:disc">For each timestep <em>t</em>:</li></ul><p id="31420bc7-6618-8037-9f8b-c5bb1b99d8d4" class="" dir="auto"><span data-notion-inline-equation="\boxed{a^{&lt; t &gt;}=g_1(W_{aa}a^{&lt; t-1 &gt;}+W_{ax}x^{&lt; t &gt;}+b_a)}\quad\textrm{and}\quad\boxed{y^{&lt; t &gt;}=g_2(W_{ya}a^{&lt; t &gt;}+b_y)}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.8302em;vertical-align:-0.6261em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2041em;"><span style="top:-3.7941em;"><span class="pstrut" style="height:3.7941em;"></span><span class="boxpad"><span class="mord"><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight">t</span><span class="mrel mtight">&gt;</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">aa</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mrel mtight">&gt;</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight">t</span><span class="mrel mtight">&gt;</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><span style="top:-3.2041em;"><span class="pstrut" style="height:3.7941em;"></span><span class="stretchy fbox" style="height:1.7941em;border-style:solid;border-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.59em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord textrm">and</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1836em;"><span style="top:-3.8097em;"><span class="pstrut" style="height:3.8097em;"></span><span class="boxpad"><span class="mord"><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight">t</span><span class="mrel mtight">&gt;</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight">t</span><span class="mrel mtight">&gt;</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><span style="top:-3.1836em;"><span class="pstrut" style="height:3.8097em;"></span><span class="stretchy fbox" style="height:1.8097em;border-style:solid;border-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.6261em;"><span></span></span></span></span></span></span></span></span></span><div class="indented"><p id="31420bc7-6618-8052-befd-de571cce2c1b" class="" dir="auto">where:</p><ul id="31420bc7-6618-80c4-a480-e9efb471aa10" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><span data-notion-inline-equation="a^{&lt; t &gt;}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7936em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7936em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight">t</span><span class="mrel mtight">&gt;</span></span></span></span></span></span></span></span></span></span></span></span></span>: the activation</li></ul><ul id="31420bc7-6618-802f-be61-fd55e392477a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><span data-notion-inline-equation="y^{&lt; t &gt;}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.988em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7936em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mrel mtight">&lt;</span><span class="mord mathnormal mtight">t</span><span class="mrel mtight">&gt;</span></span></span></span></span></span></span></span></span></span></span></span></span>: the output</li></ul><ul id="31420bc7-6618-80c7-a7f2-e08e26622528" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em><span data-notion-inline-equation="g_1, g_2" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></em>: activation functions</li></ul><ul id="31420bc7-6618-80ce-b3ac-cfd6f9ae2d0f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><span data-notion-inline-equation="W_{ax}, W_{aa}, W_{ya}, b_a, b_y" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">aa</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>:  the coefficients that are shared temporally<figure id="31420bc7-6618-80e0-b650-e53f86e9bdab" class="image" data-notion-image="Building%20your%20own%20neural%20network/image%205.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/image%205.png"><img style="width:626px" src="Building%20your%20own%20neural%20network/image%205.png"/></a></figure></li></ul></div></p><h3 id="31420bc7-6618-80c4-96d9-e5844b1e5317" class="" dir="auto">General Procedure</h3><ol type="1" id="31420bc7-6618-804d-b3f8-fcd8bc60fca4" class="numbered-list" start="1" dir="auto"><li><strong>Input Sequence</strong><ul id="31420bc7-6618-80d9-a24f-f2f58d49fa72" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The input is a sequence of vectors over time steps: <em><span data-notion-inline-equation="X=[x_1, x_2, …, x_T]" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span></span></span></span></span></em>, where each <em><span data-notion-inline-equation="x_t" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></em> is a feature vector (e.g., word embedding, sensor reading).</li></ul><ul id="31420bc7-6618-805b-8d90-d0edd481520e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The sequence length <em><span data-notion-inline-equation="T" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span></span></em> can be fixed or variable.</li></ul></li></ol><p id="31420bc7-6618-80e0-8357-f2f69ac5acaa" class="" dir="auto">
+</p><ol type="1" id="31420bc7-6618-8098-b4df-f0127cf6c44b" class="numbered-list" start="2" dir="auto"><li><strong>Initialize Hidden State</strong><ul id="31420bc7-6618-80da-be8f-e9f809c70f07" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Start with an initial hidden state <em><span data-notion-inline-equation="h_0" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></em> (usually a zero vector) that serves as the network&#x27;s &quot;memory&quot; before seeing any data.</li></ul></li></ol><p id="31420bc7-6618-8074-91fb-f8653b71543d" class="" dir="auto">
+</p><ol type="1" id="31420bc7-6618-80b1-a625-db4b1a84bddf" class="numbered-list" start="3" dir="auto"><li><strong>Recurrent Layer </strong><p id="31420bc7-6618-80f8-80b2-c0665f0ace81" class="" dir="auto">For each time step <em><span data-notion-inline-equation="t=1" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></em> to <em><span data-notion-inline-equation="T" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span></span></em>:</p><ul id="31420bc7-6618-809a-b073-ef9304b5dd03" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Combine input and previous hidden state</strong><p id="31420bc7-6618-80a6-9b51-f7e8116b810b" class="" dir="auto"><em><span data-notion-inline-equation="	a_t=W_{xh}⋅x_t+W_{hh}⋅h_{t−1}+b_h" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mord mathnormal mtight">h</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">hh</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9028em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></em></p></li></ul><ul id="31420bc7-6618-8033-86ed-ecce59eb1dd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Apply activation function</strong> (typically tanh or ReLU) to get the new hidden state: <em><span data-notion-inline-equation="h_t=activation(a_t)" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal">c</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></em></li></ul><ul id="31420bc7-6618-808c-bb21-d5227b22765a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Generate output</strong> at this step (optional, depending on task):<p id="31420bc7-6618-801c-a3de-d97a6fbfa0cc" class="" dir="auto"><em><span data-notion-inline-equation="y_t=activation(W_{hy}⋅h_t+b_y)" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal">c</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></em></p><p id="31420bc7-6618-80f8-949d-c809ee49cb1a" class="" dir="auto">The output activation can be Softmax (for classification), sigmoid, or linear.</p></li></ul></li></ol><p id="31420bc7-6618-8094-bb22-ca2bd246f1d3" class="" dir="auto">
+</p><ol type="1" id="31420bc7-6618-801e-9165-e987410c0c55" class="numbered-list" start="4" dir="auto"><li><strong>Stack Multiple Recurrent Layers</strong> (optional)<ul id="31420bc7-6618-80e1-91ab-c31781b4c5e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Use the hidden state of one layer as the input to the next layer at each time step, creating a deep RNN.</li></ul></li></ol><p id="31420bc7-6618-8064-b7b2-cb33770dc17a" class="" dir="auto">
+</p><ol type="1" id="31420bc7-6618-80cc-8c61-c60fb515b30e" class="numbered-list" start="5" dir="auto"><li><strong>Collect Outputs</strong><ul id="31420bc7-6618-80b0-912d-c625510b58af" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Many-to-Many</strong>: Use outputs <span data-notion-inline-equation="y_1,y_2,…,y_T" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> (e.g., language translation, video frame labeling).</li></ul><ul id="31420bc7-6618-80d0-9779-e221f90d4b4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Many-to-One</strong>: Use only the final hidden state <span data-notion-inline-equation="h_T" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> or final output <span data-notion-inline-equation="y_T" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> (e.g., sentiment classification, sequence labeling).</li></ul><p id="31420bc7-6618-8051-a343-fdccab0fa2a9" class="" dir="auto">
+</p></li></ol><ol type="1" id="31420bc7-6618-802e-a57c-cff155a5e7f0" class="numbered-list" start="6" dir="auto"><li><strong>Compute Loss</strong><ul id="31420bc7-6618-8049-8e68-ffa5b0d4780d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Compare the predicted outputs with the true targets using a suitable loss function (e.g., cross-entropy for classification, mean squared error for regression).</li></ul><ul id="31420bc7-6618-8051-9ae0-e0630725c6ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">For sequences, the total loss is usually the sum or average of losses over all time steps.</li></ul><p id="31420bc7-6618-80de-a940-c5ff839de6c8" class="" dir="auto">
+</p></li></ol><ol type="1" id="31420bc7-6618-8061-b384-cc9123417380" class="numbered-list" start="7" dir="auto"><li><strong>Backpropagation Through Time (BPTT)</strong><ul id="31420bc7-6618-8039-877c-c6033f6ac47a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Unroll the network through all time steps and compute gradients of the loss with respect to all weights (<span data-notion-inline-equation="W_{xh},W_{hh},W_{hy},b_h,b_y" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mord mathnormal mtight">h</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">hh</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>).</li></ul><ul id="31420bc7-6618-80b3-86ec-c6f3d949c3e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gradients are accumulated over time steps and then used to update the weights.</li></ul><p id="31420bc7-6618-80cb-be7d-d4810d42fc87" class="" dir="auto">
+</p></li></ol><ol type="1" id="31420bc7-6618-80e4-aa0b-f3a9e43a947d" class="numbered-list" start="8" dir="auto"><li><strong>Training Loop</strong><ul id="31420bc7-6618-806a-bc6c-ec2d67840ba9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Repeat steps 3–7 for many epochs, using an optimizer (e.g., SGD, Adam) to minimize the loss.</li></ul><ul id="31420bc7-6618-8088-8086-f03a0cd770c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Optionally, monitor loss on a validation set to prevent overfitting.</li></ul><p id="31420bc7-6618-8050-b900-f39e84ee61f7" class="" dir="auto">
+</p></li></ol><ol type="1" id="31420bc7-6618-80dc-9fca-ccda3c4445ff" class="numbered-list" start="9" dir="auto"><li><strong>Inference</strong><ul id="31420bc7-6618-8052-ad22-e257f65e63db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Use the trained RNN to process new sequences. The forward pass is the same as in step 3, producing outputs or final predictions.</li></ul><p id="31420bc7-6618-8055-a5fc-d8510df29c3e" class="" dir="auto">
+</p></li></ol><figure id="31420bc7-6618-8091-a9fb-f152cd27d28e" class="link-to-page"><a href="Building%20your%20own%20neural%20network/Recurrent%20Neural%20Network%20Code%20Example%2031420bc766188091a9fbf152cd27d28e.html" data-notion-page-id="31420bc7-6618-8091-a9fb-f152cd27d28e" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Recurrent Neural Network Code Example</a></figure><p id="31420bc7-6618-8016-9dc3-c24362e7921f" class="" dir="auto">
+</p><p id="31420bc7-6618-80ed-be0e-e84834626572" class="" dir="auto">
+</p></div></details></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="31420bc7-6618-80af-92a5-e740a56f3bb2" style="display:inline-block">Try Building up Your Very First Neural Network</h1></summary><div class="indented"><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="31220bc7-6618-8037-8994-f809494d0dad" style="display:inline-block">Install the essential Python packages (if not yet)</h2></summary><div class="indented"><h3 id="31220bc7-6618-8079-ad3a-c985fea1b6e3" class="" dir="auto">Skip this step if the following packages have already been installed</h3><ul id="31220bc7-6618-808b-bcdb-d921c625b533" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tensorflow<ul id="31420bc7-6618-807a-b880-c53b892e9352" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The machine learning framework that contains many tools</li></ul><ul id="31320bc7-6618-800e-b171-d8d23161fd3f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Include <strong>Keras</strong> - the wrapper that makes building networks easier</li></ul></li></ul><ul id="31320bc7-6618-800e-a41e-ce4668e9421d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pandas</li></ul><ul id="31220bc7-6618-8011-b57c-ff013b77cd17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">numpy</li></ul><ul id="31220bc7-6618-8027-9aa9-d4f03a711cc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">matplotlib</li></ul><p id="31220bc7-6618-8046-a5d9-f22cab54c0ff" class="" dir="auto">
+</p><h3 id="31220bc7-6618-8006-b87a-ce2d76ad2cf2" class="" dir="auto">If not, proceed with the following steps</h3><ul id="31220bc7-6618-80bb-a414-c0c0cefc3715" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open your VS Code terminal and run:</li></ul><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="31220bc7-6618-800a-b10d-d2da22d1941c" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">pip install tensorflow pandas numpy matplotlib</code></pre><ul id="31220bc7-6618-80c3-8c63-c9dc177cd606" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Or, open cmd and run:</li></ul><pre id="31220bc7-6618-80e7-a814-e36fdd3e4027" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">C:\my-envs\project-env\Scripts\activate   # 激活虚拟环境,把Script前的内容改成自己的虚拟环境路径
+(my-env) python -m pip install tensorflow numpy matplotlib</code></pre></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="31220bc7-6618-8005-9d3c-ec318b50d5ca" style="display:inline-block">Create a Python script for your first neural network</h2></summary><div class="indented"><ul id="31420bc7-6618-801e-ac0a-d821d97051bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Purpose</strong>: to set up a model that should be able to recognize handwritten numbers from a 28 * 28 pixel image</li></ul><ul id="31420bc7-6618-807b-b0ef-e73681104602" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Structure</strong>: the <strong>sequential model neural network</strong><figure id="31420bc7-6618-8000-9267-e8f099746513" class="image" data-notion-image="Building%20your%20own%20neural%20network/1772157780517.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/1772157780517.png"><img style="width:625.984375px" src="Building%20your%20own%20neural%20network/1772157780517.png"/></a></figure><ul id="31420bc7-6618-8070-8cbb-e98e74cec9fe" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Data Preparation</strong>: load data &amp; normalize the data<ul id="31420bc7-6618-80f6-a69b-e386338dd076" class="bulleted-list" dir="auto"><li style="list-style-type:square">Training &amp; test data are from the Keras in tensorflow</li></ul></li></ul><ul id="31420bc7-6618-806f-ac4f-e66ee71a82a6" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Model Architecture</strong><ul id="31420bc7-6618-80c2-889d-fe86d4fd9754" class="bulleted-list" dir="auto"><li style="list-style-type:square">Input layer (<code>Flatten</code>)</li></ul><ul id="31420bc7-6618-8064-a24d-d0f16f7ce8fc" class="bulleted-list" dir="auto"><li style="list-style-type:square">Hidden layer (<code>Dense</code> + ReLU)<ul id="31420bc7-6618-8083-bb6e-e943057676c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Use <strong>ReLU</strong> (rectified linear unit) as the activation function in the hidden layer for input processing (x is the input to a neuron)<ul id="31420bc7-6618-802b-857a-c45d01a2bdf0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Advantages of ReLU over sigmoid or tanh:<ul id="31420bc7-6618-8064-b255-da87cc03d91a" class="bulleted-list" dir="auto"><li style="list-style-type:square">ReLU is more similar to biological neurons&#x27; responses in their main operating regime.</li></ul><ul id="31420bc7-6618-80ff-85c4-c28f325d3ffa" class="bulleted-list" dir="auto"><li style="list-style-type:square">ReLU avoids vanishing gradients.</li></ul><ul id="31420bc7-6618-800e-b731-d110dff91b1f" class="bulleted-list" dir="auto"><li style="list-style-type:square">ReLU is cheaper to compute.</li></ul><ul id="31420bc7-6618-80e9-a0d8-eb1aadcb79bd" class="bulleted-list" dir="auto"><li style="list-style-type:square">ReLU creates sparse representation naturally, because many hidden units output exactly zero for a given input.<figure id="31420bc7-6618-8075-8de2-c66c3e81971d" class="image" data-notion-image="Building%20your%20own%20neural%20network/e0112ae6-7679-4622-8b93-5cf1fb70358a.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/e0112ae6-7679-4622-8b93-5cf1fb70358a.png"><img style="width:720px" src="Building%20your%20own%20neural%20network/e0112ae6-7679-4622-8b93-5cf1fb70358a.png"/></a></figure><figure id="31420bc7-6618-8057-a163-f595ec088440" class="image" data-notion-image="Building%20your%20own%20neural%20network/summary_activation_fn.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/summary_activation_fn.png"><img style="width:569.984375px" src="Building%20your%20own%20neural%20network/summary_activation_fn.png"/></a></figure></li></ul></li></ul></li></ul></li></ul><ul id="31420bc7-6618-80ba-be77-c8452ddf0a4b" class="bulleted-list" dir="auto"><li style="list-style-type:square">Output layer (<code>Dense</code>)</li></ul></li></ul><ul id="31420bc7-6618-803f-8851-cef5e266175e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Compilation</strong>: Choose an optimizer, loss function, and evaluation metric</li></ul><ul id="31420bc7-6618-8021-8ca0-ce5a721543e7" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Training</strong>: Use <code>fit</code> to let the model learn patterns from the data</li></ul><ul id="31420bc7-6618-80b6-b55d-e5a27618e971" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Evaluation</strong>: Use <code>evaluate</code> to test the model’s performance on new data</li></ul><ul id="31420bc7-6618-80b7-8dd0-ca2751b6f12b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Prediction &amp; Visualization</strong>: Use the trained model to predict new samples and view the results.<br/><br/></li></ul></li></ul><p id="31420bc7-6618-80bb-8d52-df4e27993609" class="" dir="auto">
+</p><ul id="31220bc7-6618-8071-ba7e-c696c136def7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Create a new file named <code>my_neural_net.py</code> </li></ul><ul id="31220bc7-6618-8010-bf62-d2293bdbebd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Write the following code:</li></ul><pre id="31220bc7-6618-80d2-a15f-f7f88c4ec65c" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">import tensorflow as tf
+from tensorflow.keras import layers, models # for neural network buildup
+
+## 1. LOAD DATA: This is the &quot;study material&quot; for our AI
+## =====================================================##
+mnist = tf.keras.datasets.mnist 
+# mnist is the dataset in Keras, contains 70,000 pieces of 28*28 pixel written number grade-scale images
+(train_images, train_labels), (test_images, test_labels) = mnist.load_data()
+# train_images: training set, contains 60,000 images for the model to learn
+# test_images: test set, contains 10,000 images to evaluate the learning outcome of the model
+# train_images &amp; test_images are image data with the format (sample number, 28, 28), with each pixel ranging from 0 to 255
+# train_labels &amp; test_labels are the number labels for the corresponding images
+
+
+
+## 2. NORMALIZE: Shifting pixel values from 0-255 to 0-1 
+## =====================================================##
+train_images, test_images = train_images / 255.0, test_images / 255.0
+# Normalization makes gradient descending converge more easily, allowing for faster training.
+
+
+
+## 3. BUILD THE ARCHITECTURE: Design the layers of the brain
+## =====================================================##
+model = models.Sequential([
+    layers.Flatten(input_shape=(28, 28)), 
+    # Flattens the 2D image into a 1D line (length = 28*28 = 784)
+    layers.Dense(128, activation=&#x27;relu&#x27;), 
+    # The hidden fully connected layer where learning happens
+    # Contains 128 neurons (hidden units)
+    # Activation function: ReLU. Allows the network to learn the patterns from input
+    
+    layers.Dense(10)                      
+    # The &quot;Output Layer&quot;  with 10 neurons (one for each digit 0-9)
+    # No activation function (Softmax will be added later) so the output is 10 logits (real numbers). The larger the value, the higher the possibility for the digit (decided by the model)
+    
+])
+
+
+
+## 4. COMPILE: Tell the model how to learn from its mistakes
+## =========================================================##
+model.compile(optimizer=&#x27;adam&#x27;,
+              loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+              metrics=[&#x27;accuracy&#x27;])
+              # adam: the optimization algorithm for training the network to adjust learning rate during training
+              # SparseCategoricalCrossentropy: the loss function used in multi-class classification scenarios, evaluates the deviation of prediction from the true labels
+              # accuracy: the proportion of correct predictions during training, allowing for learning progress monitoring
+
+
+
+## 5. TRAIN: The actual learning process (Iterate 5 times)
+## =======================================================##
+model.fit(train_images, train_labels, epochs=5)
+# `fit` is the training function
+# `epochs` = 5: Iterate through the entire training dataset 5 times. During each epoch, the model processes images in batches, makes predictions, calculates the loss, and performs backpropagation to update the weights. During training, it will print the loss and accuracy for each epoch.
+
+
+
+## 6. TEST: Check if it actually learned anything!##
+## ===============================================##
+test_loss, test_acc = model.evaluate(test_images,  test_labels, verbose=2)
+print(f&#x27;\nFinal Accuracy: {test_acc*100:.2f}%&#x27;)
+# `evaluate`: Evaluates the model using the test set. The model has never seen these images, so the accuracy here reflects its true real-world performance.
+# It outputs the test loss and test accuracy, which is typically around 97%-98%.
+
+
+
+
+## 7. VISUALIZATION
+## ==============##
+import matplotlib.pyplot as plt
+import numpy as np
+# `matplotlib` is used to display the first 5 test images, labeling them with the AI&#x27;s prediction and the true label
+
+# 7.1. Make predictions on the test images
+probability_model = tf.keras.Sequential([model, tf.keras.layers.Softmax()])
+predictions = probability_model.predict(test_images)
+# The original `model` outputs logits, which are unbounded. By adding a `Softmax` layer, the output becomes 10 probability scores that sum to 1, each representing the likelihood of a specific digit.
+# predictions is an array of shape (10000, 10). `predictions[i]` gives the 10 probabilities for the i-th image.
+
+# 7.2. Setup a grid to view the first 5 results
+
+plt.figure(figsize=(10,5))
+for i in range(5):
+    plt.subplot(1, 5, i+1)
+    plt.xticks([])
+    plt.yticks([])
+    plt.grid(False)
+    plt.imshow(test_images[i], cmap=plt.cm.binary)
+    
+    # Get the label with the highest confidence
+    predicted_label = np.argmax(predictions[i])
+    true_label = test_labels[i]
+    
+    # Color code: Green if correct, Red if wrong
+    color = &#x27;green&#x27; if predicted_label == true_label else &#x27;red&#x27;
+    plt.xlabel(f&quot;AI: {predicted_label} ({true_label})&quot;, color=color)
+
+plt.show()
+	# `np.argmax(predictions[i])` finds the digit with the highest probability.
+	# Green text means the prediction was correct, red means it was wrong.
+	# The label below each image shows `AI: predicted value (true value)`.</code></pre><ul id="31220bc7-6618-80d0-9c4a-f73e1978b950" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Core concepts:<table id="31220bc7-6618-80ba-b413-e84fb3de8975" class="simple-table" dir="ltr"><tbody><tr id="31220bc7-6618-800d-bf5b-ee9670ad03b1" dir="ltr"><td id="Vm\f" class=""><strong>Term</strong></td><td id="`Egs" class=""><strong>Biological Equivalent</strong></td><td id="eH}u" class=""><strong>What it does in Code</strong></td></tr><tr id="31220bc7-6618-80ee-a1bd-c13eed3f3783" dir="ltr"><td id="Vm\f" class=""><strong>Input Layer</strong></td><td id="`Egs" class="">Your Eyes</td><td id="eH}u" class="">Takes in the 28x28 pixel image of a number.</td></tr><tr id="31220bc7-6618-807c-aa95-dc6973792840" dir="ltr"><td id="Vm\f" class=""><strong>Hidden Layer</strong></td><td id="`Egs" class="">Your Cortex</td><td id="eH}u" class="">Processes patterns (curves, lines, edges).</td></tr><tr id="31220bc7-6618-8095-8314-e1bad256b510" dir="ltr"><td id="Vm\f" class=""><strong>Epochs</strong></td><td id="`Egs" class="">Study Sessions</td><td id="eH}u" class="">How many times the AI looks at the entire dataset.</td></tr></tbody></table></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="31220bc7-6618-801f-a6d8-ea4fb139483a" style="display:inline-block">Run the Code</h2></summary><div class="indented"><ul id="31220bc7-6618-804a-8054-ef990318aebb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the <strong>&quot;Play&quot;</strong> button in the top right of VS Code.<br/><br/></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="31220bc7-6618-8096-9996-fe700945090c" style="display:inline-block">Expected Results</h2></summary><div class="indented"><ul id="31220bc7-6618-805b-8e6f-f18ee0bc333d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">You should see an accuracy of roughly <strong>97-98%</strong>.</li></ul><ul id="31220bc7-6618-80ee-87ba-d8e2a7ee0fad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Visualization Result:</li></ul><figure id="31220bc7-6618-80fe-9292-de1ed6721a5a" class="image" data-notion-image="Building%20your%20own%20neural%20network/bc5ba834-9aa4-4449-9f22-164321bba58b.png" dir="ltr"><a href="Building%20your%20own%20neural%20network/bc5ba834-9aa4-4449-9f22-164321bba58b.png"><img style="width:710px" src="Building%20your%20own%20neural%20network/bc5ba834-9aa4-4449-9f22-164321bba58b.png"/></a></figure></div></details></div></details><p id="31420bc7-6618-801e-8c58-f0938f07b2c8" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

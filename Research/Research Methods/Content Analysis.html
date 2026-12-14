@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Content Analysis</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="26820bc7-6618-80d1-a6ee-cdca2ee46c8f" class="page sans"><header><h1 class="page-title" dir="auto">Content Analysis</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="26820bc7-6618-803f-8b90-edd881ae9a15" class="" dir="auto"><strong>一、内容分析法的特点</strong></h1><p id="26820bc7-6618-8038-b96a-fe2c1ba45a9c" class="" dir="auto">内容分析法是一种<strong>系统、客观、定量</strong>地对传播内容（文本、图像、视频、音频等）的特征进行分析的研究方法。其核心目的是<strong>将文本中的词语、概念、主题或其他信息项量化</strong>，以便进行统计分析和推断。</p><p id="26820bc7-6618-8089-95a2-c015de10f93e" class="" dir="auto">它本质上是一种<strong>观察性研究</strong>，研究者通过分析已经存在的、被记录下来的沟通信息来发现模式和趋势，而不会对研究对象产生任何干扰。</p><h2 id="26820bc7-6618-80f0-a7bf-f6c09be1d342" class="" dir="auto"><strong>1. 核心特征</strong></h2><ul id="26820bc7-6618-80be-9d65-edeeeb9f4bed" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>系统性：</strong> 分析过程遵循明确、预定的规则和程序。所有材料都按照相同的标准进行处理，以避免研究者主观偏见的影响。每个分析单元都必须有平等的机会被纳入分析。</li></ul><ul id="26820bc7-6618-8051-978d-ed32d0f1e9df" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>客观性：</strong> 研究步骤和测量标准被清晰定义，以至于不同的研究者在相同规则下对同一内容进行分析会得出相同（或高度相似）的结果。这是保证<strong>信度</strong>的关键。</li></ul><ul id="26820bc7-6618-80f9-b105-f69a9cfef4d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>定量性：</strong> 分析结果以数字形式呈现（如频率、百分比、占比等），允许进行统计分析，从而超越印象式的、主观的描述，得出更具概括性的结论。</li></ul><ul id="26820bc7-6618-803f-94e1-f9af344c62a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>描述性：</strong> 它擅长描述沟通内容的特点、趋势和模式（例如，某媒体报道国际新闻的频率变化）。</li></ul><ul id="26820bc7-6618-80a3-b800-d6bf89f8721e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>推理性：</strong> 它常常超越描述，旨在推断传播内容背后<strong>生产者的意图</strong>、<strong>潜在的社会文化背景</strong>或对<strong>受众可能产生的效果</strong>。</li></ul><h2 id="26820bc7-6618-8065-a43d-f056807edbdd" class="" dir="auto"><strong>2. 主要类型</strong></h2><ul id="26820bc7-6618-8055-bf02-df708ed72678" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>概念分析（或称定量分析）：</strong> 最传统的类型。关注特定<strong>概念</strong>（或词语）在文本中出现的<strong>频率</strong>。基本假设是：频繁出现的概念反映了文本的重点或传播者的意图。</li></ul><ul id="26820bc7-6618-807c-bbbe-f4384f461cea" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>关系分析：</strong> 比概念分析更进一步，它考察文本中不同<strong>概念之间的关系</strong>。例如，分析某个政治人物是否总是与“经济”和“增长”等积极词汇同时出现，还是与“危机”和“腐败”等消极词汇相关联。这常常需要借助专门的文本分析软件。</li></ul><p id="26820bc7-6618-8026-ad20-c6a2232a7038" class="" dir="auto">此外，根据处理方式，也可分为：</p><ul id="26820bc7-6618-807e-a4b9-ea218b86806c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>显性内容分析：</strong> 分析可见的、表面的内容（如计算特定词语的出现次数）。</li></ul><ul id="26820bc7-6618-8083-88b0-fef6337f6d4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>隐性内容分析：</strong> 分析潜在的、隐含的意义（如分析文本的整体语气是积极的还是消极的，这需要编码员进行更多判断）。</li></ul><h2 id="26820bc7-6618-8031-9eae-e97d920439f5" class="" dir="auto"><strong>3. 关键步骤</strong></h2><h3 id="26820bc7-6618-80fb-894c-fe30f8001123" class="" dir="auto"><strong>a. 提出研究问题与假设</strong></h3><ul id="26820bc7-6618-80d7-8f53-cba1c6739cf8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明确分析的目的。（例如：过去十年间，主流新闻媒体对“气候变化”的报道框架是如何演变的？）</li></ul><h3 id="26820bc7-6618-806b-915c-f55f6a8b3984" class="" dir="auto"><strong>b. 定义总体与抽样</strong></h3><ul id="26820bc7-6618-803a-803c-ee4d2ab2179d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>确定总体：</strong> 明确所有与研究问题相关的文本范围（如：2014-2024年《纽约时报》和《卫报》所有纸质版文章）。</li></ul><ul id="26820bc7-6618-804e-bd48-e3aac4bc8058" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>抽样：</strong> 由于总体通常很大，需要进行抽样。可采用<strong>随机抽样</strong>、<strong>分层抽样</strong>（如确保每年、每个月的样本量均衡）或<strong>整群抽样</strong>（如随机抽取某些日期的所有报纸）。</li></ul><h3 id="26820bc7-6618-8024-8b07-f32488460323" class="" dir="auto"><strong>c. 定义分析单元</strong></h3><ul id="26820bc7-6618-80f2-90c8-f959516749ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">这是编码的最小单元。可以是：<ul id="26820bc7-6618-805e-b833-ca7a30233776" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>单词/符号：</strong> 如“自由”、“&amp;”。</li></ul><ul id="26820bc7-6618-802b-a4ad-e1ca5f7f8aa4" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>主题：</strong> 一个关于某个单一话题的论断。</li></ul><ul id="26820bc7-6618-802b-a7a5-e12e1a57893f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>人物：</strong> 如文章中的主角。</li></ul><ul id="26820bc7-6618-8075-b8bb-d6fb13be58dd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>条目/文本本身：</strong> 如一整篇新闻报道、一整本书。</li></ul><ul id="26820bc7-6618-806c-831c-d15610763986" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>空间/时间：</strong> 如报纸专栏的英寸数、广播时间的秒数。</li></ul></li></ul><h3 id="26820bc7-6618-8095-b75f-eb6ea0cc2e3d" class="" dir="auto"><strong>d. 构建编码类目（Codebook/Coding Scheme）</strong></h3><ul id="26820bc7-6618-800b-a59f-f7b0ed1dfcff" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>这是内容分析的核心和最难的部分。</strong> 类目是一组用于将内容归类的概念。类目必须：<ul id="26820bc7-6618-80bc-9b95-fb196bdc6e8f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>穷尽：</strong> 每个分析单元都能被归入一个类目。</li></ul><ul id="26820bc7-6618-80be-a6a1-f01eea73c557" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>互斥：</strong> 每个分析单元只能被归入一个类目。</li></ul><ul id="26820bc7-6618-8001-9684-d289a1a0e305" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>明确：</strong> 每个类目的定义必须清晰、具体，并提供编码范例，以最大程度减少编码员的主观判断。</li></ul></li></ul><ul id="26820bc7-6618-8071-9b17-e507ce3c247e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">例如，研究“媒体报道框架”时，类目可以是：“<strong>经济后果框架</strong>”、“<strong>冲突框架</strong>”（谁支持/反对）、“<strong>道德框架</strong>”、“<strong>人类兴趣框架</strong>”等。</li></ul><h3 id="26820bc7-6618-800a-928c-c7720e0ae7d2" class="" dir="auto"><strong>e. 进行试测与信度检验</strong></h3><ul id="26820bc7-6618-80dc-b6ee-d9b39fa4f660" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>试测：</strong> 用一小部分样本对编码方案进行测试，检查类目是否清晰、可行。</li></ul><ul id="26820bc7-6618-8050-b389-c8cb2a27d6b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>信度检验：</strong> 让<strong>多个编码员</strong>按照相同的编码方案对<strong>相同的文本</strong>进行独立编码。<ul id="26820bc7-6618-80de-8603-cb5a5da1ab70" class="bulleted-list" dir="auto"><li style="list-style-type:circle">计算<strong>编码员间信度</strong>（Inter-coder Reliability），如使用<strong>科恩卡帕系数</strong>。高信度系数（通常 &gt;0.8）表明编码方案是客观的，分析结果是可靠的。</li></ul></li></ul><h3 id="26820bc7-6618-8025-aaf5-e6dd31b69fa1" class="" dir="auto"><strong>f. 正式编码与分析数据</strong></h3><ul id="26820bc7-6618-80a7-8040-e1867c9fdf70" class="bulleted-list" dir="auto"><li style="list-style-type:disc">对全部样本进行正式编码，将文本内容转化为数字数据。</li></ul><ul id="26820bc7-6618-8065-81bf-d437bc882817" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用统计方法（如描述性统计、卡方检验、相关分析等）分析数据，回答研究问题。</li></ul><h3 id="26820bc7-6618-80fd-a171-eb8a90e39414" class="" dir="auto"><strong>g. 解释结果与报告</strong></h3><ul id="26820bc7-6618-8015-a418-ea7a7b691139" class="bulleted-list" dir="auto"><li style="list-style-type:disc">解释数据的意义，将发现与研究问题、理论和更广阔的社会背景相联系。</li></ul><hr id="26820bc7-6618-808a-8fe5-e95127dfcbb6" dir="auto"/><p id="26820bc7-6618-804d-9844-ee131b06eb06" class="" dir="auto">
+</p><h1 id="26820bc7-6618-80fb-9155-efa0cd8ef0c5" class="" dir="auto"><strong>二、实例：社交媒体上的品牌形象分析——以新能源汽车品牌A和B为例</strong></h1><p id="26820bc7-6618-80a2-87a0-ffcc5f771818" class="" dir="auto"><strong>背景：</strong> 某市场研究公司受委托，分析两个竞争激烈的新能源汽车品牌（品牌A和品牌B）在社交媒体上的公众形象差异。</p><h3 id="26820bc7-6618-80de-84c2-c890d62ef33e" class="" dir="auto"><strong>1. 提出研究问题</strong></h3><ul id="26820bc7-6618-8024-b6b4-e0252e558ef7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">研究问题：品牌A和品牌B在微博上的用户生成内容中，被讨论的核心主题和情感倾向有何不同？</li></ul><h3 id="26820bc7-6618-80da-aa10-ce9f369b9f70" class="" dir="auto"><strong>2. 定义总体与抽样</strong></h3><ul id="26820bc7-6618-80a1-91e9-edf9c0b358a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>总体：</strong> 2023年全年，微博上所有提及“@品牌A官方微博”或“#品牌A#”以及“@品牌B官方微博”或“#品牌B#”的原创帖子。</li></ul><ul id="26820bc7-6618-8054-92a4-e47be8ab2cd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>抽样：</strong> 采用<strong>构造周抽样法</strong>（Constructed Week Sampling），从全年中随机抽取多个周一、周二...周日，组成一个“虚拟周”，以确保样本覆盖一周中的所有日子，最终获得2000条微博（每个品牌1000条）。</li></ul><h3 id="26820bc7-6618-804d-a5b5-f229c628cd96" class="" dir="auto"><strong>3. 定义分析单元与编码类目</strong></h3><ul id="26820bc7-6618-8093-873a-ccbe5b3ff47e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>分析单元：</strong> 单条微博帖子。</li></ul><ul id="26820bc7-6618-804f-a019-ff999081aa1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>编码类目（Codebook）：</strong><ul id="26820bc7-6618-80dd-a67f-c90e12971f6b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>A. 讨论主题（互斥类目，每条微博只归入一个最主要主题）：</strong><ol type="1" id="26820bc7-6618-8053-9fba-d0acc6eb1231" class="numbered-list" start="1" dir="auto"><li><strong>外观设计：</strong> 讨论车辆造型、颜色、流线型等。</li></ol><ol type="1" id="26820bc7-6618-8043-9da0-f9a17309b083" class="numbered-list" start="2" dir="auto"><li><strong>性能与技术：</strong> 讨论续航、加速、自动驾驶、充电技术等。</li></ol><ol type="1" id="26820bc7-6618-8093-babc-e4f8232f8490" class="numbered-list" start="3" dir="auto"><li><strong>价格与价值：</strong> 讨论售价、性价比、保值率等。</li></ol><ol type="1" id="26820bc7-6618-80de-912a-fce10468e890" class="numbered-list" start="4" dir="auto"><li><strong>安全性与可靠性：</strong> 讨论碰撞测试、质量投诉、故障等。</li></ol><ol type="1" id="26820bc7-6618-805d-b2d5-f9559a73c32b" class="numbered-list" start="5" dir="auto"><li><strong>品牌文化与生活方式：</strong> 讨论品牌代表的身份、理念、车友会活动等。</li></ol><ol type="1" id="26820bc7-6618-809b-b9b0-f38ee1a3cea7" class="numbered-list" start="6" dir="auto"><li><strong>客户服务：</strong> 讨论销售、售后、维修体验。</li></ol><ol type="1" id="26820bc7-6618-809c-bdd3-ea933b39e47e" class="numbered-list" start="7" dir="auto"><li><strong>其他。</strong></li></ol></li></ul><ul id="26820bc7-6618-80e6-8c9a-e40441a83fbd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>B. 情感倾向（显性情感）：</strong><ol type="1" id="26820bc7-6618-8029-a37a-f6ed210cf827" class="numbered-list" start="1" dir="auto"><li><strong>积极：</strong> 表达赞美、推荐、喜爱、兴奋。</li></ol><ol type="1" id="26820bc7-6618-8088-90cd-da24e0e63e71" class="numbered-list" start="2" dir="auto"><li><strong>中性：</strong> 陈述事实、提出问题、进行客观比较。</li></ol><ol type="1" id="26820bc7-6618-8088-a142-cb7d3a8749b3" class="numbered-list" start="3" dir="auto"><li><strong>消极：</strong> 表达批评、失望、愤怒、抱怨。</li></ol></li></ul></li></ul><h3 id="26820bc7-6618-8044-b391-e1c1a7358ffa" class="" dir="auto"><strong>4. 信度检验</strong></h3><ul id="26820bc7-6618-8058-8765-d8745d509318" class="bulleted-list" dir="auto"><li style="list-style-type:disc">两名经过培训的编码员独立对200条随机样本（占总样本10%）进行编码。</li></ul><ul id="26820bc7-6618-8044-993a-f2bc452577b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">计算科恩卡帕系数（Kappa）：主题类目Kappa = 0.85，情感倾向Kappa = 0.90，表明信度极佳。</li></ul><h3 id="26820bc7-6618-8019-aabd-ca42a64b33a1" class="" dir="auto"><strong>5. 正式编码与数据分析</strong></h3><ul id="26820bc7-6618-8012-b175-ffc876911526" class="bulleted-list" dir="auto"><li style="list-style-type:disc">编码员对剩余1800条微博进行编码。</li></ul><ul id="26820bc7-6618-8056-9d6d-c3c8c66ada43" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>数据分析结果：</strong><ul id="26820bc7-6618-800d-8d4e-c87c9971b66f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>主题分布（卡方检验）：</strong><ul id="26820bc7-6618-807b-ad22-fa46db644745" class="bulleted-list" dir="auto"><li style="list-style-type:square">品牌A的讨论<strong>显著更多</strong>地集中在“性能与技术”（40%）和“品牌文化与生活方式”（25%）。</li></ul><ul id="26820bc7-6618-809b-94dc-fa103df8248d" class="bulleted-list" dir="auto"><li style="list-style-type:square">品牌B的讨论<strong>显著更多</strong>地集中在“价格与价值”（35%）和“外观设计”（30%）。</li></ul></li></ul><ul id="26820bc7-6618-800e-ae32-d4d4763f057e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>情感倾向（卡方检验）：</strong><ul id="26820bc7-6618-8007-a38b-c2af7534f96c" class="bulleted-list" dir="auto"><li style="list-style-type:square">品牌A的帖子中<strong>积极情感占比更高</strong>（60%积极 vs. 20%消极）。</li></ul><ul id="26820bc7-6618-80cd-a1bc-f7744613e039" class="bulleted-list" dir="auto"><li style="list-style-type:square">品牌B的帖子中<strong>消极情感占比显著更高</strong>（35%积极 vs. 45%消极），其中消极情感多与“客户服务”和“可靠性”主题相关联。</li></ul></li></ul></li></ul><h3 id="26820bc7-6618-8008-b8a3-f923995d9995" class="" dir="auto"><strong>6. 解释结果与报告</strong></h3><ul id="26820bc7-6618-80f6-8126-cc1fb06aef6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>解释：</strong> 数据分析表明，在微博舆论场中，品牌A成功地塑造了“技术领先、富有品牌魅力”的积极形象。而品牌B则更多地被置于“性价比”和“设计”的赛道上进行讨论，且其售后服务和质量可靠性问题引发了较多的负面口碑，对其品牌形象造成了损害。</li></ul><ul id="26820bc7-6618-80bf-93a0-c4fe392cc1a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>报告：</strong> 研究者向客户提供详细报告，结论为：品牌A的社交媒体形象更具优势且更积极。建议品牌B需要着力改善客户服务和产品质量，并通过营销活动将公众讨论焦点从“价格”转向更积极的维度。</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

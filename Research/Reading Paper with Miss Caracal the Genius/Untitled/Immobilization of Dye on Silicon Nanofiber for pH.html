@@ -1,0 +1,820 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Immobilization of Dye on Silicon Nanofiber for pH Sensing and NH3 and HCl Detection</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="27220bc7-6618-805f-b83a-f016a078a9c7" class="page sans"><header><h1 class="page-title" dir="auto">Immobilization of Dye on Silicon Nanofiber for pH Sensing and NH3 and HCl Detection</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-date"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/calendar_gray.svg" style="width:14px;height:14px;display:block"/></span>Date</th><td><time datetime="2025-09-18">09/18/2025</time></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Field</th><td><span class="selected-value select-value-color-purple">Chemistry</span></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Type</th><td><span class="selected-value select-value-color-gray">Student Work</span></td></tr></tbody></table></header><div class="page-body"><nav id="27220bc7-6618-80af-926a-ed819339c544" class="block-color-gray table_of_contents" data-notion-highlight="gray" data-notion-toc="" dir="ltr"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#27220bc7-6618-80d7-a58e-c5705dd3f39c">Abstract</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#27220bc7-6618-8010-bf89-da78449d407a">Introduction and Literature Review</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#27220bc7-6618-8079-a379-cdcfa15a38ab"><strong>Methodology</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#27220bc7-6618-80fe-9327-e2795ec21d5b"><strong>Results</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#27220bc7-6618-8005-a941-d60f0b920ebd">Discussion</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#27220bc7-6618-80c3-a480-e3537a9d6037">Conclusion</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#27220bc7-6618-8065-8da9-f94e477f5664">Reference</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#27220bc7-6618-80ca-b219-c007a9de44fc">Appendix</a></div></nav><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="27220bc7-6618-80d7-a58e-c5705dd3f39c" style="display:inline-block">Abstract</h1></summary><div class="indented"><ul id="27220bc7-6618-802c-8cb8-f5a341e5b944" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Significance of a pH sensor</li></ul><ul id="27220bc7-6618-80a8-93e9-e46149b89234" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limitation of currently used pH sensors</li></ul><ul id="27220bc7-6618-8013-9cbe-ee4796bf6af6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">How does colorimetric pH sensor fills in the gap</li></ul><ul id="27220bc7-6618-80b8-bc6c-e7f0d2b830fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Research Topic</strong><ul id="27220bc7-6618-803e-8413-db33f65366c8" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Development of a colorimetric pH sensor by fixing a modified dye to a fiber matrix</li></ul></li></ul><ul id="27220bc7-6618-8054-be09-d370cd3c63e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Achievement<ul id="27220bc7-6618-80e3-bc00-ec51253cd3c2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">pH indicator performance</li></ul><ul id="27220bc7-6618-805b-a67e-c3b8e4a9a1a1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">reversibility</li></ul><ul id="27220bc7-6618-807d-ab05-f429f16d9e43" class="bulleted-list" dir="auto"><li style="list-style-type:circle">liquid &amp; gas phase sensing</li></ul></li></ul><ul id="27220bc7-6618-80b3-9b6e-e689709f1b82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Novelty<ul id="27220bc7-6618-80f7-b7ef-fbfdabb51b5a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Expanded the range of dye selection for pH sensors</li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="27220bc7-6618-8010-bf89-da78449d407a" style="display:inline-block">Introduction and Literature Review</h1></summary><div class="indented"><ul id="27220bc7-6618-8026-a66b-fa8d616938ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Definition of pH. </li></ul><ul id="27220bc7-6618-802e-8172-f4b65ac1e085" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Significance of pH sensing in modern ages (wide use in industry &amp; academics)</li></ul><ul id="27220bc7-6618-80b5-9757-e526113004e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limitations of the traditional pH sensors → strengths of a colorimetric pH sensor (citations)<ul id="27220bc7-6618-8045-a430-d8b068521915" class="bulleted-list" dir="auto"><li style="list-style-type:circle">rapid</li></ul><ul id="27220bc7-6618-80e3-aabd-eeb7984e9847" class="bulleted-list" dir="auto"><li style="list-style-type:circle">direct</li></ul><ul id="27220bc7-6618-80f0-97a6-d603776278a1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">cheap</li></ul></li></ul><ul id="27220bc7-6618-80dc-bbd7-c36d1f165b2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Detection mechanism of colorimetric pH sensor<ul id="27220bc7-6618-80e6-9c9f-e43173b3679e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Acidic / basic environment → resonance changes → changes in visible light absorption → colorimetric changes</li></ul></li></ul><ul id="27220bc7-6618-802f-8bc2-cadfdcf25f0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Examples of industrial applications of colorimetric pH sensors (citations)</li></ul><ul id="27220bc7-6618-80bf-9cc1-f1dc4743c579" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Summary: emphasizing versatility of colorimetric pH sensors for gaseous &amp; liquid phase detection.</li></ul><p id="27220bc7-6618-80b7-850f-cdd9127d4361" class="" dir="auto">
+</p><ul id="27220bc7-6618-80f2-a928-f5a2dce63e30" class="bulleted-list" dir="auto"><li style="list-style-type:disc">One direction of colorimetric pH sensor study: developing dyes</li></ul><ul id="27220bc7-6618-8094-900d-dc440c7b3afd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Brief review over the strategies for dye development → fixing dye onto a matrix</li></ul><ul id="27220bc7-6618-80c0-a2d0-fbaf7f9812ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Method for making a colorimetric pH sensor polymer<ul id="27220bc7-6618-80de-a43f-d4ecab361a50" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Steglich esterification: linking -COOH of the dye to a SiO2 matrix</li></ul><ul id="27220bc7-6618-800f-a8b3-cd861b68bb38" class="bulleted-list" dir="auto"><li style="list-style-type:circle">E.g. Methyl Red + APTES (modified precursor of SiO2)</li></ul><ul id="27220bc7-6618-80f9-ac32-c8238993be34" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Electrospin the mixture solution → fibrous &amp; porous sensor</li></ul></li></ul><ul id="27220bc7-6618-8026-bf10-d36a921c1113" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Method for electrospinning<ul id="27220bc7-6618-80e7-817f-cd6924a1c1c4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The detailed procedure &amp; key parameters to take into consideration (citations)</li></ul></li></ul><ul id="27220bc7-6618-80b6-8ef6-f44406aed9fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Selection of matrix &amp; dye in this study<ul id="27220bc7-6618-80b8-bf6a-ce515fcb4705" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Choice of matrix &amp; justification</li></ul><ul id="27220bc7-6618-809a-9c73-fa7dbfffb1cf" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The method of producing the nanofiber solution (citations)</li></ul><ul id="27220bc7-6618-80e5-a03f-c28d577cabcf" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Necessity of modifying dyes for immobilization onto the matrix<ul id="27220bc7-6618-8037-8c9a-f98b22b5fb50" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Gap</strong> addressed: Many dyes do not have -COOH groups &amp; cannot be fixed by Steglich esterification</li></ul></li></ul></li></ul><ul id="27220bc7-6618-8043-ac5a-f517f00a7c98" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Research question</strong><ul id="27220bc7-6618-8046-9d69-cc471a0bdf78" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Expand the range of dye selection for the covalent bonding method of producing endurable, sensitive, and reversible electrospun polymer pH sensors for colorimetric detection of pH in liquid &amp; gaseous phases.</li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="27220bc7-6618-8079-a379-cdcfa15a38ab" style="display:inline-block"><strong>Methodology</strong></h1></summary><div class="indented"><ul id="27220bc7-6618-80aa-be59-faa9961c852b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Equipment and material<ul id="27220bc7-6618-80aa-b4ba-d95b0473a03f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Electrospinning machine</li></ul><ul id="27220bc7-6618-80a3-915f-e6f6ffaee199" class="bulleted-list" dir="auto"><li style="list-style-type:circle">UV-Vis spectrometer</li></ul><ul id="27220bc7-6618-80bf-a4ce-d314b01fc84d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Integrating sphere accessory - visible light absorption for the membrane</li></ul><ul id="27220bc7-6618-8086-b893-db2a08b88948" class="bulleted-list" dir="auto"><li style="list-style-type:circle">reagents<p id="27220bc7-6618-80e9-a301-ebf505efbb04" class="" dir="auto">
+</p></li></ul></li></ul><ul id="27220bc7-6618-806c-9b74-c43f3c8a3031" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Functionalization of APTES with Methyl Red (dye used in previous work)<ul id="27220bc7-6618-80b4-b410-d91678f0cf52" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Detailed process.</li></ul><p id="27220bc7-6618-80cc-9eee-e5e6a18aa5a5" class="" dir="auto">
+</p></li></ul><ul id="27220bc7-6618-8008-8c55-d58c94007bf1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Functionalization of APTES with Alizarin Red S<ul id="27220bc7-6618-8015-80b2-dcceb566c135" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Converting -OH to -COOH via reacting with succinic anhydride</li></ul><ul id="27220bc7-6618-80cd-88bb-f298cf5cd003" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Detailed process of preparing the fixed product solution mixture</li></ul><p id="27220bc7-6618-8096-b8fd-ee886b7e2d46" class="" dir="auto">
+</p></li></ul><ul id="27220bc7-6618-80d9-9d33-ffd7a87cdee1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Functionalization of APTES with other 3 dyes<ul id="27220bc7-6618-80e0-b360-ff722b56f27d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">一种可部分溶于DCM并反应</li></ul><ul id="27220bc7-6618-802d-8bb7-dcda7e2cadb0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Detailed process</li></ul><ul id="27220bc7-6618-80e6-b135-d47bb7203966" class="bulleted-list" dir="auto"><li style="list-style-type:circle">两种不能carboxylate</li></ul><p id="27220bc7-6618-80e1-83ca-fabc903dfab1" class="" dir="auto">
+</p></li></ul><ul id="27220bc7-6618-80f3-9ed6-d325fcdb1eb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Solution Preparation &amp; Fabrication<ul id="27220bc7-6618-80a2-b0ba-e4a8ff2445f2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Detailed process</li></ul><ul id="27220bc7-6618-8071-a678-cf33caba6030" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Color change of the product during preparation.</li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="27220bc7-6618-80fe-9327-e2795ec21d5b" style="display:inline-block"><strong>Results</strong></h1></summary><div class="indented"><ul id="27220bc7-6618-80f8-b8e1-c49829f99622" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Halochromic behavior of dyes (Figure 4 &amp; 5)<ul id="27220bc7-6618-808b-90e6-c22980c683fa" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Fig 4<ul id="27220bc7-6618-8029-bd47-c2702a9a65d8" class="bulleted-list" dir="auto"><li style="list-style-type:square">MR-only shows different absorption peaks at different wavelengths</li></ul><ul id="27220bc7-6618-80d7-a019-ca00ddabe6b9" class="bulleted-list" dir="auto"><li style="list-style-type:square">MR-APTES shows overlapping peaks at pH = 7 &amp; 13<ul id="27220bc7-6618-80ce-9fac-d3e31c72389c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explanation: MR conjugation to APTES → resonance structural change</li></ul></li></ul></li></ul><ul id="27220bc7-6618-805c-a7a0-f750c51920cb" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Fig 5<ul id="27220bc7-6618-80ec-8b22-d74cd4edd3a4" class="bulleted-list" dir="auto"><li style="list-style-type:square">AZS-only shows overlapping peaks at pH = 1 &amp; 7</li></ul><ul id="27220bc7-6618-804d-bf2c-c673db9c293d" class="bulleted-list" dir="auto"><li style="list-style-type:square">AZS-APTES shows overlapping peaks at pH = 1 &amp; 7<ul id="27220bc7-6618-80c8-a2fd-e26d1401366b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explanation for multiple peaks at basic pHs: 2 possible structures of the final products</li></ul><ul id="27220bc7-6618-8009-a9fe-cb4831841d9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Difference in peak shape compared to AZS-only: successful conjugation</li></ul></li></ul></li></ul><p id="27220bc7-6618-80b3-8215-fb99a48322fe" class="" dir="auto">
+</p></li></ul><ul id="27220bc7-6618-801e-a068-c62fa42638af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fabrication Parameters<ul id="27220bc7-6618-8044-be64-f47771782a76" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Explanation for failure preparing sol-gel before spinning following the protocol cited<ul id="27220bc7-6618-802f-96bd-c9b0d1cb17f4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Difference in the electrospinning machine</li></ul><ul id="27220bc7-6618-8027-a917-e29202f0df54" class="bulleted-list" dir="auto"><li style="list-style-type:square">Different environmental factors: humidity, temperature</li></ul></li></ul><ul id="27220bc7-6618-808a-bdda-ef7fdbcfc16d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Try different levels of 1% HCl in the mixture for optimal condition (Table 1)<ul id="27220bc7-6618-805a-8225-e4a6e69aef9b" class="bulleted-list" dir="auto"><li style="list-style-type:square">Reasoning: HCl is the catalyst; key for monitoring the degree of crosslinking in the given amount of time.</li></ul><ul id="27220bc7-6618-803b-8d71-df7c5a0168c4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Optimal flow rate &amp; voltage for electrospinning using different concentrations of HCl is shown in Table 1 → 1.4mL to 1.7 mL</li></ul></li></ul><ul id="27220bc7-6618-8082-b934-cf074e04928f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Flow rate &amp; voltage optimization results for 1.6 mL 1% HCl (Table 2)<ul id="27220bc7-6618-8096-b1ab-c46afc5ad0e7" class="bulleted-list" dir="auto"><li style="list-style-type:square">Discussed the impacts of electrospin stability on jet flow continuity &amp; Taylor cone stability → <ul id="27220bc7-6618-8089-91be-e1bbdaa05915" class="bulleted-list" dir="auto"><li style="list-style-type:disc">low flow rate, 1.6mL 1% HCl: thin fiber with large SA to promote detection</li></ul><ul id="27220bc7-6618-80e1-b14d-c16911387d46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Flow rate increase: due to increasing degree of crosslinking &amp; viscosity as the electrospinning proceeds</li></ul><ul id="27220bc7-6618-807e-9f63-f6611fa5155e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Positive voltage increase: to achieve uniform radius fiber without beads</li></ul></li></ul></li></ul><ul id="27220bc7-6618-80c8-8123-d0b8d29a30cd" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Fiber morphology (Figure 6)<ul id="27220bc7-6618-802d-9c6c-cbab851941c8" class="bulleted-list" dir="auto"><li style="list-style-type:square">Fig 6: SEM characterization of nanofiber membranes<ul id="27220bc7-6618-8096-9fda-eb61f619d10e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explanation for beads formation in AZS-APTES: low viscosity, voltage fluctuation</li></ul><ul id="27220bc7-6618-802a-8c1a-e5fdde12c3c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Estimated radius for the fibers</li></ul></li></ul></li></ul><ul id="27220bc7-6618-800b-b8df-ce0ba0635429" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Halochromic behavior of fibers (Figure 7) in aqueous phase<ul id="27220bc7-6618-80bb-803d-e2f6675e59e6" class="bulleted-list" dir="auto"><li style="list-style-type:square">说明了一下各材料在不同pH下的颜色变化</li></ul><ul id="27220bc7-6618-8037-96f2-e3223bf3185a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Special note: the fiber is dissolved at pH &gt;12<ul id="27220bc7-6618-80bd-a18d-ed0f13714d3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reasoning: SiO2’s solubility in strong alkali solution</li></ul><ul id="27220bc7-6618-8096-8540-d243fb7cea27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">But the fiber is not dissolved in concentrated ammonia solution of pH = 11.6</li></ul></li></ul></li></ul><ul id="27220bc7-6618-80d9-89cd-d7ac5bba5cb0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">UV-Vis spectrum of fibers in gaseous phase (Figure 8)<ul id="27220bc7-6618-80c9-aa27-c8c6021c615f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Apparent color changes</li></ul><ul id="27220bc7-6618-8092-9c11-edfccaa3ef2f" class="bulleted-list" dir="auto"><li style="list-style-type:square">AZS-APTES has a larger difference in wavelength if peak absorption of 98nm than MR-APTES of 50 nm → significantly larger color change</li></ul></li></ul><ul id="27220bc7-6618-80b6-94f4-cc2d04e755ce" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Reversibility (Figure 9)<ul id="27220bc7-6618-804c-a87c-f8808df37fa3" class="bulleted-list" dir="auto"><li style="list-style-type:square">Both fibers have high reversibility</li></ul><ul id="27220bc7-6618-8089-84e1-dc6609650d8b" class="bulleted-list" dir="auto"><li style="list-style-type:square">MR-APTES is more reversible for gas detection</li></ul><ul id="27220bc7-6618-8094-ba33-c8bf668090b5" class="bulleted-list" dir="auto"><li style="list-style-type:square">Reversibility performance decreases after 5 cycles &amp; fiber surface disintegrates<ul id="27220bc7-6618-8084-a097-c68d6c5433c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reasoning: fibers lack uniformity &amp; have large beads</li></ul></li></ul></li></ul><ul id="27220bc7-6618-8008-a177-ce6554c6254b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Dye leaching in concentrated HCl<ul id="27220bc7-6618-8051-8dc0-ea3569f7bcf5" class="bulleted-list" dir="auto"><li style="list-style-type:square">MR and AZS has leached</li></ul><ul id="27220bc7-6618-805b-87e3-c5168d61a127" class="bulleted-list" dir="auto"><li style="list-style-type:square">Both conjugated fibers show no detectable leaching by UV-Vis spectroscopy → proving fiber stability</li></ul><ul id="27220bc7-6618-80bc-98fb-cf0c393a8018" class="bulleted-list" dir="auto"><li style="list-style-type:square">The dyes are covalently bonded to &amp; immobilized on the SiO2 fiber.</li></ul></li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="27220bc7-6618-8005-a941-d60f0b920ebd" style="display:inline-block">Discussion</h1></summary><div class="indented"><ul id="27220bc7-6618-80d2-8cf1-d1cbf63defc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AZS can produce pH-sensng fiber.</li></ul><ul id="27220bc7-6618-8072-9f7b-eef83943cced" class="bulleted-list" dir="auto"><li style="list-style-type:disc">thymolphthalein-APTES: successful esterification, but color shift is not enough for NH3 detection.</li></ul><ul id="27220bc7-6618-805c-ba69-e353a70cbcf5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cresol red &amp; bromocresol green (commercially available) are also tested. <ul id="27220bc7-6618-801e-abcf-d37da7720a6c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Failed esterification</li></ul><ul id="27220bc7-6618-8053-a447-f8011921d8b9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Explanation: property of their phenol group (discussed on mechanism level)</li></ul></li></ul><ul id="27220bc7-6618-8089-bf8b-f013a5e30d5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Application</li></ul><ul id="27220bc7-6618-803b-9112-ed96404e1d83" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limitation<ul id="27220bc7-6618-808e-98fe-f7d0aab9296c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">difficulty detecting strong alkali due to SiO2 matrix stability</li></ul><ul id="27220bc7-6618-8023-8e9a-eb098eb5d6b3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Low reactivity between phenol hydroxyl &amp; anhydride → limit the choice of dyes in building the fibers</li></ul><ul id="27220bc7-6618-8063-9700-d71964a8c910" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Viscosity not measured directly due to lack of precise viscometer → bias in reversibility data</li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="27220bc7-6618-80c3-a480-e3537a9d6037" style="display:inline-block">Conclusion</h1></summary><div class="indented"><ul id="27220bc7-6618-8060-8ed4-c5ca72434951" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Work performed<ul id="27220bc7-6618-80fd-b35d-e2e9477c0845" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Convert hydroxyl to carboxyl → connect to APTES</li></ul><ul id="27220bc7-6618-8094-86b3-d65abfbb10d4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Sol-gel preparation &amp; electrospinning → immobilize modified dyes on SiO2 fibers</li></ul><ul id="27220bc7-6618-8093-bc2e-ed50120ff1ab" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Purpose: to achieve pH testing &amp; HCl/NH3 gaseous detection</li></ul></li></ul><ul id="27220bc7-6618-806e-aff1-cb29e65a0bc2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Characterization of the fibers<ul id="27220bc7-6618-80ec-9840-e2a1e0c1f6f3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Compare pH ranges for colorimetric changes</li></ul><ul id="27220bc7-6618-805c-b81f-d5d5a0b4e152" class="bulleted-list" dir="auto"><li style="list-style-type:circle">detection in gaseous phases &amp; reversibility</li></ul><ul id="27220bc7-6618-80fb-bf87-fa0edf48c327" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Leaching performance</li></ul></li></ul><ul id="27220bc7-6618-80ed-9db8-c2e0bafd29df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">This work builds foundation for the functionalization mechanism’s future application in many fields.</li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="27220bc7-6618-8065-8da9-f94e477f5664" style="display:inline-block">Reference</h1></summary><div class="indented"><ul id="27220bc7-6618-8007-af27-e7c05e3f5a6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Style<ul id="27220bc7-6618-80c4-b08b-e03a063e527c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">American Psychological Association (APA) 7th Edition</li></ul></li></ul><ul id="27220bc7-6618-80e3-bd47-d415a59af6b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">26 articles</li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="27220bc7-6618-80ca-b219-c007a9de44fc" style="display:inline-block">Appendix</h1></summary><div class="indented"><p id="27220bc7-6618-808b-99a5-c9dc1f62c0f7" class="" dir="auto">None</p></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

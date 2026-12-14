@@ -1,0 +1,833 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Research Methods</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="26220bc7-6618-80a4-9032-c13be4d74aac" class="page sans"><header><h1 class="page-title" dir="auto">Research Methods</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="26220bc7-6618-80fd-9bee-c585a0716e2a" class="" dir="auto">请善用<code>Ctrl + F</code></p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-8040-99fd-d509064d2f51" style="display:inline-block">Action Research</h1></summary><div class="indented"><hr id="26220bc7-6618-8020-a593-ccc290d5c82a" dir="auto"/><h2 id="26220bc7-6618-8020-805e-ee7896fef0ee" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-800a-ba76-cff9c5e81dd0" class="" dir="auto">Action research is a useful way of doing research if you are a <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">practitioner</mark> who wishes to <span style="border-bottom:0.05em solid">improve your understanding of your practice</span>.</p><h2 id="26220bc7-6618-80cb-9db1-ce16da93b069" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-805f-89a4-c0b34968b612" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore</li></ul><ul id="26220bc7-6618-8064-9cf8-de39b6da7a60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain</li></ul><h2 id="26220bc7-6618-8024-808f-ce3514bc0f84" class="" dir="auto">Design</h2><ul id="26220bc7-6618-8084-9dd2-c960691bc4d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Experimental</li></ul><ul id="26220bc7-6618-8019-b792-f60de45326e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Non-experimental</li></ul><h2 id="26220bc7-6618-80c0-8565-e1b8049dd86f" class="" dir="auto">Method</h2><p id="26220bc7-6618-8022-b91f-d45d86b5fbe8" class="" dir="auto">Usually qualitative but can be quantitative</p><h2 id="26220bc7-6618-8007-a68d-df20f1c5c40b" class="" dir="auto">Examples</h2><p id="26220bc7-6618-8017-a27d-ca8fac75c96e" class="" dir="auto">(Common process: <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">Identify problem → Test solution → Evaluate → Improve</mark>)</p><ul id="26220bc7-6618-8049-82a2-e77231e2275e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Education: Teacher improves reading comprehension by testing graphic organizers, tracking student progress, and adjusting methods.</li></ul><ul id="26220bc7-6618-808e-8330-d827c7cc3162" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Healthcare: Nurse reduces medication errors by observing workflow, introducing checklists, and measuring error rates.</li></ul><ul id="26220bc7-6618-8089-b683-e8fd24551aeb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Business: Manager boosts team productivity by trialing flexible schedules, gathering feedback, and refining policies.</li></ul><ul id="26220bc7-6618-8059-8953-d6643e603b0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Community Development: Nonprofit increases food bank usage by surveying needs, piloting delivery services, and scaling what works.</li></ul><p id="26820bc7-6618-805a-ab8d-c93690a06f4d" class="" dir="auto">
+</p><figure id="26820bc7-6618-80ee-b284-e4c68f85d0b1" class="link-to-page"><a href="Research%20Methods/Action%20Research%2026820bc7661880eeb284e4c68f85d0b1.html" data-notion-page-id="26820bc7-6618-80ee-b284-e4c68f85d0b1" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Action Research</a></figure></div></details><hr id="26220bc7-6618-8029-91d8-e264208e698e" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-809f-b4a6-dda2dd979fae" style="display:inline-block">Case Study Research</h1></summary><div class="indented"><h2 id="26220bc7-6618-809c-b62e-db09472d30b5" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-80bb-82a0-f0e869131ce6" class="" dir="auto">Case study research is an in-depth investigation of a single individual, group, event, or organization to explore complex issues in real-world contexts. It is particularly useful when<span style="border-bottom:0.05em solid"> the boundaries between the phenomenon and its context are not clearly defined</span>.</p><h2 id="26220bc7-6618-8050-88ae-e67000f2f290" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-80c5-a1ad-c60b871c41e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Used to understand a phenomenon when little is known.</li></ul><ul id="26220bc7-6618-8082-98e4-d735f95e7b89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Helps uncover causal relationships or underlying principles in specific cases.</li></ul><h2 id="26220bc7-6618-80a8-a11f-f10dda11511e" class="" dir="auto">Design</h2><p id="26220bc7-6618-8069-9683-d872a3242b81" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-807c-917e-e4b9356889ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Case studies typically do not involve controlled experiments but instead<span style="border-bottom:0.05em solid"> rely on naturalistic observation and detailed analysis</span>.</li></ul><h2 id="26220bc7-6618-8004-99a3-fb283665dbee" class="" dir="auto">Method</h2><p id="26220bc7-6618-8023-bf35-c88c3fbd3812" class="" dir="auto">Usually qualitative, but can include quantitative data.</p><ul id="26220bc7-6618-80bf-83fc-de803ee60f22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Often involves interviews, observations, and document analysis (qualitative).</li></ul><ul id="26220bc7-6618-8062-a95c-ee80a4353745" class="bulleted-list" dir="auto"><li style="list-style-type:disc">May also incorporate surveys or statistical data (quantitative) in mixed-method approaches.</li></ul><h2 id="26220bc7-6618-8037-b6b1-d329f293307b" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-80c7-8256-cbcc63249bba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Business: Analyzing Tesla’s innovation strategy by examining its patents, leadership, and market disruption.</li></ul><ul id="26220bc7-6618-80eb-9a11-c7eee2af02fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Psychology: Studying Phineas Gage’s brain injury to understand frontal lobe function and personality changes.</li></ul><ul id="26220bc7-6618-80d4-80da-d52394c90288" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Education: Exploring Finland’s education system to identify policies behind its high student performance.</li></ul><ul id="26220bc7-6618-80f0-b2bb-c81702305441" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Healthcare: Investigating a rare disease patient’s treatment journey to improve diagnostic protocols.</li></ul><p id="26820bc7-6618-80c3-b14b-e413c20d3acf" class="" dir="auto">
+</p><figure id="26820bc7-6618-8072-8fca-dd5a01ff9976" class="link-to-page"><a href="Research%20Methods/Case%20Study%20Research%2026820bc7661880728fcadd5a01ff9976.html" data-notion-page-id="26820bc7-6618-8072-8fca-dd5a01ff9976" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Case Study Research</a></figure></div></details><hr id="26220bc7-6618-80e3-ba15-f5e98ad00cc6" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-800e-a424-f9b4066e94ac" style="display:inline-block">Casual-Comparative Research</h1></summary><div class="indented"><hr id="26220bc7-6618-8066-915f-c27a742872f9" dir="auto"/><h2 id="26220bc7-6618-807f-ad66-d83b30073734" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-80ff-b53d-f7de8f8456a6" class="" dir="auto">Casual-comparative research (also called ex post facto research) examines <span style="border-bottom:0.05em solid">potential cause-and-effect relationships</span> by comparing groups where <span style="border-bottom:0.05em solid">the independent variable has already occurred</span>. It is used when <span style="border-bottom:0.05em solid">experimental manipulation is not possible</span>.</p><h2 id="26220bc7-6618-80b3-965d-e16f2210f501" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-8076-afc1-f05391687f0f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain</li></ul><p id="26220bc7-6618-8097-b45b-d7f120e2f627" class="" dir="auto">Focuses on identifying possible causal relationships after the fact, rather than exploring new phenomena or creating interventions.</p><h2 id="26220bc7-6618-802e-911a-eb98823e3752" class="" dir="auto">Design</h2><p id="26220bc7-6618-800e-a341-c60123007930" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-8051-94d7-d390d18c7841" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Since the researcher does not manipulate the independent variable (it has already occurred), this design relies on <span style="border-bottom:0.05em solid">comparing pre-existing groups</span>.</li></ul><h2 id="26220bc7-6618-8038-8c63-f0ddea374ccc" class="" dir="auto">Method</h2><p id="26220bc7-6618-8028-b143-fa42bf150c09" class="" dir="auto">Usually <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">quantitative</mark></p><ul id="26220bc7-6618-8054-94b8-fac2d830209c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Involves statistical analysis to compare groups and infer possible causes (e.g., t-tests, ANOVA).</li></ul><ul id="26220bc7-6618-804d-be40-c6fb39423782" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Can sometimes include qualitative elements for deeper context, but primarily quantitative.</li></ul><h2 id="26220bc7-6618-80d5-a44b-cbb1c4bf9e56" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-802f-bfa1-d32b50c516be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sociology: Studying crime rates in neighborhoods with vs. without community policing programs.</li></ul><ul id="26220bc7-6618-8047-b15f-cae2969de607" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Environmental Science: Analyzing coral reef health near industrialized coasts vs. protected marine areas.</li></ul><p id="26820bc7-6618-8025-8628-e99de9bd10ef" class="" dir="auto">
+</p><figure id="26820bc7-6618-805a-a5f1-d13a5b85bc35" class="link-to-page"><a href="Research%20Methods/Casual%20Comparative%20Research%2026820bc76618805aa5f1d13a5b85bc35.html" data-notion-page-id="26820bc7-6618-805a-a5f1-d13a5b85bc35" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Casual Comparative Research</a></figure></div></details><hr id="26220bc7-6618-8042-a847-e0aa470ba5c2" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-80b5-a7d2-c772cdd95d10" style="display:inline-block">Content Analysis</h1></summary><div class="indented"><hr id="26220bc7-6618-80d1-9dbf-cd0aa8aa6aae" dir="auto"/><h2 id="26220bc7-6618-8061-9606-e4544fe122c9" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-809d-ba20-fd3a113cd424" class="" dir="auto">Content analysis is a systematic research method used to analyze and interpret <span style="border-bottom:0.05em solid">the meaning of textual, visual, or audio communication</span>. It helps identify patterns, themes, biases, or trends within <span style="border-bottom:0.05em solid">qualitative or quantitative data</span>.</p><h2 id="26220bc7-6618-800a-8346-da2353e86e61" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-8041-8fd3-ea296fa1209b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Uncovers recurring themes, language use, or cultural trends in data.</li></ul><ul id="26220bc7-6618-807c-a501-f58ffac72f4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Tests hypotheses about communication patterns, representations, or media effects.</li></ul><h2 id="26220bc7-6618-8045-a43a-fd27b821072f" class="" dir="auto">Design</h2><p id="26220bc7-6618-80e9-8541-c61369d76aad" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-8012-9cb5-f0b63f8e6c8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Researchers observe and categorize existing content without manipulation (e.g., news articles, social media posts, speeches).</li></ul><h2 id="26220bc7-6618-8098-b8ae-d7d82301fa01" class="" dir="auto">Method</h2><p id="26220bc7-6618-80a7-8617-ddc397d037d4" class="" dir="auto">Qualitative or quantitative</p><ul id="26220bc7-6618-8005-9938-e89318f49d0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qualitative: Focuses on interpreting meanings, contexts, and narratives (e.g., thematic analysis).</li></ul><ul id="26220bc7-6618-8082-a7ef-f7e870475897" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Quantitative: Counts and statistically analyzes word frequencies, categories, or coded variables.</li></ul><h2 id="26220bc7-6618-8069-b354-d1a6c8c52da9" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-8067-9db1-dafd98942d05" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Media Studies: Analyzing gender stereotypes in 100 Disney films by coding character dialogues and roles.</li></ul><ul id="26220bc7-6618-80f9-93da-f8a32451d23e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Political Science: Tracking framing of climate change in presidential speeches (2010–2024) to identify partisan language patterns.</li></ul><ul id="26220bc7-6618-806e-aa61-fedff34e156c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Historical Research: Studying propaganda techniques in WWII posters through visual symbolism and text analysis.</li></ul><p id="26820bc7-6618-80f7-8582-f78caf17f1e5" class="" dir="auto">
+</p><figure id="26820bc7-6618-80d1-a6ee-cdca2ee46c8f" class="link-to-page"><a href="Research%20Methods/Content%20Analysis%2026820bc7661880d1a6eecdca2ee46c8f.html" data-notion-page-id="26820bc7-6618-80d1-a6ee-cdca2ee46c8f" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Content Analysis</a></figure></div></details><hr id="26220bc7-6618-80d0-b676-fde19d847ad9" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-80f7-9685-fb18ac47fcf7" style="display:inline-block">Correlational Research</h1></summary><div class="indented"><hr id="26220bc7-6618-80f6-b201-f8de11234b2a" dir="auto"/><h2 id="26220bc7-6618-80e7-a60d-dd9de22d4701" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-801d-a0d9-fcb32655515a" class="" dir="auto">Correlational research examines the <span style="border-bottom:0.05em solid">relationship between two or more variables</span> to determine if a statistical association exists, <span style="border-bottom:0.05em solid">without implying causation</span>. It helps identify patterns and <span style="border-bottom:0.05em solid">predict outcomes</span>.</p><h2 id="26220bc7-6618-8037-9375-d7b1466b6613" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-804f-8a0c-f690da58ae0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Uncovers potential relationships between variables.</li></ul><ul id="26220bc7-6618-80cc-86a5-eb9591a18a28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Tests hypotheses about how variables may be related.</li></ul><h2 id="26220bc7-6618-8008-beb3-cedd022dfb7e" class="" dir="auto">Design</h2><p id="26220bc7-6618-8063-9d85-ccb7b01a1e11" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-80c9-b41f-cda396069cc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Variables are measured as they naturally occur, with no manipulation by the researcher.</li></ul><h2 id="26220bc7-6618-805c-ad0a-ecb008aafffd" class="" dir="auto">Method</h2><p id="26220bc7-6618-80d4-bff9-d23a535cde30" class="" dir="auto">Quantitative</p><ul id="26220bc7-6618-80ac-8f7c-d4e7df76add9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses statistical analysis (e.g., Pearson’s r, regression) to measure the strength and direction of relationships.</li></ul><ul id="26220bc7-6618-80bb-832c-d7fef4d910a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qualitative data is rarely used, but may supplement findings in mixed-methods designs.</li></ul><h2 id="26220bc7-6618-8049-be36-ea080f997cc0" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-8042-baf5-ea0f286e5624" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Psychology: Linking social media use and self-esteem scores in teens (without claiming causation).</li></ul><ul id="26220bc7-6618-8000-97ca-e1b8a548a57e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sports Science: Relationship between athletes’ sleep duration and sprint performance times.</li></ul><ul id="26220bc7-6618-803d-b53a-d601bac0341d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Neuroscience: Association between meditation frequency and gray matter density in brain scans.</li></ul><ul id="26220bc7-6618-8064-a755-e37851914b94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Music Therapy: Correlation between music tempo preferences and patients’ anxiety reduction levels.</li></ul><p id="26820bc7-6618-8069-a0c9-e62fe5362d00" class="" dir="auto">
+</p><figure id="26820bc7-6618-80b2-b2ba-d3137a96a327" class="link-to-page"><a href="Research%20Methods/Correlational%20Research%2026820bc7661880b2b2bad3137a96a327.html" data-notion-page-id="26820bc7-6618-80b2-b2ba-d3137a96a327" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Correlational Research</a></figure></div></details><hr id="26220bc7-6618-802e-8c2c-f568f0d6319a" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-8082-9057-caaf3272b8d7" style="display:inline-block">Critical Incident Technique</h1></summary><div class="indented"><hr id="26220bc7-6618-8038-8301-eaf90d98da86" dir="auto"/><h2 id="26220bc7-6618-80f3-9a19-e378d82090bd" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-805c-82c8-cbdff80a97eb" class="" dir="auto">The critical incident technique is a <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">qualitative</mark> research method that <span style="border-bottom:0.05em solid">collects and analyzes significant events (&quot;critical incidents&quot;) to understand behaviors, decisions, or outcomes in a specific context</span>. It is widely used in psychology, organizational studies, and education to identify effective or problematic practices.</p><h2 id="26220bc7-6618-8007-811a-fd2d0c3497e5" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-80e3-aea7-f8c3501a9b8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Uncovers key behaviors or factors that influence <span style="border-bottom:0.05em solid">success or failure in a given situation</span>.</li></ul><ul id="26220bc7-6618-802b-9e0a-d89fa7112dc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Helps understand why certain incidents had significant impacts.</li></ul><h2 id="26220bc7-6618-8083-9fa1-c6e7f0c35f28" class="" dir="auto">Design</h2><p id="26220bc7-6618-808f-93c5-fc67c38ee67b" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-809a-902b-f1d70be1dcaf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relies on <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">retrospective</mark> accounts or observations of <span style="border-bottom:0.05em solid">real-life events without manipulation</span>.</li></ul><h2 id="26220bc7-6618-8069-b648-f2dccc843e03" class="" dir="auto">Method</h2><p id="26220bc7-6618-80c9-a051-c2a10c7b938e" class="" dir="auto">Primarily qualitative</p><ul id="26220bc7-6618-80a6-b452-e13c10e2a1cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Involves in-depth interviews, observations, or written accounts to analyze incidents.</li></ul><ul id="26220bc7-6618-80f5-b17d-cd0345ff9bd6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Can incorporate quantitative elements (e.g., <span style="border-bottom:0.05em solid">frequency counts</span> of incidents) in mixed-method approaches.</li></ul><h2 id="26220bc7-6618-805b-bda1-fa291a7d0caf" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-8022-a387-e02088e3e41f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Education: Examining &quot;turning point&quot; moments in teacher-student interactions that boosted learning outcomes.</li></ul><ul id="26220bc7-6618-80b8-8a3d-c250a22eddc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Healthcare: Identifying communication breakdowns in emergency rooms through staff interviews about critical patient cases.</li></ul><ul id="26220bc7-6618-809e-9e31-e87bb08bac59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cyber Security: Investigating security breaches via employee accounts of phishing attack responses.</li></ul><p id="26820bc7-6618-809c-96cd-c36b4884c458" class="" dir="auto">
+</p><figure id="26820bc7-6618-808a-88b0-d8f0fb940e03" class="link-to-page"><a href="Research%20Methods/Critical%20Incident%20Technique%2026820bc76618808a88b0d8f0fb940e03.html" data-notion-page-id="26820bc7-6618-808a-88b0-d8f0fb940e03" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Critical Incident Technique</a></figure></div></details><hr id="26220bc7-6618-803c-922f-eec567fa4493" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-8052-97ea-f4010f3f2e7f" style="display:inline-block">Delphi Research</h1></summary><div class="indented"><hr id="26220bc7-6618-8078-a26b-cae71f92a2d1" dir="auto"/><h2 id="26220bc7-6618-8016-abb2-f9032dc2dbff" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-80d3-a49f-eb9e9f9e814d" class="" dir="auto">Delphi research is a structured, iterative method that <span style="border-bottom:0.05em solid">gathers expert opinions to achieve consensus on complex issues or forecast future trends</span>. It is particularly useful when <span style="border-bottom:0.05em solid">objective data is limited</span> or when <span style="border-bottom:0.05em solid">geographical dispersion of experts</span> makes face-to-face collaboration difficult.</p><h2 id="26220bc7-6618-808e-9137-f57c97839c31" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-8070-adfe-f61edae75934" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Identifies diverse perspectives on <span style="border-bottom:0.05em solid">uncertain or complex</span> topics.</li></ul><ul id="26220bc7-6618-80f1-ba10-ce1adb29095b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Clarifies reasons behind expert judgments.</li></ul><ul id="26220bc7-6618-80b3-a290-c96ea6dc4a02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Create: Develops <span style="border-bottom:0.05em solid">consensus-based solutions</span> or <span style="border-bottom:0.05em solid">forecasts</span>.</li></ul><h2 id="26220bc7-6618-804d-a950-d9df26b940cc" class="" dir="auto">Design</h2><p id="26220bc7-6618-804b-a097-d35108d56ed0" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-80af-aa1e-fd14479033d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relies on <span style="border-bottom:0.05em solid">multiple rounds</span> of questionnaires or surveys with controlled feedback, without variable manipulation.</li></ul><h2 id="26220bc7-6618-8007-899f-c27b59b1aed1" class="" dir="auto">Method</h2><p id="26220bc7-6618-80c0-b7ce-f0ae952b4c6a" class="" dir="auto">Primarily qualitative (expert judgments), but can incorporate quantitative analysis (e.g., statistical consensus measures).</p><h2 id="26220bc7-6618-809f-93b5-c0ec6bbe23c1" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-80e6-ac21-d95da3d8933c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Technology Forecasting: Predicting AI adoption barriers in education through iterative expert surveys.</li></ul><ul id="26220bc7-6618-80f4-bdae-fbf01de466e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Healthcare Policy: Consensus-building among 50 experts on future pandemic preparedness strategies.</li></ul><ul id="26220bc7-6618-8040-9c7e-e739fce19340" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Disaster Management: Identifying key priorities for earthquake response plans with geologists and emergency responders.</li></ul><ul id="26220bc7-6618-80ec-a54e-ed81dd08d3ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Education Reform: Prioritizing 21st-century skills for school curricula via multi-round teacher/administrator input.</li></ul><p id="26820bc7-6618-8027-9abc-d1db42552ded" class="" dir="auto">
+</p><figure id="26820bc7-6618-80a7-bd0c-ee4a14827345" class="link-to-page"><a href="Research%20Methods/Delphi%20Research%2026820bc7661880a7bd0cee4a14827345.html" data-notion-page-id="26820bc7-6618-80a7-bd0c-ee4a14827345" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Delphi Research</a></figure></div></details><hr id="26220bc7-6618-805b-b217-c172213dcf70" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-8064-a3fd-e5a451300035" style="display:inline-block">Descriptive Research</h1></summary><div class="indented"><hr id="26220bc7-6618-8038-91b2-cb16f3e3b52f" dir="auto"/><h2 id="26220bc7-6618-8085-833c-e824aeef2fde" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-80ba-b05c-fdbd57e0b31d" class="" dir="auto">Descriptive research systematically observes and documents characteristics, behaviors, or phenomena as they naturally occur, without influencing variables. It provides a snapshot of &quot;what is&quot; <span style="border-bottom:0.05em solid">rather than &quot;why&quot; or &quot;how&quot;</span>.</p><h2 id="26220bc7-6618-80cb-8aeb-c27e8844cbe6" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-8030-958d-fbbffe586bba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Primarily used to describe patterns, frequencies, or trends in data.</li></ul><h2 id="26220bc7-6618-8003-9982-e4a562e7b0d3" class="" dir="auto">Design</h2><p id="26220bc7-6618-80bf-b39a-caa4ca642eea" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-80a3-b58b-fa49edfed3ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No manipulation of variables; focuses on observation and measurement.</li></ul><h2 id="26220bc7-6618-80bc-a6c3-cf4ee23c3f65" class="" dir="auto">Method</h2><p id="26220bc7-6618-80cd-9639-e50aabadfaa2" class="" dir="auto">Can be qualitative or quantitative</p><ul id="26220bc7-6618-80a6-b8b0-db02dba1c1c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qualitative: Case studies, open-ended interviews, or ethnographic observations.</li></ul><ul id="26220bc7-6618-8029-9803-c78f7f9ebc79" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Quantitative: Surveys, observational checklists, or statistical analyses (e.g., census data).</li></ul><h2 id="26220bc7-6618-809d-96ef-e12d420c7741" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-80d7-9cab-ecff4fdb3c43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Political Science: Mapping voter turnout by demographic in the 2024 election.</li></ul><ul id="26220bc7-6618-80b2-8bd9-c046570f214c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Linguistics: Documenting dialect variations in rural vs. urban speech samples.</li></ul><ul id="26220bc7-6618-80ee-b26b-d9839a698c63" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sports Science: Recording average heart rates of marathon runners by age/gender.</li></ul><ul id="26220bc7-6618-8085-8bde-c527a4127c3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Astronomy: Charting seasonal visibility of Jupiter’s moons with amateur telescopes.</li></ul><p id="26820bc7-6618-80da-ad79-fed732777656" class="" dir="auto">
+</p><figure id="26820bc7-6618-8022-981f-da4ea3ed9b7b" class="link-to-page"><a href="Research%20Methods/Descriptive%20Research%2026820bc766188022981fda4ea3ed9b7b.html" data-notion-page-id="26820bc7-6618-8022-981f-da4ea3ed9b7b" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Descriptive Research</a></figure></div></details><hr id="26220bc7-6618-8051-bb6c-cfee3e1dbe53" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-80cc-b44c-f187784dfe59" style="display:inline-block">Ethnographic Research</h1></summary><div class="indented"><hr id="26220bc7-6618-8053-a516-da8d597fa031" dir="auto"/><h2 id="26220bc7-6618-8073-b83b-eb3993353338" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-801c-ae0d-f7994aacc7b0" class="" dir="auto">Ethnographic research is an in-depth qualitative method that <span style="border-bottom:0.05em solid">studies cultures, communities, or social groups</span> through immersive observation and participation. It aims to understand behaviors, beliefs, and interactions within their natural context.</p><h2 id="26220bc7-6618-8012-a11f-d24e5819122f" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-809e-b596-dc503aebead3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Uncovers cultural norms, social dynamics, and lived experiences.</li></ul><ul id="26220bc7-6618-807c-8463-c92942dfbef7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Interprets the meanings behind observed behaviors and practices.</li></ul><h2 id="26220bc7-6618-8081-a912-f6409d83646b" class="" dir="auto">Design</h2><p id="26220bc7-6618-80af-a5bb-f0aac37469e9" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-8041-a0aa-dad03260382e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Naturalistic setting with no manipulation of variables; focuses on real-world observations.</li></ul><h2 id="26220bc7-6618-809a-972c-fe145948cbcf" class="" dir="auto">Method</h2><p id="26220bc7-6618-80b5-8ac8-f3d0aaefea7a" class="" dir="auto">Primarily qualitative</p><ul id="26220bc7-6618-806f-ab2b-cb40c6e177fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses participant observation, interviews, field notes, and artifact analysis.</li></ul><ul id="26220bc7-6618-8003-819c-e08b3174d13f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Rarely quantitative, but may incorporate basic counts or surveys in mixed-methods approaches.</li></ul><h2 id="26220bc7-6618-8006-b607-cc1950cf966b" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-80ae-8145-ce68b5f38d4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sociology: Documenting street vendor networks in Mexico City to map informal economic survival strategies.</li></ul><ul id="26220bc7-6618-8075-9ed3-faafeb506d4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Consumer Behavior: Participating in sneaker collector meetups to understand subculture values driving resale markets.</li></ul><ul id="26220bc7-6618-800c-9067-d52b0b72dc83" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Education: Embedding in a high school classroom to study how teens use slang to negotiate social status.</li></ul><ul id="26220bc7-6618-8054-813d-e2c6e71a9995" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cultural Anthropology: Living with a remote Indigenous tribe for 6 months to document rituals and social hierarchies.</li></ul><p id="26820bc7-6618-805a-821e-d1e467303a8d" class="" dir="auto">
+</p><figure id="26820bc7-6618-808f-a1bf-df2b1f8b2e63" class="link-to-page"><a href="Research%20Methods/Ethnographic%20Research%2026820bc76618808fa1bfdf2b1f8b2e63.html" data-notion-page-id="26820bc7-6618-808f-a1bf-df2b1f8b2e63" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Ethnographic Research</a></figure></div></details><hr id="26220bc7-6618-8011-b4d4-d3be1c172e77" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-80e8-b632-fde22f77355a" style="display:inline-block">Experimental Research</h1></summary><div class="indented"><hr id="26220bc7-6618-80b1-a749-dd11f6161597" dir="auto"/><h2 id="26220bc7-6618-80e5-a9c1-ecb772a897c4" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-8070-bf2c-d0bba95a7601" class="" dir="auto">Experimental research is a scientific approach that investigates cause-and-effect relationships by <span style="border-bottom:0.05em solid">manipulating one or more independent variables</span> and observing their impact on dependent variables under controlled conditions.</p><h2 id="26220bc7-6618-8010-a82f-c1784a2a4de1" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-8000-8a70-c8d9134c4d03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Primarily used to establish causal relationships and test hypotheses.</li></ul><h2 id="26220bc7-6618-80d6-899b-f5946b246e3a" class="" dir="auto">Design</h2><p id="26220bc7-6618-8020-885e-ef1f3f5f35b0" class="" dir="auto">Experimental</p><ul id="26220bc7-6618-80c5-b6b1-d32bc7974135" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Involves controlled manipulation of variables, random assignment, and comparison groups (e.g., randomized controlled trials).</li></ul><h2 id="26220bc7-6618-802f-8811-c64826f73094" class="" dir="auto">Method</h2><p id="26220bc7-6618-8047-88fa-ed8ce819d933" class="" dir="auto">Primarily quantitative</p><ul id="26220bc7-6618-8002-a652-cdc2de4c03e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relies on statistical analysis to measure outcomes (e.g., t-tests, ANOVA).</li></ul><ul id="26220bc7-6618-8088-bd20-d90fb3b9303a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qualitative data may supplement findings but is not the primary focus.</li></ul><h2 id="26220bc7-6618-800e-bd79-e4075c9c5cd6" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-807d-b5c5-ce95abbeab7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Medicine: Testing a new drug’s effectiveness by randomly assigning patients to treatment/placebo groups.</li></ul><ul id="26220bc7-6618-80e6-b5dd-d5a9767487dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Engineering: Assessing battery life in smartphones with/without a new cooling system.</li></ul><ul id="26220bc7-6618-80d1-ae7c-d12e408c668e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Education: Evaluating a new math curriculum by randomly assigning it to half of classrooms.</li></ul><p id="26920bc7-6618-805c-b864-da145b945ad6" class="" dir="auto">
+</p><figure id="26920bc7-6618-8078-8447-e04a2b10b997" class="link-to-page"><a href="Research%20Methods/Experimental%20Research%2026920bc7661880788447e04a2b10b997.html" data-notion-page-id="26920bc7-6618-8078-8447-e04a2b10b997" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Experimental Research</a></figure></div></details><hr id="26220bc7-6618-80c8-a84f-e56129057db7" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-8063-a7a2-ef8f3152f09c" style="display:inline-block">Grounded Theory Research</h1></summary><div class="indented"><hr id="26220bc7-6618-80b9-a5b1-d724afe4e836" dir="auto"/><h2 id="26220bc7-6618-80d5-9d75-d92103bb9ced" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-8018-bda2-fab67bc2fa28" class="" dir="auto">Grounded theory is a systematic qualitative methodology that <span style="border-bottom:0.05em solid">generates theories through iterative data collection and analysis</span>. It focuses on developing conceptual frameworks directly &quot;grounded&quot; in empirical evidence rather than testing pre-existing hypotheses.</p><h2 id="26220bc7-6618-80c4-a30c-e6f876de9cc9" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-807b-8418-d3c16f432cfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Uncovers social processes and patterns in data.</li></ul><ul id="26220bc7-6618-803a-ac45-d2fc4f4c7748" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Create: Develops new theoretical models explaining observed phenomena.</li></ul><h2 id="26220bc7-6618-806f-bd53-d684e9981ff5" class="" dir="auto">Design</h2><p id="26220bc7-6618-8056-8983-d5a38bc6aa16" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-8092-8959-cda1e94c08b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Emergent design evolves during the study with no variable manipulation.</li></ul><h2 id="26220bc7-6618-8077-b8d4-dff55957f336" class="" dir="auto">Method</h2><p id="26220bc7-6618-80a6-a6ba-c8acf737734f" class="" dir="auto">Qualitative</p><ul id="26220bc7-6618-8034-a2c1-d05a3f2020cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses constant comparative analysis, coding (open/axial/selective), and theoretical sampling.</li></ul><ul id="26220bc7-6618-802d-808a-ff5a66c478bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">While primarily qualitative, may incorporate quantitative elements in mixed-methods adaptations.</li></ul><h2 id="26220bc7-6618-8087-bba7-feb2dd25e9a6" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-809c-ac48-e9a2d2acb2bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Technology: Creating a theory of AI trust adoption through analysis of user feedback forums.</li></ul><ul id="26220bc7-6618-8002-8041-eb466dde1df1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Education: Generating a framework for teacher resilience based on stories from high-turnover schools.</li></ul><ul id="26220bc7-6618-8071-a941-f61c2aa4f890" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sociology: Building a model of &quot;digital nomad&quot; identity formation from traveler narratives.</li></ul><p id="26820bc7-6618-806b-b1d4-d5e292191a92" class="" dir="auto">
+</p><figure id="26820bc7-6618-8087-80ee-f5966ab493a9" class="link-to-page"><a href="Research%20Methods/Grounded%20Theory%20Research%2026820bc76618808780eef5966ab493a9.html" data-notion-page-id="26820bc7-6618-8087-80ee-f5966ab493a9" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Grounded Theory Research</a></figure></div></details><hr id="26220bc7-6618-80dc-810e-d37d279298d2" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-8018-91dd-d23ed3393e6f" style="display:inline-block">Hermeneutic Research</h1></summary><div class="indented"><hr id="26220bc7-6618-8034-956f-dd65a2ac6de1" dir="auto"/><h2 id="26220bc7-6618-80a7-a050-ff17fc76046e" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-8004-99d9-d7d21ed38554" class="" dir="auto">Hermeneutic research is an interpretive qualitative approach focused on <span style="border-bottom:0.05em solid">understanding the meaning behind human experiences, texts, or cultural artifacts</span>. Rooted in philosophy, it emphasizes the contextual and subjective nature of interpretation.</p><h2 id="26220bc7-6618-80f6-a7bc-c163fa32dda7" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-80ba-a277-ef65a1f3b1ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Uncovers deeper meanings and perspectives in texts or human phenomena.</li></ul><ul id="26220bc7-6618-8010-99c3-f33fdb0bd59d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Interprets <span style="border-bottom:0.05em solid">how meaning is constructed within specific contexts</span>.</li></ul><h2 id="26220bc7-6618-8056-98b3-d11c04bf770e" class="" dir="auto">Design</h2><p id="26220bc7-6618-800b-9a41-e4a277f1dfe9" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-80f3-af10-e2a8f7fc9861" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Analyzes existing texts, narratives, or communications without manipulation.</li></ul><h2 id="26220bc7-6618-8023-91af-cd27b9913907" class="" dir="auto">Method</h2><p id="26220bc7-6618-8028-bfc5-e6293ef4b47d" class="" dir="auto"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background">Qualitative</mark></p><ul id="26220bc7-6618-80b3-8b79-c12598e443a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Involves iterative interpretation of texts, dialogues, or symbolic content.</li></ul><ul id="26220bc7-6618-804c-8dae-ff8892105610" class="bulleted-list" dir="auto"><li style="list-style-type:disc">While fundamentally qualitative, may integrate quantitative elements in mixed-method studies (e.g., quantifying thematic frequencies).</li></ul><h2 id="26220bc7-6618-80a6-9fe2-e2f83ba3a3a9" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-80bf-ac0d-e82d4ec9a175" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Literature: Interpreting hidden cultural critiques in 19th-century novels through textual analysis.</li></ul><ul id="26220bc7-6618-80be-b241-fbde841eea55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Law: Analyzing judicial biases by examining how judges interpret &quot;reasonable doubt&quot; in rulings.</li></ul><ul id="26220bc7-6618-8052-b9f5-fbd98736ab9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Theology: Unpacking layers of meaning in religious scriptures across historical contexts.</li></ul><ul id="26220bc7-6618-808a-aaba-d8aa82efb8a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Art History: Decoding symbolic meanings in Renaissance paintings through artist diaries and patronage records.</li></ul><p id="26920bc7-6618-80a4-8209-d068e930f24d" class="" dir="auto">
+</p><figure id="26920bc7-6618-80d0-a823-dc40c58b4867" class="link-to-page"><a href="Research%20Methods/Hermeneutic%20Research%2026920bc7661880d0a823dc40c58b4867.html" data-notion-page-id="26920bc7-6618-80d0-a823-dc40c58b4867" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Hermeneutic Research</a></figure></div></details><hr id="26220bc7-6618-8083-9a50-f709403e0500" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-8063-b952-cfcb33959ebc" style="display:inline-block">Historical Research</h1></summary><div class="indented"><hr id="26220bc7-6618-80aa-8182-da4640615793" dir="auto"/><h2 id="26220bc7-6618-8017-babc-cc428db7a019" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-80ff-bcef-fb7694a44b4b" class="" dir="auto">Historical research systematically examines past events, developments, or phenomena to <span style="border-bottom:0.05em solid">understand their causes, effects, and significance</span>. It relies on primary and secondary sources to reconstruct and interpret history accurately.</p><h2 id="26220bc7-6618-8066-b800-d3387dd5b68c" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-8017-843e-e885b40e8cf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Investigates past events to uncover patterns or forgotten narratives.</li></ul><ul id="26220bc7-6618-801b-96ff-df57a8f4c011" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Analyzes causal relationships or contextual factors shaping historical outcomes.</li></ul><h2 id="26220bc7-6618-80d2-b24b-d68ae38d2e12" class="" dir="auto">Design</h2><p id="26220bc7-6618-8004-9962-fd57ac62349e" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-80a6-8b4c-d584a1b648b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No manipulation of variables; focuses on analyzing existing records and artifacts.</li></ul><h2 id="26220bc7-6618-8051-9ce1-c95d9b493c51" class="" dir="auto">Method</h2><p id="26220bc7-6618-8052-ad60-cd4a8235d4e5" class="" dir="auto">Primarily qualitative</p><ul id="26220bc7-6618-8074-b3eb-ec8a4b89f726" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses document analysis, archival research, and critical interpretation of sources.</li></ul><ul id="26220bc7-6618-8041-b5a8-f902f1a8fe5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">May incorporate quantitative elements (e.g., statistical analysis of census data) in mixed-methods approaches.</li></ul><h2 id="26220bc7-6618-801f-ac86-d493b8e3fa62" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-80bc-8e4e-f2bedd2c5590" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Medical History: Investigating the 1918 flu pandemic’s impact on public health policies through newspaper archives.</li></ul><ul id="26220bc7-6618-8057-a3c1-cef7a45be96b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Economic History: Examining Great Depression bank records to identify causes of financial collapses.</li></ul><ul id="26220bc7-6618-80f7-9e07-ef5c4542c861" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Social History: Reconstructing daily life in Victorian London using diaries, census data, and court records.</li></ul><ul id="26220bc7-6618-807a-a03b-d5068530d15a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Environmental History: Mapping deforestation patterns in the Amazon using colonial land surveys and satellite imagery.</li></ul><p id="26920bc7-6618-8012-83dd-f54efdc32b0a" class="" dir="auto">
+</p><figure id="26920bc7-6618-8015-96ec-f78e6fc44fb2" class="link-to-page"><a href="Research%20Methods/Historical%20Research%2026920bc76618801596ecf78e6fc44fb2.html" data-notion-page-id="26920bc7-6618-8015-96ec-f78e6fc44fb2" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Historical Research</a></figure></div></details><hr id="26220bc7-6618-80e4-a6c5-d90c0363f8e0" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-800e-9984-c26271c2efec" style="display:inline-block">Meta-Analysis Research</h1></summary><div class="indented"><hr id="26220bc7-6618-8036-8d5a-c038fc81471e" dir="auto"/><h2 id="26220bc7-6618-80b6-b4c7-eba78c6ba420" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-8076-b6d4-ddfcfb026283" class="" dir="auto">Meta-analysis is a statistical method that systematically combines and analyzes data from multiple independent studies on the same topic to identify patterns, derive overall conclusions, and <span style="border-bottom:0.05em solid">assess the strength of evidence</span>.</p><h2 id="26220bc7-6618-8029-8152-c5c2d76a1f05" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-809f-930c-cc13f490decd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Focuses on synthesizing existing research findings to <span style="border-bottom:0.05em solid">draw more powerful, evidence-based conclusions</span>.</li></ul><h2 id="26220bc7-6618-80b9-8c59-edb998d2dfc6" class="" dir="auto">Design</h2><p id="26220bc7-6618-8084-94ce-c4a92c3f7e55" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-80e0-8a83-f0900db4bc10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Analyzes previously collected data from various studies without new variable manipulation.</li></ul><h2 id="26220bc7-6618-8023-9203-c38030df01d3" class="" dir="auto">Method</h2><p id="26220bc7-6618-803c-ac4b-de4c029dafed" class="" dir="auto">Quantitative</p><ul id="26220bc7-6618-8088-b1a5-f48e0a8e9e44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses statistical techniques to aggregate effect sizes, test heterogeneity, and identify trends across studies.</li></ul><ul id="26220bc7-6618-804f-b721-fda887fdcada" class="bulleted-list" dir="auto"><li style="list-style-type:disc">While primarily quantitative, may include qualitative elements in mixed-methods systematic reviews.</li></ul><h2 id="26220bc7-6618-8017-8b13-fd6a748b7819" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-80aa-b3fd-d9bf2907f7a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Economics: Evaluating 200 datasets to quantify the relationship between minimum wage hikes and employment rates.</li></ul><ul id="26220bc7-6618-8055-b26d-ed1f0aff7161" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Medicine: Pooling data from 50 clinical trials to determine the overall effectiveness of antidepressants.</li></ul><ul id="26220bc7-6618-80e7-9b3e-d1a8dfbb55f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Psychology: Synthesizing 120 studies on the impact of mindfulness therapy on anxiety levels.</li></ul><p id="26a20bc7-6618-8085-bfbd-c91bb9a06700" class="" dir="auto">
+</p><figure id="26a20bc7-6618-80f0-9b3e-e287ed6e1c31" class="link-to-page"><a href="Research%20Methods/Meta-Analysis%20Research%2026a20bc7661880f09b3ee287ed6e1c31.html" data-notion-page-id="26a20bc7-6618-80f0-9b3e-e287ed6e1c31" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Meta-Analysis Research</a></figure></div></details><hr id="26220bc7-6618-80c6-923b-feb3ab5ba2a0" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-80d4-9aff-d25b26087fcb" style="display:inline-block">Narrative Research</h1></summary><div class="indented"><hr id="26220bc7-6618-8029-a4f8-f56502c0454d" dir="auto"/><h2 id="26220bc7-6618-8063-b21c-e33345a7d7f5" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-8068-ad0f-cc229e4d9412" class="" dir="auto">Narrative research is a qualitative approach that focuses on collecting and analyzing stories or personal accounts to <span style="border-bottom:0.05em solid">understand human experiences, identities, and cultural meanings</span>. It examines how individuals construct and communicate their lived experiences through storytelling.</p><h2 id="26220bc7-6618-8027-8c06-f6f93bfb7296" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-80a4-bf3c-e1f5afe7bd47" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Uncovers personal perspectives, life histories, and cultural narratives.</li></ul><ul id="26220bc7-6618-8087-aa50-f9d7aaa10b32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Interprets how individuals <span style="border-bottom:0.05em solid">make sense of their experiences</span> through storytelling.</li></ul><h2 id="26220bc7-6618-80ee-81a5-c6755cd3e5bf" class="" dir="auto">Design</h2><p id="26220bc7-6618-80e0-b33a-c48a52ecbe97" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-806b-94a4-df86105475ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No manipulation of variables; relies on naturally occurring narratives (e.g., interviews, diaries, oral histories).</li></ul><h2 id="26220bc7-6618-8019-8aab-f22849727b01" class="" dir="auto">Method</h2><p id="26220bc7-6618-80aa-acaa-c8600f64c164" class="" dir="auto">Qualitative</p><ul id="26220bc7-6618-800c-a7a6-ebaa87c3a1ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses thematic analysis, structural analysis, or dialogic/performance analysis of narratives.</li></ul><ul id="26220bc7-6618-8024-8a6f-ddbb727fe2da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">While primarily qualitative, may incorporate basic quantitative elements (e.g., frequency of narrative themes) in mixed-methods designs.</li></ul><h2 id="26220bc7-6618-80d6-b026-cddc2c4652be" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-8035-8f0f-e2e10e1dbc21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Psychology: Exploring trauma recovery through survivors’ personal storytelling.</li></ul><ul id="26220bc7-6618-806a-baab-ecfaa0997825" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sociology: Studying immigrant family stories to map cultural adaptation challenges.</li></ul><ul id="26220bc7-6618-8061-b5d7-e539217f0b0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Anthropology: Preserving indigenous oral histories to decode cultural identity shifts.</li></ul><p id="26f20bc7-6618-8041-b250-dfe5a5dd5285" class="" dir="auto">
+</p><figure id="26f20bc7-6618-809c-b2cf-c175477135ab" class="link-to-page"><a href="Research%20Methods/Narrative%20Research%2026f20bc76618809cb2cfc175477135ab.html" data-notion-page-id="26f20bc7-6618-809c-b2cf-c175477135ab" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Narrative Research</a></figure></div></details><hr id="26220bc7-6618-807f-ac85-e98ba85e5818" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-801e-a601-c60f2e4d3889" style="display:inline-block">Needs Assessment</h1></summary><div class="indented"><hr id="26220bc7-6618-8044-86c5-d9a7d266aa49" dir="auto"/><h2 id="26220bc7-6618-8040-8e95-d2483f9701b8" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-8045-a5ed-fe7b883e4ba8" class="" dir="auto">Needs assessment is a systematic process for <span style="border-bottom:0.05em solid">identifying gaps between current conditions and desired outcomes</span>, typically used to inform program development, policy decisions, or resource allocation.</p><h2 id="26220bc7-6618-80d7-b1db-d5b2f03d903e" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-801f-ac18-ff092e83c171" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Identifies unmet needs or service gaps in a target population</li></ul><ul id="26220bc7-6618-80f4-8b4a-e03d74566d1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Analyzes <span style="border-bottom:0.05em solid">root causes of identified needs</span> and prioritizes interventions</li></ul><h2 id="26220bc7-6618-80f0-aa19-c2240a30ee80" class="" dir="auto">Design</h2><p id="26220bc7-6618-80b5-828a-ccc48b24beb0" class="" dir="auto">Non-Experimental</p><ul id="26220bc7-6618-805b-90c7-f0c725b36eb6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Focuses on describing existing conditions without variable manipulation</li></ul><ul id="26220bc7-6618-80b5-98d6-ea5a5c5b7ed8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Often uses cross-sectional designs to capture current status</li></ul><h2 id="26220bc7-6618-8032-a36c-c2776653aded" class="" dir="auto">Method</h2><p id="26220bc7-6618-80e7-b780-eb8b834bf0cc" class="" dir="auto">Qualitative or quantitative</p><ul id="26220bc7-6618-8038-9972-c63b0aa21949" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Quantitative: Surveys, statistical analysis of existing data, or standardized measurements</li></ul><ul id="26220bc7-6618-8018-9b1b-fae390fc45b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qualitative: Focus groups, interviews, or community forums for in-depth understanding</li></ul><ul id="26220bc7-6618-807b-9a54-d978ee3c79f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Frequently employs mixed-methods approaches for comprehensive analysis</li></ul><h2 id="26220bc7-6618-8077-8d95-c52482b3b385" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-801e-b9b5-fed7ccf2a9cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Social Work: Assessing food insecurity patterns in a city to optimize food bank locations and offerings.</li></ul><ul id="26220bc7-6618-80f7-8a30-ef705ea95a9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Public Policy: Mapping transportation accessibility issues for disabled residents to inform urban infrastructure upgrades.</li></ul><ul id="26220bc7-6618-800f-8eb7-e8a5ef4326f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Technology: Surveying user pain points with a software interface to prioritize feature updates.</li></ul><p id="26220bc7-6618-8092-b07c-c2a717b426c3" class="" dir="auto">
+</p><figure id="26f20bc7-6618-80a1-8d13-ff3fbaa9b9d6" class="link-to-page"><a href="Research%20Methods/Needs%20Assessment%2026f20bc7661880a18d13ff3fbaa9b9d6.html" data-notion-page-id="26f20bc7-6618-80a1-8d13-ff3fbaa9b9d6" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Needs Assessment</a></figure></div></details><hr id="26220bc7-6618-80e7-93e4-c36193e310b3" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-803f-b61a-f59fda46e58a" style="display:inline-block">Phenology</h1></summary><div class="indented"><hr id="26220bc7-6618-8032-8eb5-ed5ab367fd60" dir="auto"/><h2 id="26220bc7-6618-80f1-95e4-ed136e9a1b67" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-8080-8426-e86a29764bf2" class="" dir="auto">Phenology is the study of <span style="border-bottom:0.05em solid">cyclic and seasonal natural phenomena</span> (e.g., plant flowering, animal migration) and their <span style="border-bottom:0.05em solid">relationship to climate/environmental changes</span>.</p><h2 id="26220bc7-6618-80fe-af7d-e4057ae77abe" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-80cd-95e3-e0611d49b9c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Documents timing patterns in biological events</li></ul><ul id="26220bc7-6618-80c7-b734-d629318da95f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Analyzes drivers (temperature, rainfall) of phenological shifts</li></ul><h2 id="26220bc7-6618-80dd-923d-d496a019f10b" class="" dir="auto">Design</h2><p id="26220bc7-6618-80d4-ad61-e47edaef6484" class="" dir="auto">Non-experimental (observational)</p><ul id="26220bc7-6618-8082-893f-cf9f07d97a96" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Long-term monitoring of natural systems without manipulation</li></ul><h2 id="26220bc7-6618-80ac-8b56-c29512dabcaa" class="" dir="auto">Method</h2><p id="26220bc7-6618-808f-a01a-d73756bb3a00" class="" dir="auto">Primarily quantitative</p><ul id="26220bc7-6618-8093-8c95-f0185076e0a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Statistical analysis of temporal data (e.g., regression models of bloom dates vs. temperature)</li></ul><ul id="26220bc7-6618-803e-a9c3-df03d014446e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qualitative methods may supplement (e.g., indigenous knowledge integration)</li></ul><h2 id="26220bc7-6618-8032-b015-d83d1ed64a11" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-80b2-94bd-da0958146a46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Conservation: Protecting endangered species (e.g., sea turtles) by correlating nesting dates with ocean currents.</li></ul><ul id="26220bc7-6618-8084-9686-fc23c7d8fcfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Public Health: Forecasting allergy seasons by analyzing pollen release timing in North America.</li></ul><ul id="26220bc7-6618-803e-92d7-c3600613c583" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Climate Change Research: Tracking earlier cherry blossom blooms in Japan to study warming trends.</li></ul><p id="26f20bc7-6618-80bc-b94d-e817d95112d3" class="" dir="auto">
+</p><figure id="26f20bc7-6618-8035-8b61-cda7e821e7fc" class="link-to-page"><a href="Research%20Methods/Phenology%2026f20bc7661880358b61cda7e821e7fc.html" data-notion-page-id="26f20bc7-6618-8035-8b61-cda7e821e7fc" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Phenology</a></figure></div></details><hr id="26220bc7-6618-8084-bb3f-de26956b8926" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-80bb-918b-ca4ce0baf6eb" style="display:inline-block">Quasi-Experimental Research</h1></summary><div class="indented"><hr id="26220bc7-6618-80ce-b41f-d35fa82ed9dc" dir="auto"/><h2 id="26220bc7-6618-805d-8ffc-c8b38ce4e0c9" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-80ff-8855-dbfe9c36c7b7" class="" dir="auto">Quasi-experimental research examines cause-effect relationships when <span style="border-bottom:0.05em solid">full experimental control isn&#x27;t possible</span>, using pre-existing groups rather than random assignment. It bridges observational and experimental designs.</p><h2 id="26220bc7-6618-803c-a547-c3140ab0f215" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-805a-97b5-d03b22073ff0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Primarily tests causal hypotheses in real-world settings where <span style="border-bottom:0.05em solid">randomization is impractical</span></li></ul><h2 id="26220bc7-6618-80f5-b7df-e1e253ff74de" class="" dir="auto">Design</h2><p id="26220bc7-6618-80de-8880-c2ed27a5c7ae" class="" dir="auto">Neither fully experimental nor non-experimental</p><ul id="26220bc7-6618-805f-9d8a-eb3fb65fa133" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Key features:</li></ul><p id="26220bc7-6618-80ff-95b4-c9902a2eedd9" class="" dir="auto">✓ Manipulation of independent variable</p><p id="26220bc7-6618-8065-8148-dc81cc6dce1e" class="" dir="auto">✗ <span style="border-bottom:0.05em solid">No random assignment (uses intact groups)</span></p><p id="26220bc7-6618-8032-8628-f62d0a61ce67" class="" dir="auto">✓ Often includes control groups/comparisons</p><h2 id="26220bc7-6618-80b1-a0e0-e96e41af682d" class="" dir="auto">Method</h2><p id="26220bc7-6618-8037-a1d9-e2980ebfebb5" class="" dir="auto">Primarily quantitative</p><ul id="26220bc7-6618-8093-8184-e75b66fb277a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses statistical techniques (<mark class="highlight-yellow_background" data-notion-highlight="yellow_background">ANCOVA</mark>, propensity score matching) to control confounding variables</li></ul><ul id="26220bc7-6618-80aa-a4de-f8a3e888fc89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">May integrate qualitative data (e.g., participant interviews) in mixed-methods designs</li></ul><h2 id="26220bc7-6618-8018-bdd6-ea2c47b4c414" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-803c-b1f3-eff620ae0145" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Public Health: Evaluating the impact of a smoking ban by comparing lung disease rates in cities with/without the policy (natural experiment).</li></ul><ul id="26220bc7-6618-8028-9f04-f7ac139b3a05" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Environmental Science: Studying deforestation impacts by comparing biodiversity in adjacent protected and unprotected forests.</li></ul><ul id="26220bc7-6618-8065-9d57-daba8f2794dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Economics: Measuring employment effects of a job training program by comparing participants (self-selected) to non-participants.</li></ul><p id="26f20bc7-6618-8089-b84c-fdba1feaf3bf" class="" dir="auto">
+</p><figure id="26f20bc7-6618-80e3-9aa7-cd6df4cf9a03" class="link-to-page"><a href="Research%20Methods/Quasi-Experimental%20Research%2026f20bc7661880e39aa7cd6df4cf9a03.html" data-notion-page-id="26f20bc7-6618-80e3-9aa7-cd6df4cf9a03" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Quasi-Experimental Research</a></figure></div></details><hr id="26220bc7-6618-80c3-97ff-d309d9ba2fa6" dir="auto"/><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="26220bc7-6618-800c-a285-f89e668c74c8" style="display:inline-block">Trend Analysis Research</h1></summary><div class="indented"><hr id="26220bc7-6618-806d-9cb8-c975cfd6a520" dir="auto"/><h2 id="26220bc7-6618-80d6-9cf5-dba592b4b3ba" class="" dir="auto">Brief Description</h2><p id="26220bc7-6618-80cd-bfcd-cd18f79c143e" class="" dir="auto">Trend analysis research examines patterns, changes, and developments in data over time to identify <span style="border-bottom:0.05em solid">consistent directions, fluctuations, or emerging phenomena</span>. It helps forecast future scenarios based on historical data.</p><h2 id="26220bc7-6618-8071-8f00-c0998a496225" class="" dir="auto">Approach</h2><ul id="26220bc7-6618-8064-998b-ffe2eaae7b39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explore: Identifies patterns or shifts in data over time.</li></ul><ul id="26220bc7-6618-80e1-bd43-c68de6734ebc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain: Analyzes factors driving observed trends or predicts future developments.</li></ul><h2 id="26220bc7-6618-8025-a572-da33200c1956" class="" dir="auto">Design</h2><p id="26220bc7-6618-8036-bedb-e401542e4c91" class="" dir="auto">Non-experimental</p><ul id="26220bc7-6618-8070-bdd9-d42d702ecb2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Observes and analyzes existing data without manipulation.</li></ul><h2 id="26220bc7-6618-80a1-b8c2-f94643858faf" class="" dir="auto">Method</h2><p id="26220bc7-6618-8014-86ce-e05fa64f8024" class="" dir="auto">Primarily quantitative</p><ul id="26220bc7-6618-8077-8b8e-e0b25eef7fb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses statistical tools (time-series analysis, regression models) to measure and project trends.</li></ul><ul id="26220bc7-6618-8098-9460-c533b327c26b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qualitative methods (e.g., content analysis of reports) may supplement interpretations.</li></ul><h2 id="26220bc7-6618-8001-a16a-f1aa4272a759" class="" dir="auto">Examples</h2><ul id="26220bc7-6618-80bc-8e95-d670a7d4f252" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Economics: Tracking GDP growth, unemployment rates, or market trends.</li></ul><ul id="26220bc7-6618-8024-bdfb-faa0fb8d4a36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Public Health: Monitoring disease outbreaks or vaccination rates over decades.</li></ul><ul id="26220bc7-6618-8070-871a-f9fccbe4c147" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Climate Science: Analyzing temperature changes or extreme weather frequency.</li></ul><ul id="26220bc7-6618-804b-ba35-e3d50bc7e21b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Technology Adoption: Studying the rise of social media usage or renewable energy adoption.</li></ul><p id="26f20bc7-6618-80d6-9f47-e8aff5b82502" class="" dir="auto">
+</p><figure id="26f20bc7-6618-8048-9504-ce38bd4f3705" class="link-to-page"><a href="Research%20Methods/Trend%20Analysis%20Research%2026f20bc7661880489504ce38bd4f3705.html" data-notion-page-id="26f20bc7-6618-8048-9504-ce38bd4f3705" data-notion-space-id="33e20bc7-6618-815e-9953-00035dbf2801">Trend Analysis Research</a></figure></div></details><hr id="26220bc7-6618-80c9-8768-c3692eecbb25" dir="auto"/></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

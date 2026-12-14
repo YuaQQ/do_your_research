@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Life Cycle Analysis (LCA) (Cr. Ms. Ning)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="40d20bc7-6618-80fc-b7ba-e60aea911d2a" class="page sans"><header><h1 class="page-title" dir="auto">Life Cycle Analysis (LCA) (Cr. Ms. Ning)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="40d20bc7-6618-80b0-b038-d6f9a555c257" class="" dir="auto"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background">Credit </mark><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>Ms. Ning</strong></mark></p><p id="40d20bc7-6618-8084-a5b5-e67efff48e3a" class="" dir="auto">
+</p><h1 id="40d20bc7-6618-8061-9812-e4660a7dbb47" class="" dir="auto">Defining LCA</h1><p id="40d20bc7-6618-801e-ae9f-e20b52c83510" class="" dir="auto"><strong>Life Cycle Assessment (LCA)</strong> is an internationally standardised method (ISO 14040 and 14044) used to analyze the environmental aspects and potential impacts of a product system throughout its entire life cycle,. This &quot;cradle-to-grave&quot; approach encompasses every stage from <strong>raw material acquisition</strong> and <strong>production</strong> to <strong>use</strong> and <strong>final disposal</strong> or recycling,.</p><p id="40d20bc7-6618-80d4-8129-ce1225ae96ce" class="" dir="auto">The core purpose of an LCA is to provide a quantitative, science-based assessment that helps decision-makers understand the magnitude of environmental interventions and avoid <strong>&quot;burden shifting,&quot;</strong> where solving a problem in one life cycle stage unintentionally creates a larger problem in another.</p><h3 id="40d20bc7-6618-801b-b54b-cb78ceeb03d6" class="" dir="auto">Key Characteristics of LCA</h3><ul id="40d20bc7-6618-808c-9d12-e7e7217cf534" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Life Cycle Perspective:</strong> It tracks all inputs (energy, materials) and outputs (emissions, waste) across the entire value chain,.</li></ul><ul id="40d20bc7-6618-800c-9309-f6b8229fcd01" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Functional Unit:</strong> All data is scaled to a &quot;functional unit,&quot; which is a quantified performance of the product system (e.g., providing 1000 liters of a beverage) that allows for a fair comparison between different systems,.</li></ul><ul id="40d20bc7-6618-80e6-93c9-f78bf1a2392a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Comprehensive Impact Coverage:</strong> Unlike single-issue metrics, LCA typically covers a broad range of environmental issues (around 15), including climate change, toxicity, acidification, and resource depletion,.</li></ul><ul id="40d20bc7-6618-80c2-b3db-dd672c1d314c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Iterative Process:</strong> LCA is not linear; findings in later stages, like impact assessment, often lead to a refinement of the initial goal and scope,.</li></ul><h3 id="40d20bc7-6618-80b0-a508-e7cb8d53b0e6" class="" dir="auto">Applications of LCA</h3><p id="40d20bc7-6618-8011-af05-dfd832856905" class="" dir="auto">LCA is used by various stakeholders to support science-based decision-making in diverse contexts:</p><ol type="1" id="40d20bc7-6618-80b5-9921-df722461e75e" class="numbered-list" start="1" dir="auto"><li><strong>Industrial and Business Applications</strong></li></ol><ul id="40d20bc7-6618-800a-a069-e64fa4182967" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Product Development and Improvement:</strong> Companies use LCA to identify environmental &quot;hotspots&quot; in a product&#x27;s life cycle to guide optimization and ecodesign,.</li></ul><ul id="40d20bc7-6618-808d-94d2-c75b2a733973" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Strategic Planning:</strong> It supports long-term business strategies, such as setting sustainability targets for entire product portfolios,.</li></ul><ul id="40d20bc7-6618-8026-b250-d060b9405691" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Green Marketing:</strong> LCA results provide the evidence for <strong>Environmental Product Declarations (EPDs)</strong> and the development of <strong>Ecolabel</strong> criteria to brand products as environmentally friendly,,.</li></ul><ul id="40d20bc7-6618-8033-b666-dc04b8244cc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Supply Chain Management:</strong> It helps businesses select suppliers based on the environmental performance of the materials they provide.</li></ul><ol type="1" id="40d20bc7-6618-804b-a769-f31d27f6e269" class="numbered-list" start="1" dir="auto"><li><strong>Government and Policy Applications</strong></li></ol><ul id="40d20bc7-6618-8021-b82d-dd07d036cfb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Policy Formulation:</strong> Governments use LCA to develop strategies like the <strong>Integrated Product Policy (IPP)</strong>, which aims to minimize impacts across the entire life cycle of goods and services,.</li></ul><ul id="40d20bc7-6618-80e8-98dd-d5d4c05a1de8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Regulatory Support:</strong> It informs regulations on specific sectors, such as packaging laws, biofuel certification schemes, and waste management directives,,.</li></ul><ul id="40d20bc7-6618-801d-bc70-f1c4e93a6f19" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Public Procurement:</strong> Authorities use LCA to ensure they are purchasing goods and services with a reduced environmental impact compared to alternatives.</li></ul><ol type="1" id="40d20bc7-6618-804f-82e9-dddef59de14e" class="numbered-list" start="1" dir="auto"><li><strong>Citizen and Consumer Applications</strong></li></ol><ul id="40d20bc7-6618-8075-bcc1-c5e06622725d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Informed Purchasing:</strong> Consumers are exposed to LCA-based conclusions through ecolabels, helping them choose more sustainable products.</li></ul><ul id="40d20bc7-6618-8012-b7f0-de3f3f8325ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Lifestyle Choices:</strong> LCA can guide personal decisions on the most effective ways to reduce one’s environmental footprint (e.g., comparing manual dishwashing to using a dishwasher).</li></ul><ol type="1" id="40d20bc7-6618-80f6-85b7-f4caf1ad6bef" class="numbered-list" start="1" dir="auto"><li><strong>Specialized Sectoral Applications</strong> The sources highlight that LCA is applied to highly specialized fields to address unique challenges:</li></ol><ul id="40d20bc7-6618-80d8-9cfa-e69386bda8a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Energy Systems:</strong> Evaluating the life cycle impacts of different electricity and heat generation sources.</li></ul><ul id="40d20bc7-6618-80b9-b1d4-f8bf9bd98b78" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Electromobility:</strong> Comparing electric vehicles to conventional ones, particularly focusing on the impacts of battery production versus tailpipe emissions.</li></ul><ul id="40d20bc7-6618-8040-ba86-fcc27e3e32c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Built Environment:</strong> Analyzing the long-term impacts of individual buildings and entire urban infrastructures.</li></ul><ul id="40d20bc7-6618-80e7-9f9a-e84b13860303" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Food and Agriculture:</strong> Assessing different farming practices (e.g., organic vs. conventional) and dietary patterns,.</li></ul><ul id="40d20bc7-6618-8027-900f-fa73dcdafdb8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Remediation:</strong> Determining whether the environmental benefit of cleaning up contaminated soil or groundwater outweighs the secondary impacts caused by the cleanup process itself.</li></ul><h1 id="40d20bc7-6618-809d-a5ce-e623502957c1" class="" dir="auto">A Brief History of LCA</h1><ul id="40d20bc7-6618-8098-b1eb-d0bd7fdcdaca" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>1960s-70s (The Origins):</strong><ul id="40d20bc7-6618-8060-89c6-c8be6b339b79" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>1969:</strong> The first modern LCA study conducted by the Midwest Research Institute for Coca-Cola to compare different beverage container options (glass vs. plastic).</li></ul><ul id="40d20bc7-6618-8068-9881-ef2b1c5e15a3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Focus was on resource consumption and energy use, driven by the oil crisis.</li></ul></li></ul><ul id="40d20bc7-6618-8005-9fda-c7722b5fb248" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>1980s (Methodology Development):</strong> Various names used: &quot;Ecobalances,&quot; &quot;Resource and Environmental Profile Analysis (REPA).&quot; Lack of standardization led to incomparable results.</li></ul><ul id="40d20bc7-6618-8028-8555-ea703fe125b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>1990s (Standardization &amp; Globalization):</strong><ul id="40d20bc7-6618-8009-8c0d-d473f6be2956" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>1997-2000:</strong> The International Organization for Standardization (ISO) publishes the ISO 14040 series, creating a standardized framework (ISO 14040: Principles and Framework; ISO 14044: Requirements and Guidelines).</li></ul></li></ul><ul id="40d20bc7-6618-8053-8cbe-c3904dae0a56" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>2000s-Present (Mainstreaming &amp; Sophistication):</strong><ul id="40d20bc7-6618-80bd-8fda-ecc335802d4d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Widespread adoption by corporations, governments, and NGOs.</li></ul><ul id="40d20bc7-6618-80aa-8191-fc5794a3ec56" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Development of specialized software (e.g., SimaPro, GaBi, openLCA) and databases (e.g., ecoinvent).</li></ul><ul id="40d20bc7-6618-803b-9c38-d7a99490ce4d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Integration with circular economy principles and policy-making (e.g., EU&#x27;s Product Environmental Footprint - PEF).</li></ul></li></ul><h1 id="40d20bc7-6618-80fd-93ae-d4161c911cab" class="" dir="auto"><strong>The Standards Governing LCA</strong></h1><p id="40d20bc7-6618-80ab-adbc-f7eb9d4b691c" class="" dir="auto">Mainstream Life Cycle Assessment (LCA) is primarily governed by the <strong>ISO 14000 family</strong> of international standards. These standards aim to ensure that LCA studies are technically credible, transparent, and reproducible across different sectors and countries.</p><h3 id="40d20bc7-6618-8020-ab85-d799518cfcd9" class="" dir="auto"><strong>Core ISO Standards</strong></h3><p id="40d20bc7-6618-808f-9e33-e34f18c088d4" class="" dir="auto">The &quot;constitution&quot; of Life Cycle Assessment is formed by two primary standards:</p><ul id="40d20bc7-6618-8023-88b0-e2f6949da039" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ISO 14040:2006 (Principles and framework):</strong> This standard outlines the general principles and requirements for conducting and reporting LCA studies. GB/T 24040 is the Chinese version of ISO 14040.</li></ul><ul id="40d20bc7-6618-8007-b9ae-e47320b082d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ISO_LCA_14040.pdf</li></ul><ul id="40d20bc7-6618-80f2-818d-fb8a7d7dbed4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GB_T 24040-2008.pdf</li></ul><ul id="40d20bc7-6618-8081-81cd-d41e433a9839" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ISO 14044:2006 (Requirements and guidelines):</strong> This provides detailed requirements and guidelines for the four mandatory phases of LCA: <strong>goal and scope definition</strong>, <strong>inventory analysis (LCI)</strong>, <strong>impact assessment (LCIA)</strong>, and <strong>interpretation</strong>.</li></ul><ul id="40d20bc7-6618-80a1-bff0-e5cef5123b94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ISO LCA 14044.pdf</li></ul><p id="40d20bc7-6618-80ac-8d68-d05fb59ac15f" class="" dir="auto">These standards replaced and consolidated a series of earlier documents, including ISO 14041 (goal/scope and LCI), ISO 14042 (LCIA), and ISO 14043 (interpretation).</p><h3 id="40d20bc7-6618-80f5-8110-c3a2d5d2f207" class="" dir="auto"><strong>Specialized Standards and &quot;Footprints&quot;</strong></h3><p id="40d20bc7-6618-80b7-985b-e9cd28f316a5" class="" dir="auto">ISO has developed several &quot;offspring&quot; standards that apply core LCA principles to specific environmental issues or organizational levels:</p><ul id="40d20bc7-6618-80b3-81d6-da06b367c189" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ISO/TS 14067:</strong> Provides requirements and guidelines for the <strong>Carbon Footprint</strong> of products.</li></ul><ul id="40d20bc7-6618-80c3-bb41-e96ad958d78a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ISO 14046:</strong> Standardizes the calculation and communication of a product&#x27;s <strong>Water Footprint</strong>.</li></ul><ul id="40d20bc7-6618-807d-9f17-e1f998976824" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ISO/TS 14072:</strong> Adapts product-based LCA requirements for use at the <strong>organizational level (OLCA)</strong>, assessing the entire value chain of a company or institution.</li></ul><ul id="40d20bc7-6618-801b-a81e-f245715e9222" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ISO/TS 14071:</strong> Offers additional requirements and guidelines for the <strong>critical review</strong> process to ensure the robustness of LCA studies.</li></ul><h3 id="40d20bc7-6618-80c8-8cef-edd451cea43e" class="" dir="auto"><strong>Environmental Labels and Declarations</strong></h3><p id="40d20bc7-6618-80c9-88ee-eb680918f3ca" class="" dir="auto">The <strong>ISO 14020 series</strong> governs how life cycle information is communicated to consumers and businesses:</p><ul id="40d20bc7-6618-8053-ac90-e350c83405de" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ISO 14024 (Type I):</strong> Governs multi-criteria, third-party verified <strong>ecolabels</strong> (e.g., the EU Flower or Nordic Swan) that indicate an overall environmental preference.</li></ul><ul id="40d20bc7-6618-80f2-894e-e1cc8ce982b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ISO 14025 (Type III):</strong> Sets rules for <strong>Environmental Product Declarations (EPDs)</strong>, which provide quantified LCA-based environmental data for business-to-business or business-to-consumer communication.</li></ul><h3 id="40d20bc7-6618-8061-94e0-fe12b7c08b6e" class="" dir="auto"><strong>Comprehensive Guidelines and Policy Initiatives</strong></h3><p id="40d20bc7-6618-807b-b0a3-ded816556059" class="" dir="auto">Because the ISO standards are often broad, other organizations have created more detailed &quot;best practice&quot; guidelines that are widely used in mainstream practice:</p><ul id="40d20bc7-6618-801f-9aa0-e942408f370c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ILCD Handbook (International Reference Life Cycle Data System):</strong> Elaborated by the European Commission, this nearly 400-page document specifies many methodological choices left open by ISO, providing a reference for consistency and quality assurance.</li></ul><ul id="40d20bc7-6618-809f-9eb1-d5df0b2ea7b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>PEF and OEF Guidelines:</strong> The EU&#x27;s <strong>Product Environmental Footprint</strong> and <strong>Organisation Environmental Footprint</strong> guidelines are abbreviated versions of the ILCD handbook designed for standardized reporting by companies.</li></ul><ul id="40d20bc7-6618-8024-90de-ea007ccc317a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>SETAC Code of Practice (1993):</strong> Historically significant, this document provided the first harmonized framework and terminology that paved the road for official ISO standardization.</li></ul><ul id="40d20bc7-6618-8010-9e6d-c9e22a511116" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>PAS 2050:</strong> A publicly available specification used for assessing the life cycle greenhouse gas emissions of goods and services</li></ul><h1 id="40d20bc7-6618-8060-8f62-e393395a4079" class="" dir="auto"><strong>The LCA Methodology: An Overview (ISO 14040)</strong></h1><p id="40d20bc7-6618-80dd-9904-c1e835134113" class="" dir="auto">The Life Cycle Assessment (LCA) methodology is a standardized, scientific framework (ISO 14040 and 14044) used to evaluate the potential environmental impacts of a product, process, or service throughout its entire life cycle. This <strong>&quot;cradle-to-grave&quot;</strong> approach considers every stage, from raw material acquisition and production to use and final disposal.</p><h2 id="40d20bc7-6618-80ff-b216-f513617b0e51" class="" dir="auto"><strong>4.1 Main LCA Framework</strong></h2><p id="40d20bc7-6618-804f-b062-e9723fc3e9ce" class="" dir="auto">The LCA methodology is organized into <strong>four mandatory and interrelated phases</strong>. It is inherently <strong>iterative</strong>, meaning findings in later stages often lead to the refinement of earlier phases to ensure the study meets its objectives.</p><ul id="40d20bc7-6618-8059-ba38-e920f8e52267" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Phase 1: Goal and Scope Definition:</strong> Establishes the purpose of the study and the breadth of the analysis.</li></ul><ul id="40d20bc7-6618-80f7-9ceb-eb59a18cc722" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Phase 2: Life Cycle Inventory Analysis (LCI):</strong> Collects and quantifies all relevant energy/material inputs and environmental releases.</li></ul><ul id="40d20bc7-6618-8064-867a-d471f7fba7a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Phase 3: Life Cycle Impact Assessment (LCIA):</strong> Translates LCI results into quantified potential environmental impact scores.</li></ul><ul id="40d20bc7-6618-802c-ad41-c775efedab2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Phase 4: Interpretation:</strong> Summarizes findings to reach conclusions and recommendations consistent with the goal and scope</li></ul><h2 id="40d20bc7-6618-8003-b414-e8477170f056" class="" dir="auto"><strong>4.2 Main Steps of the Methodology</strong></h2><ol type="1" id="40d20bc7-6618-8026-a584-f282de13703d" class="numbered-list" start="1" dir="auto"><li><strong>Goal and Scope Definition</strong></li></ol><ol type="1" id="40d20bc7-6618-8036-925f-f94485a6aabc" class="numbered-list" start="2" dir="auto"><li><strong>Life Cycle Inventory (LCI)</strong></li></ol><ol type="1" id="40d20bc7-6618-80a2-be01-e87f52b1f424" class="numbered-list" start="3" dir="auto"><li>Life Cycle Impact Assessment (LCIA)</li></ol><ol type="1" id="40d20bc7-6618-80f7-a80c-eccc991d1836" class="numbered-list" start="4" dir="auto"><li>Uncertainty Management and Sensitivity Analysis</li></ol><h4 id="40d20bc7-6618-80a6-a4e7-c40cf7f5aabc" class="" dir="auto">4.1 Definitions</h4><h4 id="40d20bc7-6618-8037-b494-c0e52f2ea96b" class="" dir="auto">4.2 Uncertainty Analysis</h4><ol type="1" id="40d20bc7-6618-80ff-b1d1-d97bb9fe49c3" class="numbered-list" start="1" dir="auto"><li><strong>Qualitative / Semi-quantitative analysis</strong></li></ol><ol type="1" id="40d20bc7-6618-80b4-a8d6-f3bd5168d078" class="numbered-list" start="2" dir="auto"><li><strong>Pedigree matrix</strong> (used by ecoinvent): assigns an uncertainty distribution (e.g., <strong>lognormal</strong> with a given geometric standard deviation) to each data point.</li></ol><ol type="1" id="40d20bc7-6618-8083-8fc6-fa876bcfa5df" class="numbered-list" start="3" dir="auto"><li><a href="https://www.notion.so/Pedigree-Matrix-Approach-359be9cfe01e80c9a675e9b9f9f62bca?pvs=21">Pedigree Matrix Approach</a></li></ol><ol type="1" id="40d20bc7-6618-807f-a5f4-c3141bcdcc5e" class="numbered-list" start="4" dir="auto"><li><strong>Quantitative uncertainty propagation</strong></li></ol><ol type="1" id="40d20bc7-6618-800d-9594-fb4fa988ab23" class="numbered-list" start="5" dir="auto"><li><strong>Monte Carlo simulation</strong>: assign a probability distribution (normal, lognormal, uniform, etc.) to uncertain parameters, run thousands of random draws, and obtain the <strong>probability distribution, standard deviation, confidence interval (e.g., 95% CI), coefficient of variation (CV)</strong> of the results. This is the most common way to quantify precision-related uncertainty.</li></ol><ol type="1" id="40d20bc7-6618-8032-a3f1-cb5c9a694aae" class="numbered-list" start="6" dir="auto"><li><a href="https://www.notion.so/Monte-Carlo-Simulation-35abe9cfe01e80de87dccaebddc23393?pvs=21">Monte Carlo Simulation</a></li></ol><ol type="1" id="40d20bc7-6618-807e-9133-cdb331271d2e" class="numbered-list" start="7" dir="auto"><li><strong>Sensitivity analysis</strong></li></ol><p id="40d20bc7-6618-8059-92e4-f98edf93fb7b" class="" dir="auto">&lt;aside&gt; 📌</p><p id="40d20bc7-6618-8009-8801-e38be4dbef3b" class="" dir="auto">&lt;/aside&gt;</p><h4 id="40d20bc7-6618-8009-b815-cb8b6353592c" class="" dir="auto">4.3 Sensitivity Analysis</h4><ol type="1" id="40d20bc7-6618-8036-9db8-fc5ed9ad9b0a" class="numbered-list" start="1" dir="auto"><li>Results Interpretation in LCA</li></ol><h1 id="40d20bc7-6618-80df-b6c6-f12c91c9aa79" class="" dir="auto">Main LCA Softwares and Databases</h1><h2 id="40d20bc7-6618-804c-abad-fbf72c1f0391" class="" dir="auto">5.1 Main LCA Software Systems</h2><p id="40d20bc7-6618-8066-b70e-c64db04d7ac3" class="" dir="auto">Software is essential for taking life cycle inventory (LCI) data, feeding it into models, and producing results for <strong>science-based decision support.</strong> Modern software largely automates the <strong>Life Cycle Impact Assessment (LCIA)</strong> phase, allowing practitioners to choose from established methods like ReCiPe, CML, and TRAC.</p><table id="40d20bc7-6618-80e1-89fb-fe2ae07d15a1" class="simple-table" dir="ltr"><tbody><tr id="40d20bc7-6618-8066-9758-e3ec59d8c626" dir="ltr"><td id="axkz" class=""><strong>Software</strong></td><td id="cKrE" class=""><strong>Developer/Location</strong></td><td id="CDLd" class=""><strong>Primary Focus &amp; Industries</strong></td><td id="CbCK" class=""><strong>Access Type</strong></td></tr><tr id="40d20bc7-6618-80b4-818e-e38dc2dd48a4" dir="ltr"><td id="axkz" class=""><strong>SimaPro</strong></td><td id="cKrE" class="">PRé Consultants (Netherlands)</td><td id="CDLd" class="">Comprehensive product development and design; considered the most distributed LCA software worldwide.</td><td id="CbCK" class="">Commercial (Paid)</td></tr><tr id="40d20bc7-6618-80cd-942b-fe2b3cf375d1" dir="ltr"><td id="axkz" class=""><strong>GaBi</strong></td><td id="cKrE" class="">Thinkstep / PE International / University of Stuttgart (Germany)</td><td id="CDLd" class="">Strongly oriented toward the engineering sector, particularly the automobile industry and its raw material suppliers.</td><td id="CbCK" class="">Commercial (Paid)</td></tr><tr id="40d20bc7-6618-80b7-9532-ca6ac879e804" dir="ltr"><td id="axkz" class=""><strong>openLCA</strong></td><td id="cKrE" class="">GreenDelta (Germany)</td><td id="CDLd" class="">High-performance, flexible modeling not limited to a specific sector; supports full Life Cycle Sustainability Assessment (LCSA) including social and economic modules.</td><td id="CbCK" class=""><strong>Free &amp; Open Source</strong></td></tr><tr id="40d20bc7-6618-807e-a755-dd7381a87bfb" dir="ltr"><td id="axkz" class=""><strong>Umberto</strong></td><td id="cKrE" class="">ifu Hamburg (Germany)</td><td id="CDLd" class="">Specialized for material and energy flows, mass analyses, and price calculations.</td><td id="CbCK" class="">Commercial (Paid)</td></tr></tbody></table><h2 id="40d20bc7-6618-8052-adfb-c4d0e8292c80" class="" dir="auto"><strong>5.2 Main Life Cycle Inventory (LCI) Databases</strong></h2><p id="40d20bc7-6618-8070-89ec-d9072a40abc6" class="" dir="auto">Databases provide the &quot;background data&quot; (energy mixes, raw materials, transport) necessary to complete a study.</p><table id="40d20bc7-6618-8079-9b29-e4e120819649" class="simple-table" dir="ltr"><tbody><tr id="40d20bc7-6618-80f5-a2f0-fee4269a464d" dir="ltr"><td id="os?:" class=""><strong>Database</strong></td><td id="]qsN" class=""><strong>Location / Origin</strong></td><td id="L&lt;{\" class=""><strong>Primary Industries / Focus</strong></td><td id="HdHD" class=""><strong>Access</strong></td></tr><tr id="40d20bc7-6618-8037-bd0f-fae5e0fd2fd1" dir="ltr"><td id="os?:" class=""><strong>ecoinvent</strong></td><td id="]qsN" class="">Switzerland</td><td id="L&lt;{\" class="">Global coverage; energy, transport, material production, and agriculture.</td><td id="HdHD" class=""><strong>Commercial (Paid)</strong></td></tr><tr id="40d20bc7-6618-809b-aa60-d0a48546be5c" dir="ltr"><td id="os?:" class=""><strong>GaBi Databases</strong></td><td id="]qsN" class="">Germany</td><td id="L&lt;{\" class="">Global; electronics, automotive, textiles, and retail.</td><td id="HdHD" class=""><strong>Commercial (Paid)</strong></td></tr><tr id="40d20bc7-6618-8001-8bbd-c1a5365f146a" dir="ltr"><td id="os?:" class=""><strong>US LCI Database (NREL)</strong></td><td id="]qsN" class="">USA</td><td id="L&lt;{\" class="">Production of materials, components, and assembly within the U.S..</td><td id="HdHD" class=""><strong>Free / Publicly Available</strong></td></tr><tr id="40d20bc7-6618-8023-93d8-f9ac94fb35ad" dir="ltr"><td id="os?:" class=""><strong>ProBas</strong></td><td id="]qsN" class="">Germany</td><td id="L&lt;{\" class="">Energy, materials, transport, and disposal focused on Germany.</td><td id="HdHD" class=""><strong>Free (Web Portal)</strong></td></tr><tr id="40d20bc7-6618-80d0-b90e-c6d8cdbc1cd6" dir="ltr"><td id="os?:" class=""><strong>ELCD</strong></td><td id="]qsN" class="">EU (JRC)</td><td id="L&lt;{\" class="">Energy, materials, and transport for the European context.</td><td id="HdHD" class=""><strong>Free for specific users</strong></td></tr><tr id="40d20bc7-6618-808c-8f48-cf74d666f551" dir="ltr"><td id="os?:" class=""><strong>LCA Commons</strong></td><td id="]qsN" class="">USA</td><td id="L&lt;{\" class="">Extensive datasets for U.S. agriculture production.</td><td id="HdHD" class=""><strong>Free</strong></td></tr><tr id="40d20bc7-6618-80ff-967b-d9b054235de9" dir="ltr"><td id="os?:" class=""><strong>Agri-footprint</strong></td><td id="]qsN" class="">Netherlands</td><td id="L&lt;{\" class="">Comprehensive data for feed, food, and biomass.</td><td id="HdHD" class=""><strong>Commercial (Paid)</strong></td></tr><tr id="40d20bc7-6618-805f-b72b-dfe5915beae9" dir="ltr"><td id="os?:" class=""><strong>CLCD</strong></td><td id="]qsN" class="">China</td><td id="L&lt;{\" class="">Fundamental products representing Chinese technology and market averages.</td><td id="HdHD" class=""><strong>Contact provider</strong></td></tr></tbody></table><h2 id="40d20bc7-6618-802f-8f96-ffb98a728e6c" class="" dir="auto">5.3 OpenLCA Guide: From Introduction to Practice</h2><h3 id="40d20bc7-6618-80c4-a394-c26bba2fdc16" class="" dir="auto">5.3.1 What can you do with openLCA</h3><p id="40d20bc7-6618-802b-bf23-c1c1916ec0f3" class="" dir="auto">In a nutshell, openLCA is a tool for modelling and assessing life cycles, performing Life Cycle Assessments (LCAs). This covers modelling the life cycle in a narrow sense, by connecting processes visually or via tables, assessing them, regarding environmental, economic or social impacts, and analysing these results for the identification of hotspots. Also comparisons of products are possible, and also assessments and comparisons of organisations.</p><p id="40d20bc7-6618-80a9-b80c-e7ea1cf0871d" class="" dir="auto">Many different &quot;variants&quot; of life cycle models are possible in openLCA, for example:</p><ul id="40d20bc7-6618-80de-a154-d50fff32968e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Carbon footprints according to the GHG protocol, or ISO 14067</li></ul><ul id="40d20bc7-6618-8048-893b-daae9662f2b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LCA studies according to ISO 14040</li></ul><ul id="40d20bc7-6618-8023-a925-c9792da10763" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LCA studies in line with the Environmental Footprint approach of the European Commission</li></ul><ul id="40d20bc7-6618-8049-bd22-f8ecd1953bc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Environmental Product Declarations (EPDs) in line with EN15804</li></ul><ul id="40d20bc7-6618-8012-8440-c508905e0b2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Screening LCIA studies</li></ul><ul id="40d20bc7-6618-8075-84f0-f93f3bf43056" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Organisational LCA studies</li></ul><ul id="40d20bc7-6618-8054-9700-f895798247d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Life Cycle Costing studies</li></ul><ul id="40d20bc7-6618-807b-ab79-f091de778de8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Social LCA studies</li></ul><h3 id="40d20bc7-6618-8029-9ebb-e003c50a10cd" class="" dir="auto">5.3.2 Download and Install</h3><p id="40d20bc7-6618-8075-8cec-d877a5f82f23" class="" dir="auto">OpenLCA natively runs in Linux, Mac, and Windows. For all operation systems, you can <a href="http://www.openlca.org/download">download</a> the respective archive (zip/dmg/tar.gz). For Windows, there is also an installer.</p><p id="40d20bc7-6618-80ac-9ecf-cc1e07423cfe" class="" dir="auto">It is recommended to download the zip-archive. Unzip the archive and start openLCA.exe.  It is quick and easy and the least &quot;intrusive&quot; method, helping you maintaining a clean system.</p><h3 id="40d20bc7-6618-80cc-bc78-d5466afe5905" class="" dir="auto">5.3.3 How to get started with your first LCA case with openLCA</h3><ol type="1" id="40d20bc7-6618-80f0-a2c9-f04494b9e862" class="numbered-list" start="1" dir="auto"><li><strong>Getting a Database</strong></li></ol><ol type="1" id="40d20bc7-6618-8019-8134-dfbd6b923686" class="numbered-list" start="2" dir="auto"><li>After launching openLCA for the first time, you will notice that the navigation section is empty. To start working with openLCA, you can either <a href="https://greendelta.github.io/openLCA2-manual/databases/create_database.html">create a database from scratch</a> or <a href="https://greendelta.github.io/openLCA2-manual/databases/restore_database.html">load one from an existing file</a> (e.g. one you might have downloaded from <a href="https://nexus.openlca.org/">openLCA Nexus</a>, in this case follow the instructions for &quot;Accessing databases from openLCA Nexus&quot; on <a href="https://greendelta.github.io/openLCA2-manual/resources/nexus.html">openLCA Nexus</a> section). You can also load a database from a GitHub repository(&quot;New database&quot; &gt; &quot;From repository...&quot;).</li></ol><ol type="1" id="40d20bc7-6618-8073-a4e5-ccc57ff2f68b" class="numbered-list" start="3" dir="auto"><li>The essential first step in LCA modeling using openLCA is the selection of a background database. In the software context, a &quot;database&quot; serves as a repository for the components required for conducting LCAs, therefore, you need to create or import one to work with openLCA.</li></ol><ol type="1" id="40d20bc7-6618-8013-9fea-ffef7d718b30" class="numbered-list" start="4" dir="auto"><li>You can purchase and download database here: <a href="https://nexus.openlca.org/search/countries=Switzerland">https://nexus.openlca.org/search/countries=Switzerland</a></li></ol><ol type="1" id="40d20bc7-6618-803b-aafa-d7eaa9a36ca4" class="numbered-list" start="5" dir="auto"><li>&lt;aside&gt; 📌</li></ol><ol type="1" id="40d20bc7-6618-8028-89f6-c011ce0c5255" class="numbered-list" start="6" dir="auto"><li>The most widely used comprehensive global database across all industries is <strong>ecoinvent</strong>. You can purchase it by yourself or use the one I have already downloaded:</li></ol><ol type="1" id="40d20bc7-6618-80b7-b21a-fda21c4ee200" class="numbered-list" start="7" dir="auto"><li>通过网盘分享的文件：ecoinvent_391_cutoff_lci.zolca 链接: <a href="https://pan.baidu.com/s/1vHA3eWbHbMy0ElzEcgl0wQ?pwd=fnuy">https://pan.baidu.com/s/1vHA3eWbHbMy0ElzEcgl0wQ?pwd=fnuy</a> 提取码: fnuy --来自百度网盘超级会员v5的分享</li></ol><ol type="1" id="40d20bc7-6618-805a-a64c-d4e3800945c6" class="numbered-list" start="8" dir="auto"><li><strong>Step 1</strong>: Download the database (zolca file)</li></ol><ol type="1" id="40d20bc7-6618-806d-9e15-c7598e115186" class="numbered-list" start="9" dir="auto"><li><strong>Step 2</strong>: Import database</li></ol><ol type="1" id="40d20bc7-6618-80b8-ae55-d4279196b3ab" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>click “database” - “new database”-“from file”, then choose the zolca file you download. Then the database will be created, which may take minutes.</li></ol><ol type="1" id="40d20bc7-6618-80e9-8013-e3e39e62cf55" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li>For beginners, it is recommended to work with <strong>one database for each LCA project</strong>. You can sort the database in folders by right-clicking on the database and click on “set folder”, and then create your new folder as the project.</li></ol><ol type="1" id="40d20bc7-6618-8032-8d77-fb9a20ee50f7" class="numbered-list numbered-list-digits-2" start="12" dir="auto"><li>&lt;/aside&gt;</li></ol><ol type="1" id="40d20bc7-6618-801f-b41f-cf81b94bd3c0" class="numbered-list numbered-list-digits-2" start="13" dir="auto"><li><strong>Case Study: 1000 Nongfu Natural drinking water (550mL) from production to the final disposal or recycling</strong></li></ol><ol type="1" id="40d20bc7-6618-805b-851f-f9ed186c9d2e" class="numbered-list numbered-list-digits-2" start="14" dir="auto"><li><strong>Functional Unit</strong>: 1000 Nongfu Natural drinking water (550mL) from production to the final disposal or recycling<ol type="a" id="40d20bc7-6618-800c-baae-e9f4c7c52709" class="numbered-list" start="1" dir="auto"><li>Production Location:　千岛湖　（杭州淳安）</li></ol><ol type="a" id="40d20bc7-6618-80b1-8e5e-ebd7a068b010" class="numbered-list" start="2" dir="auto"><li>Sell and Use in : 上海</li></ol><ol type="a" id="40d20bc7-6618-8085-a71b-fd14d4a1f6b0" class="numbered-list" start="3" dir="auto"><li>Final Disposal: PET –recycle; other –disposal (landfill)</li></ol></li></ol><ol type="1" id="40d20bc7-6618-80cb-9311-ebacfbbe4b73" class="numbered-list numbered-list-digits-2" start="15" dir="auto"><li><strong>System Boundary</strong></li></ol><ol type="1" id="40d20bc7-6618-8051-94d9-deda92e500e1" class="numbered-list numbered-list-digits-2" start="16" dir="auto"><li><strong>Life Cycle Inventory</strong><ol type="a" id="40d20bc7-6618-80f5-ad5c-e5b1e3629c97" class="numbered-list" start="1" dir="auto"><li><strong>Production of 1000, 550mL- bottled water</strong><ul id="40d20bc7-6618-8056-9820-cd3d64415020" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PET bottle 15g/bottle</li></ul><ul id="40d20bc7-6618-807a-b864-f875eb9dabfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">HDPE cap 2g/bottle</li></ul><ul id="40d20bc7-6618-8097-b663-fd8870549785" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PP label 1g/bottle</li></ul><ul id="40d20bc7-6618-80fb-b416-c6aeee52d421" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Water 550 mL = 550g/bottle</li></ul></li></ol><table id="40d20bc7-6618-8063-9346-e93e66100af5" class="simple-table" dir="ltr"><tbody><tr id="40d20bc7-6618-80b6-a8d7-f25cf368d1ab" dir="ltr"><td id="alJp" class=""><strong>Input Flow</strong></td><td id="Pqpf" class=""><strong>Quantity</strong></td><td id="Z}WY" class=""><strong>Unit</strong></td></tr><tr id="40d20bc7-6618-80d9-94c8-f432d6642a87" dir="ltr"><td id="alJp" class="">polyethylene terephthalate, granulate</td><td id="Pqpf" class="">15</td><td id="Z}WY" class="">kg</td></tr><tr id="40d20bc7-6618-80d6-910a-ceec92c6742b" dir="ltr"><td id="alJp" class="">polyethylene, high density, granulate</td><td id="Pqpf" class="">1</td><td id="Z}WY" class="">kg</td></tr><tr id="40d20bc7-6618-80ad-a7fd-d2ed3f859d0b" dir="ltr"><td id="alJp" class="">polypropylene, granulate</td><td id="Pqpf" class="">1</td><td id="Z}WY" class="">kg</td></tr><tr id="40d20bc7-6618-80b6-951d-c20b9ca92df0" dir="ltr"><td id="alJp" class="">tap water</td><td id="Pqpf" class="">550</td><td id="Z}WY" class="">kg</td></tr><tr id="40d20bc7-6618-8063-8e3a-fc547158a9a4" dir="ltr"><td id="alJp" class="">Electricity for manufacturing and filling</td><td id="Pqpf" class="">12</td><td id="Z}WY" class="">kWh</td></tr></tbody></table><ol type="1" id="40d20bc7-6618-80c2-a54b-c4b65ee798cc" class="numbered-list" start="1" dir="auto"><li><strong>Distribution : 千岛湖 to 上海 200km 公路货运</strong></li></ol><table id="40d20bc7-6618-809f-8c1b-f311b4458804" class="simple-table" dir="ltr"><tbody><tr id="40d20bc7-6618-80f6-b679-ecadff5adc07" dir="ltr"><td id="UOjX" class=""><strong>Input Flow</strong></td><td id="KR{L" class=""><strong>Quantity</strong></td><td id="r{OA" class=""><strong>Unit</strong></td></tr><tr id="40d20bc7-6618-80c8-94a7-fd1c2edb323b" dir="ltr"><td id="UOjX" class="">transport, freight, lorry 7.5-16 t, EURO 6</td><td id="KR{L" class="">200</td><td id="r{OA" class="">t·km</td></tr></tbody></table><ol type="1" id="40d20bc7-6618-808f-b90d-cd73e342a02d" class="numbered-list" start="1" dir="auto"><li><strong>Waste Treatment</strong></li></ol><table id="40d20bc7-6618-8041-adac-dbab58160d9f" class="simple-table" dir="ltr"><tbody><tr id="40d20bc7-6618-80f6-8fd8-fd02ecb1e6ff" dir="ltr"><td id="APH@" class=""><strong>Component</strong></td><td id="&lt;fT=" class=""><strong>Disposal Method</strong></td><td id="IL_j" class=""><strong>Waste flow</strong></td></tr><tr id="40d20bc7-6618-802c-be27-ccc7736ed39b" dir="ltr"><td id="APH@" class="">PET 瓶身（15 kg）</td><td id="&lt;fT=" class="">100% 回收</td><td id="IL_j" class="">waste polyethylene terephthalate, for recycling</td></tr><tr id="40d20bc7-6618-80a0-9ccf-ee6b94dbd903" dir="ltr"><td id="APH@" class="">HDPE 瓶盖（1 kg）</td><td id="&lt;fT=" class="">焚烧（上海典型）</td><td id="IL_j" class="">waste polyethylene, for municipal incineration</td></tr><tr id="40d20bc7-6618-8041-bd5e-dbc230982b9c" dir="ltr"><td id="APH@" class="">PP 标签（1 kg）</td><td id="&lt;fT=" class="">焚烧</td><td id="IL_j" class="">waste polypropylene, for municipal incineration</td></tr></tbody></table><ol type="1" id="40d20bc7-6618-80ba-a902-d2b569abf91f" class="numbered-list" start="1" dir="auto"><li><strong>LCIA Processing in Software</strong><ol type="a" id="40d20bc7-6618-80c9-ae30-deffa4c8a92b" class="numbered-list" start="1" dir="auto"><li>Create a new process, named “Water Bottle Production”. Process type is “product”, and create a new flow as reference flow. (This reference flow will be recognized as “output flow”) Unit choose “number of items”<figure id="40d20bc7-6618-8039-8915-f35811a164f4" class="image" data-notion-image="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image.png" dir="ltr"><a href="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image.png"><img style="width:534.984375px" src="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image.png"/></a></figure></li></ol><ol type="a" id="40d20bc7-6618-80f6-ab0e-c19e8ca3ce5c" class="numbered-list" start="2" dir="auto"><li>Click once the new process to open it, click on the input/output column, to put in all inputs and outputs. Don’t forget to save the changes in process.<figure id="40d20bc7-6618-8064-ae83-db64e607f3dc" class="image" data-notion-image="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image%201.png" dir="ltr"><a href="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image%201.png"><img style="width:627.984375px" src="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image%201.png"/></a></figure></li></ol><ol type="a" id="40d20bc7-6618-800e-91b4-e340380270f8" class="numbered-list" start="3" dir="auto"><li>Create a new process named with “Distribution from Qiaodao Lake to Shanghai”, reference flow is still “1000 Nongfu Natural Drinking Water Bottle”. Input the transport as listed in the table above.</li></ol><ol type="a" id="40d20bc7-6618-805d-a724-fb29496929f8" class="numbered-list" start="4" dir="auto"><li>Create a new process named with “usage of 1000 bottled water” with the reference flow”1000 empty water bottle”. the input is “1000 Nongfu Natural Drinking Water Bottle”<figure id="40d20bc7-6618-80c9-bef9-e84b46cd6e4d" class="image" data-notion-image="https://scnwoi5mcsjt.feishu.cn/space/api/box/stream/download/asynccode/?code=MTMyNzc5YTdhNTc0Y2FkNTJlOTYxY2M0ZTY0NGM4ZTJfRVo3S0JKNFFzZTNiZTd0UXUwcFNyNExPS2FKOFlFaHZfVG9rZW46Q1kybmJrbHBLb3JzWnN4SVlFWGNMOUtWbnZmXzE3OTM2OTM4NDU6MTc5MzY5NzQ0NV9WNA&amp;add_watermark=true&amp;scene_type=CCM" dir="ltr"><a href="https://scnwoi5mcsjt.feishu.cn/space/api/box/stream/download/asynccode/?code=MTMyNzc5YTdhNTc0Y2FkNTJlOTYxY2M0ZTY0NGM4ZTJfRVo3S0JKNFFzZTNiZTd0UXUwcFNyNExPS2FKOFlFaHZfVG9rZW46Q1kybmJrbHBLb3JzWnN4SVlFWGNMOUtWbnZmXzE3OTM2OTM4NDU6MTc5MzY5NzQ0NV9WNA&amp;add_watermark=true&amp;scene_type=CCM"><img src="https://scnwoi5mcsjt.feishu.cn/space/api/box/stream/download/asynccode/?code=MTMyNzc5YTdhNTc0Y2FkNTJlOTYxY2M0ZTY0NGM4ZTJfRVo3S0JKNFFzZTNiZTd0UXUwcFNyNExPS2FKOFlFaHZfVG9rZW46Q1kybmJrbHBLb3JzWnN4SVlFWGNMOUtWbnZmXzE3OTM2OTM4NDU6MTc5MzY5NzQ0NV9WNA&amp;add_watermark=true&amp;scene_type=CCM"/></a></figure></li></ol><ol type="a" id="40d20bc7-6618-8098-957b-fa3053dba188" class="numbered-list" start="5" dir="auto"><li>Create a new process named “treatment of 1000 empty bottles in Shanghai”. DO NOT choose a reference flow. Input as “1000 empty water bottle”, output as the used materials sorted for final treatment. Right-click on the “1000 empty water bottle”and choose “set as a quantitative reference” (The reference flow will be shown <strong>in bold</strong>)<figure id="40d20bc7-6618-80c0-96d9-c05f01fc03ed" class="image" data-notion-image="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image%202.png" dir="ltr"><a href="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image%202.png"><img style="width:703.984375px" src="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image%202.png"/></a></figure></li></ol><ol type="a" id="40d20bc7-6618-80e1-91ca-f6bee526ac3d" class="numbered-list" start="6" dir="auto"><li>Create a process “PET recycling”. (DO NOT choose set as waste flow). Input as “waste polyethylene terephthalate, for recycling, sorted” , amount is 15 kg. Create a new flow “recylced PET pellet”, unit is mass in kg. Here add this flow as output, amount is -15 kg, and choose “avoided product”, this means where will be 15 kg of PET recycled and will reduce the raw material demand. </li></ol><ol type="a" id="40d20bc7-6618-807b-ab96-e8e24fc8dd70" class="numbered-list" start="7" dir="auto"><li>Create a new process “Incineration of HDPE/PP”, input as “waste PP” in 1kg, and “waste PE” in 1kg. Choose “waste PE”as reference flow.</li></ol><ol type="a" id="40d20bc7-6618-8052-b1dc-c973db063be4" class="numbered-list" start="8" dir="auto"><li>Create a new product system, reference process as “Water Bottle Production”. Open the product system, in the “model graph”, this process will be shown. Right-click in the blank, add other processes. And then left-click the output of the upstream process link it to the input of the downstream process. Link all the processes, the proudct system is done building.</li></ol><ol type="a" id="40d20bc7-6618-80ca-985d-f8bf277586b1" class="numbered-list" start="9" dir="auto"><li>Return to the “general information” of the product system, click on “calculation”, then you can choose from various of LCIA method. Here in this case, we use <strong>ReCiPe 2016 v1.03, midpoint (E).</strong></li></ol><ol type="a" id="40d20bc7-6618-80a2-9bdf-c8884d3708f6" class="numbered-list" start="10" dir="auto"><li>You will get your result in a new page. You can “export to Excel” and also see the results in graphs. The most influencing impact categories in this case are: non-fossil fuel use, GWP, and Terrestrial Acidification Potential (TAP).</li></ol><figure id="40d20bc7-6618-8037-8d20-e31b0ff7f568" class="image" data-notion-image="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image%203.png" dir="ltr"><a href="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image%203.png"><img style="width:627.921875px" src="Life%20Cycle%20Analysis%20(LCA)%20(Cr%20Ms%20Ning)/image%203.png"/></a></figure></li></ol></li></ol></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
